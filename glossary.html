@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCQ 용어 사전</title>
+<meta name="description" content="뉴스에 자주 나오는 금융 용어 25개를 쉬운 말과 예시로 풀었어요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FCQ">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="FCQ 용어 사전">
+<meta property="og:description" content="뉴스에 자주 나오는 금융 용어 25개를 쉬운 말과 예시로 풀었어요.">
+<meta property="og:url" content="https://jakeleee0321.github.io/FCQ/glossary.html">
+<meta property="og:image" content="https://jakeleee0321.github.io/FCQ/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jakeleee0321.github.io/FCQ/glossary.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fcq.css?v=c692a2d392">
+<style>
+.search{box-sizing:border-box;width:100%;min-height:52px;padding:0 88px 0 44px;border:1px solid var(--tx5);border-radius:12px;background:var(--sf);color:var(--tx);font:inherit;font-size:1rem}
+.search::placeholder{color:var(--tx4)}
+.search::-webkit-search-cancel-button{display:none}
+.term-btn{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;width:100%;padding:18px 20px;border:0;border-radius:16px;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition-property:background-color;transition-duration:150ms;transition-timing-function:ease-out}
+.chev{color:var(--tx3);transition-property:rotate;transition-duration:150ms;transition-timing-function:ease-out}
+.term-btn[aria-expanded="true"] .chev{rotate:180deg}
+@media (hover:hover){.term-btn:hover{background:var(--ac-bg)}}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+
+@keyframes fcq-open{from{opacity:0;translate:0 -6px}}
+@media (prefers-reduced-motion:no-preference){.detail-in{animation:fcq-open 260ms cubic-bezier(.22,1,.36,1) both}}
+</style>
+<script>try{if(localStorage.getItem('fcq-mode')==='dark')document.documentElement.setAttribute('data-fcq-boot','dark')}catch(e){}</script>
+</head>
+<body>
+<div id="fcq-app"></div>
+<noscript><p class="fcq-noscript">FCQ를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+<!-- Page markup: {{ value }} holes, <sc-if>, <sc-for>. Rendered by assets/fcq-runtime.js. -->
+<template id="fcq-tpl">
+<div id="top" data-theme="{{ fcqTheme }}" data-mode="{{ fcqMode }}" ref="{{ fcqRoot }}" onPointerMove="{{ fcqMove }}" onPointerLeave="{{ fcqLeave }}" onFocus="{{ fcqFocusIn }}" onBlur="{{ fcqFocusOut }}" onClick="{{ fcqTap }}" data-hold="{{ fcqHold }}" style="background: var(--bg); color: var(--tx); font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 1rem; line-height: 1.6; overflow-x: clip">
+<sc-if value="{{ ptShow }}" hint-placeholder-val="{{ false }}">
+<div class="pt" data-phase="{{ ptPhase }}" aria-hidden="true"><div class="curtain"><svg class="curtain-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V58C1312 118 1160 142 990 112C830 84 712 26 530 46C340 68 186 140 0 104Z"></path></svg></div><span class="pt-mark"><svg class="mark" width="56" height="56" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg></span></div>
+</sc-if>
+<header style="border-bottom: 1px solid var(--ln); background: var(--bg)">
+<div style="max-width: 1120px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px">
+<a href="index.html" aria-label="FCQ 홈" class="brand">
+<svg class="mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg>
+<svg class="logotype" width="43.35" height="16.5" viewBox="0 -2 289 110" aria-hidden="true"><path d="M0 0L57 0L57 13.5L15 13.5L15 43L50 43L50 56.5L15 56.5L15 100L0 100ZM159.61 18.29A49 51.5 0 1 0 159.61 81.71L147.4 73.7A33.5 38.5 0 1 1 147.4 26.3ZM174.61 50A51 51.5 0 1 1 276.61 50A51 51.5 0 1 1 174.61 50ZM190.11 50A35.5 38.5 0 1 0 261.11 50A35.5 38.5 0 1 0 190.11 50ZM228.01 67L249.22 67L288.22 106L267.01 106Z" fill="currentColor"></path></svg>
+</a>
+<nav class="nav" aria-label="주요 메뉴">
+<a href="today.html">오늘의 경제</a>
+<a href="learn.html">배우기</a>
+<a href="company.html">기업·ETF</a>
+<a href="glossary.html" aria-current="page">용어 사전</a>
+<a href="about.html">소개</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<a class="btn btn-tint hide-sm" href="index.html#download">앱 받기</a>
+<div class="pal-wrap">
+<button type="button" class="btn btn-quiet pal-btn" aria-expanded="{{ palOpen }}" aria-controls="fcq-pal" onClick="{{ togglePal }}" style="padding-inline: 12px 14px"><span class="pal-cur" aria-hidden="true"></span>테마</button>
+<sc-if value="{{ palShow }}" hint-placeholder-val="{{ false }}">
+<div class="pal-scrim" aria-hidden="true" onClick="{{ closePal }}"></div>
+<div id="fcq-pal" class="pal" role="group" aria-label="테마 고르기" onKeyDown="{{ palKey }}">
+<p class="pal-title">화면</p>
+<div class="pal-modes">
+<button type="button" class="pal-mode" aria-pressed="{{ modeLight }}" onClick="{{ pickLight }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>밝게</button>
+<button type="button" class="pal-mode" aria-pressed="{{ modeDark }}" onClick="{{ pickDark }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg>어둡게</button>
+</div>
+<p class="pal-title">포인트 색</p>
+<div class="pal-row">
+<sc-for list="{{ themes }}" as="th" hint-placeholder-count="5">
+<button type="button" class="{{ th.cls }}" aria-pressed="{{ th.pressed }}" onClick="{{ th.pick }}"><span class="pal-dot" aria-hidden="true"></span>{{ th.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+<button type="button" class="btn btn-quiet menu-btn" aria-haspopup="dialog" onClick="{{ openMenu }}" style="padding-inline: 12px 14px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>메뉴</button>
+</div>
+</div>
+</header>
+<dialog class="menu" aria-label="전체 메뉴">
+<div class="menu-inner">
+<div class="menu-top">
+<span class="brand" style="color: #FFFFFF">
+<svg class="mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg>
+<svg class="logotype" width="43.35" height="16.5" viewBox="0 -2 289 110" aria-hidden="true"><path d="M0 0L57 0L57 13.5L15 13.5L15 43L50 43L50 56.5L15 56.5L15 100L0 100ZM159.61 18.29A49 51.5 0 1 0 159.61 81.71L147.4 73.7A33.5 38.5 0 1 1 147.4 26.3ZM174.61 50A51 51.5 0 1 1 276.61 50A51 51.5 0 1 1 174.61 50ZM190.11 50A35.5 38.5 0 1 0 261.11 50A35.5 38.5 0 1 0 190.11 50ZM228.01 67L249.22 67L288.22 106L267.01 106Z" fill="currentColor"></path></svg>
+</span>
+<button type="button" class="menu-close" onClick="{{ closeMenu }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>닫기</button>
+</div>
+<div class="menu-body">
+<nav aria-label="전체 메뉴 링크">
+<ul class="menu-links">
+<li><a class="menu-link" href="today.html" onClick="{{ closeMenu }}"><span class="menu-link-label">오늘의 경제</span><span class="menu-link-desc">매일 아침 7시, 뉴스 3개 해설</span></a></li>
+<li><a class="menu-link" href="learn.html" onClick="{{ closeMenu }}"><span class="menu-link-label">배우기</span><span class="menu-link-desc">6개 트랙 × 4개 레벨 레슨</span></a></li>
+<li><a class="menu-link" href="company.html" onClick="{{ closeMenu }}"><span class="menu-link-label">기업·ETF</span><span class="menu-link-desc">숫자를 쉬운 말로 읽기</span></a></li>
+<li><a class="menu-link" href="glossary.html" onClick="{{ closeMenu }}" aria-current="page"><span class="menu-link-label">용어 사전</span><span class="menu-link-desc">뉴스에 나오는 금융 용어 25개</span></a></li>
+<li><a class="menu-link" href="about.html" onClick="{{ closeMenu }}"><span class="menu-link-label">소개</span><span class="menu-link-desc">FCQ가 하는 일과 약속</span></a></li>
+<li><a class="menu-link" href="index.html" onClick="{{ closeMenu }}"><span class="menu-link-label">홈</span><span class="menu-link-desc">FCQ 소개</span></a></li>
+</ul>
+</nav>
+<div class="menu-side">
+<p class="menu-tagline">Finance Conquered.<br>용돈 관리부터 M&amp;A까지, 하루 5분 금융 공부.</p>
+<a class="btn menu-cta" href="index.html#download" onClick="{{ closeMenu }}">앱 출시 알림 받기</a>
+<div class="menu-pal" role="group" aria-labelledby="menu-pal-label">
+<span id="menu-pal-label" class="menu-pal-label">테마</span>
+<div class="pal-modes">
+<button type="button" class="pal-mode" aria-pressed="{{ modeLight }}" onClick="{{ pickLight }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>밝게</button>
+<button type="button" class="pal-mode" aria-pressed="{{ modeDark }}" onClick="{{ pickDark }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg>어둡게</button>
+</div>
+<div class="pal-row">
+<sc-for list="{{ themes }}" as="th" hint-placeholder-count="5">
+<button type="button" class="{{ th.cls }}" aria-pressed="{{ th.pressed }}" onClick="{{ th.pick }}"><span class="pal-dot" aria-hidden="true"></span>{{ th.label }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+<div class="menu-bottom"><span>실제 돈 없이 연습 · 종목 추천 없음 · AI 해설은 사람이 검수</span><span>서울에서 만들어요</span></div>
+</div>
+</dialog>
+
+<main>
+
+<section class="page-head" style="padding-block: clamp(32px, 5vw, 56px) 24px; padding-inline: clamp(16px, 4vw, 40px)">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 class="rise" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em">금융 용어 사전</h1>
+<p class="rise d1" style="margin: 0; max-width: 44em; color: var(--tx3)">뉴스와 레슨에 나오는 말을 한 줄 뜻, 쉬운 설명, 예문으로 풀었어요. 용어를 누르면 자세한 설명이 열려요.</p>
+</div>
+<div class="rise d2" style="display: flex; flex-direction: column; gap: 8px; max-width: 560px">
+<label for="glossary-q" style="font-size: 0.875rem; font-weight: 600">용어 찾기</label>
+<div style="position: relative">
+<svg class="tx3-stroke" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#5B5E68" stroke-width="2" stroke-linecap="round" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%)"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg>
+<input id="glossary-q" class="search" type="search" autocomplete="off" placeholder="예: 기준금리" value="{{ query }}" onChange="{{ onQuery }}">
+<sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="btn btn-quiet" onClick="{{ clearQuery }}" style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); min-height: 40px; padding-inline: 12px; border-radius: 6px; font-size: 0.875rem">지우기</button>
+</sc-if>
+</div>
+</div>
+<div class="rise d3" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px">
+<span style="font-size: 0.875rem; color: var(--tx3)">오늘 해설에 나온 말</span>
+<sc-for list="{{ quick }}" as="qk" hint-placeholder-count="3">
+<button type="button" class="chip" onClick="{{ qk.pick }}" style="padding-inline: 12px; font-size: 0.8125rem">{{ qk.label }}</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="list-title" style="padding-inline: clamp(16px, 4vw, 40px); padding-bottom: clamp(48px, 6vw, 80px)">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 16px">
+<h2 id="list-title" style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">용어 목록</h2>
+<div class="rise d3" role="group" aria-label="분야 고르기" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="7">
+<button type="button" class="chip" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}">{{ c.label }} <span class="num" style="font-size: 0.75rem; opacity: 0.75">{{ c.count }}</span></button>
+</sc-for>
+</div>
+<p role="status" style="margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--tx2)"><span class="nf-w" aria-hidden="true">{{ cnt.pre }}<span class="nf" data-nf="{{ cnt.id }}" data-v="{{ cnt.v }}" data-from="{{ cnt.from }}" data-delay="{{ cnt.delay }}" data-dur="{{ cnt.dur }}" data-cont="{{ cnt.cont }}"><sc-for list="{{ cnt.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ cnt.suf }}</span><span class="sr-only">{{ cnt.label }}</span></p>
+
+<sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+<div class="reveal-kids" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); align-items: start; gap: 12px">
+<sc-for list="{{ terms }}" as="g" hint-placeholder-count="8">
+<div class="card kid spot" style="animation-delay: {{ g.delay }}">
+<h3 style="margin: 0; font-size: inherit; font-weight: inherit">
+<button type="button" class="term-btn" aria-expanded="{{ g.expanded }}" onClick="{{ g.toggle }}">
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px"><span style="font-size: 1.0625rem; font-weight: 700; line-height: 1.4">{{ g.term }}</span><span style="font-size: 0.8125rem; color: var(--tx4)">{{ g.alias }}</span></span>
+<span style="font-size: 0.9375rem; line-height: 1.55; color: var(--tx2)">{{ g.one }}</span>
+</span>
+<span style="flex: none; display: flex; align-items: center; gap: 10px">
+<span class="{{ g.catCls }}">{{ g.cat }}</span>
+<svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+</span>
+</button>
+</h3>
+<sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+<div class="detail-in" style="padding: 0 20px 20px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; line-height: 1.75; color: var(--tx2)">{{ g.body }}</p>
+<p style="margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--sub2); font-size: 0.9375rem; line-height: 1.65"><span style="font-weight: 700">예문</span> {{ g.ex }}</p>
+<a href="learn.html" style="align-self: flex-start; font-size: 0.875rem; font-weight: 600">{{ g.lesson }} 레슨 보기</a>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px; border-radius: 16px; background: var(--ac-bg)">
+<h3 style="margin: 0; font-size: 1.125rem; font-weight: 700">{{ emptyTitle }}</h3>
+<p style="margin: 0; line-height: 1.7; color: var(--tx3)">띄어쓰기를 바꾸거나 더 짧게 검색해 보세요. 그래도 없다면 추가를 요청할 수 있어요.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" class="btn btn-primary" onClick="{{ resetAll }}">검색어 지우기</button>
+<button type="button" class="btn btn-white" onClick="{{ requestTerm }}">이 용어 추가 요청하기</button>
+</div>
+</div>
+</sc-if>
+
+<div class="reveal" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 16px; padding-top: 24px; border-top: 1px solid var(--ln)">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font-size: 1rem; font-weight: 700">찾는 용어가 없나요?</h2>
+<span style="font-size: 0.875rem; color: var(--tx3)">요청한 용어는 선생님 검수를 거쳐 사전에 추가돼요.</span>
+</div>
+<button type="button" class="btn btn-quiet" onClick="{{ requestTerm }}">용어 요청하기</button>
+<p role="status" style="margin: 0; flex-basis: 100%; font-size: 0.875rem; color: var(--tx2)">{{ requestText }}</p>
+</div>
+</div>
+</section>
+
+</main>
+<footer style="border-top: 1px solid var(--ln); background: var(--sub)">
+<div style="max-width: 1120px; margin-inline: auto; padding: 40px clamp(16px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<span class="foot-brand"><svg class="mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg><svg class="logotype" width="37.57" height="14.3" viewBox="0 -2 289 110" aria-hidden="true"><path d="M0 0L57 0L57 13.5L15 13.5L15 43L50 43L50 56.5L15 56.5L15 100L0 100ZM159.61 18.29A49 51.5 0 1 0 159.61 81.71L147.4 73.7A33.5 38.5 0 1 1 147.4 26.3ZM174.61 50A51 51.5 0 1 1 276.61 50A51 51.5 0 1 1 174.61 50ZM190.11 50A35.5 38.5 0 1 0 261.11 50A35.5 38.5 0 1 0 190.11 50ZM228.01 67L249.22 67L288.22 106L267.01 106Z" fill="currentColor"></path></svg><span class="foot-tag">Finance Conquered</span></span>
+<nav aria-label="사이트 메뉴" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.875rem; color: var(--tx3)">
+<a href="index.html" style="text-decoration: none">홈</a>
+<a href="today.html" style="text-decoration: none">오늘의 경제</a>
+<a href="learn.html" style="text-decoration: none">배우기</a>
+<a href="company.html" style="text-decoration: none">기업·ETF</a>
+<a href="glossary.html" style="text-decoration: none">용어 사전</a>
+<a href="about.html" style="text-decoration: none">소개</a>
+</nav>
+</div>
+<p style="margin: 0; max-width: 48em; font-size: 0.8125rem; line-height: 1.6; color: var(--tx4)">용어 설명은 이해를 돕기 위해 쉽게 줄인 것이에요. 제도 설명은 2026년 11월 기준이며 바뀔 수 있으니 공식 안내도 함께 확인하세요. FCQ는 투자자문 서비스가 아니에요.</p>
+</div>
+</footer>
+
+</div>
+</template>
+<script src="assets/vendor/preact.min.js?v=aa558e3224"></script>
+<script src="assets/fcq-runtime.js?v=b02a325238"></script>
+<script src="assets/fcq-page.js?v=eb9724a63c"></script>
+<script>
+{
+class Component extends FcqPage {
+  constructor(...args) {
+    super(...args);
+    this.state = { query: '', cat: 'all', open: {}, requested: false };
+    this.CAT_CLS = { rate: 'tag tag-green', life: 'tag tag-amber', stock: 'tag tag-violet', fund: 'tag tag-sky', pension: 'tag tag-rose', industry: 'tag tag-gray' };
+    this.CATS = [
+      { key: 'all', label: '전체' },
+      { key: 'rate', label: '금리·물가' },
+      { key: 'life', label: '돈과 생활' },
+      { key: 'stock', label: '주식' },
+      { key: 'fund', label: '펀드·ETF' },
+      { key: 'pension', label: '연금·세금' },
+      { key: 'industry', label: '금융산업' }
+    ];
+    this.TERMS = [
+      { term: '기준금리', alias: 'Base Rate', cat: 'rate', one: '한국은행이 정하는 나라 전체 금리의 기준점',
+        body: '한국은행 금융통화위원회가 1년에 8번 회의를 열어 정해요. 기준금리가 오르면 은행 예금과 대출 금리도 따라 오르는 편이에요.',
+        ex: '기준금리가 내려가면 예금 이자도 줄어들 수 있어요.', lesson: 'E트랙 L2: 금리·환율과 주가' },
+      { term: '인플레이션', alias: 'Inflation', cat: 'rate', one: '물가가 전반적으로 계속 오르는 현상',
+        body: '같은 돈으로 살 수 있는 물건이 줄어드는 것과 같아요. 작년에 1,000원이던 과자가 1,100원이 됐다면 내 돈의 힘이 약해진 거예요.',
+        ex: '인플레이션이 이어지면 저축만으로는 돈의 가치를 지키기 어려울 수 있어요.', lesson: 'E트랙 L1: 물가와 인플레이션' },
+      { term: '소비자물가지수(CPI)', alias: 'Consumer Price Index', cat: 'rate', one: '가계가 자주 사는 물건과 서비스의 가격 변화를 보여 주는 지수',
+        body: '쌀, 휘발유, 외식비, 교통비처럼 생활에 많이 쓰는 수백 개 품목의 가격을 모아 계산해요. 정부 통계로 매달 초에 발표돼요.',
+        ex: '소비자물가가 1년 전보다 2% 올랐다면, 평균적으로 1만 원이던 장바구니가 1만 200원이 된 셈이에요.', lesson: 'E트랙 L1: 물가와 인플레이션' },
+      { term: '환율', alias: 'Exchange Rate', cat: 'rate', one: '다른 나라 돈과 우리 돈을 바꾸는 비율',
+        body: '원/달러 환율이 1,400원이면 1달러를 사는 데 1,400원이 필요해요. 환율이 오르면 원화 가치가 떨어져 해외 직구나 여행이 비싸져요.',
+        ex: '환율이 오르면 수출 회사는 같은 1달러어치를 팔아도 원화를 더 많이 받아요.', lesson: 'E트랙 L2: 금리·환율과 주가' },
+      { term: '복리', alias: 'Compound Interest', cat: 'life', one: '이자에도 이자가 붙는 방식',
+        body: '원금에서 생긴 이자를 원금에 더해 다음 이자를 계산해요. 기간이 길수록 처음 원금에만 이자가 붙는 단리와의 차이가 커져요.',
+        ex: '100만 원을 연 5% 복리로 10년 두면 약 163만 원이 돼요.', lesson: 'A트랙 L2: 이자와 복리' },
+      { term: '예금자보호', alias: 'Deposit Insurance', cat: 'life', one: '금융회사가 문을 닫아도 예금을 일정 금액까지 돌려받게 하는 제도',
+        body: '2025년 9월 1일부터 1인당, 금융회사 한 곳당 원금과 이자를 합쳐 1억 원까지 보호해요. 주식, 펀드, ETF 같은 투자상품은 보호 대상이 아니에요.',
+        ex: '한 은행에 1억 원이 넘게 있다면 넘는 부분은 보호받지 못할 수 있어요.', lesson: 'A트랙 L2: 예금과 적금' },
+      { term: '신용점수', alias: 'Credit Score', cat: 'life', one: '돈을 빌리고 갚아 온 기록을 점수로 나타낸 것',
+        body: '1,000점 만점으로 나타내요. 카드값이나 통신비를 늦게 내면 점수가 떨어질 수 있고, 점수가 낮으면 돈을 빌리기 어렵거나 이자가 비싸져요.',
+        ex: '카드값을 한 번 밀렸더니 신용점수가 떨어졌어요.', lesson: 'A트랙 L2: 신용점수' },
+      { term: '체크카드', alias: 'Debit Card', cat: 'life', one: '결제하면 내 통장에서 바로 돈이 빠져나가는 카드',
+        body: '통장에 있는 돈만큼만 쓸 수 있어서 빚이 생기지 않아요. 청소년도 보호자 동의를 받아 만들 수 있고, 나이 기준은 카드사마다 달라요.',
+        ex: '용돈을 체크카드로 쓰면 어디에 얼마 썼는지 앱에서 바로 볼 수 있어요.', lesson: 'A트랙 L1: 용돈 예산' },
+      { term: '주식', alias: 'Stock', cat: 'stock', one: '회사의 주인이 될 수 있는 권리를 잘게 나눈 조각',
+        body: '주식을 가진 사람을 주주라고 해요. 회사가 성장하면 주가가 오를 수 있고, 회사가 어려워지면 내려갈 수 있어요.',
+        ex: '어떤 회사 주식 1주를 사면 아주 작은 부분이지만 그 회사의 주인이 돼요.', lesson: 'C트랙 L1: 주식이란' },
+      { term: '배당', alias: 'Dividend', cat: 'stock', one: '회사가 번 이익의 일부를 주주에게 나눠 주는 돈',
+        body: '1년에 한 번 주는 회사도 있고 분기마다 주는 회사도 있어요. 배당은 의무가 아니라서 이익이 나도 주지 않을 수 있어요.',
+        ex: '이 회사는 1주당 1,000원을 배당하기로 했어요.', lesson: 'C트랙 L2: 장기투자와 배당' },
+      { term: 'PER', alias: 'Price Earnings Ratio, 주가수익비율', cat: 'stock', one: '주가가 1주당 이익의 몇 배인지 보여 주는 숫자',
+        body: '주가를 주당순이익(EPS)으로 나눠 구해요. 같은 업종 회사끼리 비교할 때 쓰고, 낮다고 무조건 싼 것은 아니에요.',
+        ex: '이 회사의 PER은 18.4배로 업종 평균 22.0배보다 낮아요.', lesson: 'C트랙 L3: 재무제표 읽기' },
+      { term: '시가총액', alias: 'Market Capitalization', cat: 'stock', one: '회사 주식 전체를 지금 주가로 계산한 값',
+        body: '주가에 발행 주식 수를 곱해서 구해요. 시장이 그 회사의 몸값을 얼마로 보는지 보여 줘요.',
+        ex: '주가가 5만 원이고 주식이 1,000만 주라면 시가총액은 5,000억 원이에요.', lesson: 'C트랙 L1: 주식이란' },
+      { term: '코스피', alias: 'KOSPI', cat: 'stock', one: '유가증권시장에 상장된 회사들의 주가 흐름을 보여 주는 지수',
+        body: '1980년 1월 4일의 시가총액을 100으로 정하고 지금과 비교해요. 기술·성장 기업이 많은 코스닥은 따로 계산하는 다른 시장이에요.',
+        ex: '코스피가 1.2% 올랐다면 상장 회사들의 시가총액을 모두 더한 값이 1.2% 늘었다는 뜻이에요.', lesson: 'E트랙 L3: 코스피·코스닥' },
+      { term: '펀드', alias: 'Fund', cat: 'fund', one: '여러 사람의 돈을 모아 전문가가 대신 투자하는 상품',
+        body: '자산운용사가 모은 돈을 주식, 채권 등에 나눠 투자하고 수익과 손실을 투자자에게 나눠요. 원금이 보장되지 않아요.',
+        ex: '펀드는 보수를 내는 대신 직접 종목을 고르지 않아도 돼요.', lesson: 'D트랙 L2: 펀드와 ETF' },
+      { term: 'ETF', alias: 'Exchange Traded Fund, 상장지수펀드', cat: 'fund', one: '거래소에서 주식처럼 사고파는 펀드',
+        body: '코스피200 같은 지수를 따라가도록 만든 상품이 많아요. 한 주만 사도 여러 회사에 나눠 투자하는 효과가 있어요.',
+        ex: '배터리 ETF는 배터리 관련 회사 여러 곳을 한 바구니에 담았어요.', lesson: 'D트랙 L2: 펀드와 ETF' },
+      { term: '총보수', alias: 'Total Fee', cat: 'fund', one: '펀드나 ETF를 맡긴 대가로 1년 동안 내는 비용의 비율',
+        body: '운용사, 판매사 등에 나눠 내는 보수를 합친 값이에요. 따로 돈을 내는 게 아니라 펀드 자산에서 매일 조금씩 빠져나가요.',
+        ex: '총보수가 연 0.45%면 100만 원을 1년 맡길 때 약 4,500원이 비용으로 빠져요.', lesson: 'D트랙 L2: 펀드와 ETF' },
+      { term: '분산투자', alias: 'Diversification', cat: 'fund', one: '돈을 여러 곳에 나눠 담아 위험을 줄이는 방법',
+        body: '한 회사가 어려워져도 다른 곳이 버텨 주면 전체 손실이 작아져요. 같은 업종끼리만 나누면 효과가 작아요.',
+        ex: '달걀을 한 바구니에 담지 말라는 말이 분산투자를 뜻해요.', lesson: 'C트랙 L2: 분산과 위험' },
+      { term: '국민연금', alias: 'National Pension', cat: 'pension', one: '일하는 동안 보험료를 내고 노후에 매달 받는 나라의 연금',
+        body: '국내에 사는 만 18세 이상 만 60세 미만이 가입 대상이에요. 직장인은 월급에서 보험료가 빠져나가고, 회사도 같은 금액을 함께 내요.',
+        ex: '첫 월급 명세서를 보면 국민연금 보험료가 빠져나간 걸 볼 수 있어요.', lesson: 'D트랙 L3: 연금 3층 구조' },
+      { term: '연금저축', alias: 'Pension Savings', cat: 'pension', one: '노후를 위해 스스로 모으는 연금 계좌',
+        body: '넣은 돈만큼 세금을 돌려받는 세액공제 혜택이 있고, 만 55세 이후 연금으로 나눠 받아요. 가입 나이 제한이 없어 청소년도 보호자와 함께 만들 수 있어요.',
+        ex: '연금저축을 중간에 해지하면 세금을 더 낼 수 있어요.', lesson: 'D트랙 L3: 연금저축·IRP·ISA' },
+      { term: 'IRP', alias: 'Individual Retirement Pension, 개인형 퇴직연금', cat: 'pension', one: '퇴직금을 받아 두거나 스스로 더 모을 수 있는 개인 퇴직연금 계좌',
+        body: '소득이 있는 사람이 만들 수 있어요. 연금저축과 합쳐 정해진 한도까지 세액공제를 받을 수 있어요.',
+        ex: '회사를 옮기면서 받은 퇴직금을 IRP 계좌로 받았어요.', lesson: 'D트랙 L3: 연금저축·IRP·ISA' },
+      { term: 'ISA', alias: 'Individual Savings Account, 개인종합자산관리계좌', cat: 'pension', one: '예금, 펀드, ETF를 한 계좌에 담고 세금 혜택을 받는 통장',
+        body: '만 19세 이상, 또는 근로소득이 있는 만 15세 이상이 만들 수 있어요. 계좌 안에서 생긴 이익은 정해진 금액까지 세금을 내지 않아요.',
+        ex: 'ISA로 ETF를 사면 이익에 붙는 세금을 줄일 수 있어요.', lesson: 'D트랙 L3: 연금저축·IRP·ISA' },
+      { term: '투자은행(IB)', alias: 'Investment Bank', cat: 'industry', one: '기업이 큰돈을 마련하거나 회사를 사고팔 때 돕는 금융회사',
+        body: '주식·채권 발행, 상장, M&A 자문 같은 일을 맡아요. 한국에서는 주로 증권사의 IB 부서가 이런 일을 해요.',
+        ex: '이 회사의 상장은 한 증권사 IB 부서가 맡아 준비했어요.', lesson: 'F트랙 L3: 투자은행·사모펀드·VC' },
+      { term: 'M&A', alias: 'Mergers and Acquisitions, 인수합병', cat: 'industry', one: '회사를 사들이거나(인수) 두 회사를 하나로 합치는(합병) 일',
+        body: '새 기술이나 시장을 빨리 얻으려고 해요. 인수 가격이 적절한지, 합친 뒤 시너지가 날지가 중요해요.',
+        ex: '대기업이 AI 스타트업을 인수해 기술팀을 한 번에 얻었어요.', lesson: 'F트랙 L4: M&A 사례 스터디' },
+      { term: 'IPO', alias: 'Initial Public Offering, 기업공개', cat: 'industry', one: '회사가 처음으로 주식을 일반 투자자에게 팔고 거래소에 상장하는 일',
+        body: '회사는 큰돈을 마련하고, 투자자는 그 회사 주식을 거래소에서 사고팔 수 있게 돼요. 공모주 청약으로 상장 전에 주식을 받을 수도 있어요.',
+        ex: '상장 첫날 주가는 공모가보다 크게 오를 수도, 내릴 수도 있어요.', lesson: 'F트랙 L2: 상장(IPO)' },
+      { term: '사모펀드(PEF)', alias: 'Private Equity Fund', cat: 'industry', one: '소수 투자자의 큰돈을 모아 회사를 사들이고 가치를 높여 되파는 펀드',
+        body: '회사를 인수해 경영을 바꾸고 몇 년 뒤 더 비싸게 팔아 수익을 내요. 주로 연기금 같은 기관이 투자하고, 일반 개인이 쉽게 가입하는 상품은 아니에요.',
+        ex: '사모펀드가 회사를 인수한 뒤 3년 만에 다른 회사에 팔았어요.', lesson: 'F트랙 L3: 투자은행·사모펀드·VC' }
+    ];
+    this.QUICK = ['기준금리', '인플레이션', '시가총액'];
+  }
+  pageVals() {
+    const st = this.state || {};
+    const raw = typeof st.query === 'string' ? st.query : '';
+    const cat = st.cat || 'all';
+    const open = st.open || {};
+    const norm = (s) => String(s).toLowerCase().replace(/\s+/g, '');
+    const q = norm(raw);
+    const catLabel = {};
+    this.CATS.forEach((c) => { catLabel[c.key] = c.label; });
+    const matchQ = (t) => q === '' || norm(t.term + t.alias + t.one + t.body).indexOf(q) >= 0;
+    const list = this.TERMS.filter((t) => (cat === 'all' || t.cat === cat) && matchQ(t));
+    const chips = this.CATS.map((c) => ({
+      label: c.label,
+      count: this.TERMS.filter((t) => (c.key === 'all' || t.cat === c.key) && matchQ(t)).length,
+      pressed: c.key === cat ? 'true' : 'false',
+      pick: () => this.setState({ cat: c.key })
+    }));
+    const terms = list.map((t, i) => {
+      const isOpen = !!open[t.term];
+      return {
+        term: t.term, alias: t.alias, cat: catLabel[t.cat], catCls: this.CAT_CLS[t.cat] || 'tag tag-gray', one: t.one, body: t.body, ex: t.ex, lesson: t.lesson,
+        open: isOpen,
+        delay: (Math.min(i, 9) * 45) + 'ms',
+        expanded: isOpen ? 'true' : 'false',
+        toggle: () => { const next = Object.assign({}, open); next[t.term] = !isOpen; this.setState({ open: next }); }
+      };
+    });
+    const trimmed = raw.trim();
+    let countPre = '전체 ';
+    let countSuf = '개 용어';
+    if (trimmed !== '') { countPre = '‘' + trimmed + '’ 검색 결과 '; countSuf = '개' + (cat !== 'all' ? ' (' + catLabel[cat] + ')' : ''); }
+    else if (cat !== 'all') countPre = catLabel[cat] + ' ';
+    const countText = countPre + list.length + countSuf;
+    const readValue = (e) => {
+      if (typeof e === 'string') return e;
+      if (e && e.target && typeof e.target.value === 'string') return e.target.value;
+      if (e && typeof e.value === 'string') return e.value;
+      return '';
+    };
+    return {
+      query: raw,
+      hasQuery: raw !== '',
+      onQuery: (e) => this.setState({ query: readValue(e) }),
+      clearQuery: () => this.setState({ query: '' }),
+      quick: this.QUICK.map((w) => ({ label: w, pick: () => { const next = Object.assign({}, open); next[w] = true; this.setState({ query: w, cat: 'all', open: next }); } })),
+      chips: chips,
+      terms: terms,
+      countText: countText,
+      cnt: this.fcqNum(list.length, { id: 'gcount', pre: countPre, suf: countSuf, width: String(this.TERMS.length).length, dur: 600, label: countText }),
+      hasResults: list.length > 0,
+      noResults: list.length === 0,
+      emptyTitle: trimmed !== '' ? '‘' + trimmed + '’에 맞는 용어가 아직 없어요' : '이 분야에 맞는 용어가 없어요',
+      resetAll: () => this.setState({ query: '', cat: 'all' }),
+      requestText: st.requested ? '요청을 받았어요. 검수를 거쳐 사전에 추가되면 알려 드릴게요. (예시 동작)' : '',
+      requestTerm: () => this.setState({ requested: true })
+    };
+  }
+}
+FCQ.boot(Component);
+}
+</script>
+</body>
+</html>

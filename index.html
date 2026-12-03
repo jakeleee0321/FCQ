@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCQ: 하루 5분 금융 공부</title>
+<meta name="description" content="청소년이 뉴스 속 금리·물가·주식 이야기를 쉬운 말로 이해하도록 돕는 금융 공부 서비스예요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FCQ">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="FCQ: 하루 5분 금융 공부">
+<meta property="og:description" content="청소년이 뉴스 속 금리·물가·주식 이야기를 쉬운 말로 이해하도록 돕는 금융 공부 서비스예요.">
+<meta property="og:url" content="https://jakeleee0321.github.io/FCQ/">
+<meta property="og:image" content="https://jakeleee0321.github.io/FCQ/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jakeleee0321.github.io/FCQ/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fcq.css?v=c692a2d392">
+<style>
+.hero{background:var(--bg)}
+.check{display:inline-flex;align-items:center;gap:6px}
+.check svg{flex:none;color:var(--ac)}
+.live-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ac-b);box-shadow:0 0 0 3px var(--ac-t2)}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:20px;padding:24px;border:1px solid transparent;border-radius:16px;background:var(--sf);box-shadow:0 0 0 1px var(--ring),0 1px 2px -1px rgba(0,0,0,.06),0 2px 4px 0 rgba(0,0,0,.04);transition-property:box-shadow;transition-duration:150ms;transition-timing-function:ease-out}
+.tile-wide{grid-column:span 2}
+.tile-full{grid-column:1 / -1}
+.tile-visual{flex:1;display:flex;flex-direction:column;justify-content:center}
+.tile-text{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.tile-text h3{margin:0;font-size:1.125rem;font-weight:700;line-height:1.4}
+.tile-text p{margin:0;color:var(--tx3);line-height:1.7}
+.tile-text a{margin-top:4px;font-size:0.9375rem;font-weight:600}
+@media (max-width:860px){.bento{grid-template-columns:minmax(0,1fr)}.tile-wide{grid-column:auto}}
+@media (hover:hover){.tile:hover{box-shadow:0 0 0 1px var(--ring2),0 1px 2px -1px rgba(0,0,0,.08),0 2px 4px 0 rgba(0,0,0,.06)}}
+.chart-box{position:relative;aspect-ratio:400 / 140}
+.chart-box svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart-pt{position:absolute;font-size:0.8125rem;font-weight:700;line-height:1;white-space:nowrap}
+.draw-line{stroke-dasharray:1;stroke-dashoffset:0}
+.count{font-size:clamp(3.5rem,6vw,4.5rem);font-weight:700;line-height:1;letter-spacing:-0.04em}
+.mini-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;width:100%;max-width:14rem;margin-top:20px}
+.mini-grid span{aspect-ratio:1;border-radius:4px;background:var(--ac-r1)}
+.mini-grid span:nth-child(n+7){background:var(--ac-r2)}
+.mini-grid span:nth-child(n+13){background:var(--ac-r3)}
+.mini-grid span:nth-child(n+19){background:var(--ac-b)}
+.switch-list{display:flex;flex-direction:column;gap:6px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:8px 12px 8px 14px;border:1px solid transparent;border-radius:12px;background:var(--ac-bg2);color:var(--tx);font:inherit;font-size:0.9375rem;font-weight:500;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition-property:background-color,scale;transition-duration:150ms;transition-timing-function:ease-out}
+.switch{flex:none;position:relative;width:40px;height:24px;border-radius:999px;background:var(--tx5);transition-property:background-color;transition-duration:200ms;transition-timing-function:ease-out}
+.knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition-property:translate;transition-duration:200ms;transition-timing-function:cubic-bezier(.2,0,0,1)}
+.switch-row[aria-checked="true"] .switch{background:var(--ac)}
+.switch-row[aria-checked="true"] .knob{translate:16px 0}
+@media (hover:hover){.switch-row:hover{background:var(--ac-bg3)}}
+.term{display:flex;flex-direction:column;gap:16px;padding:16px 20px 20px;border-radius:14px;background:var(--ac-d);color:#FFFFFF;font-size:0.9375rem;line-height:1.6}
+.term-bar{font-size:0.8125rem;font-weight:600;color:var(--ac-on3)}
+.type-line{display:flex;flex-direction:column;gap:12px}
+.term-q{margin:0;display:flex;align-items:baseline;gap:10px;min-height:1.6em;font-size:1.0625rem;font-weight:500}
+.term-prompt{flex:none;color:var(--ac-m);font-weight:700}
+.q-text{white-space:pre-wrap}
+.caret{display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-0.18em;background:var(--ac-m)}
+.term-a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;background:var(--ac-d2)}
+.term-a b{font-size:0.75rem;font-weight:700;color:var(--ac-m)}
+.level-pill{display:flex;align-items:baseline;gap:10px;padding:12px 16px;border-radius:12px}
+.level-pill b{font-size:0.8125rem;font-weight:700;color:var(--ac-x)}
+.track-badge{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:var(--ac-t);color:var(--ac-h);font-weight:700}
+.icon-dot{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--ac-t);color:var(--ac)}
+@keyframes draw-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes type-cycle{0%,80%{opacity:1}82%,100%{opacity:0}}
+@keyframes type-char{0%,19.99%{font-size:0}20%,100%{font-size:1em}}
+@keyframes answer-cycle{0%,25%{opacity:0;translate:0 4px}29%,100%{opacity:1;translate:0 0}}
+@keyframes blink{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+.switch-row:active{scale:0.98}
+.draw-line{animation:draw-line 1.6s cubic-bezier(.22,1,.36,1) .3s both}
+.draw-fill,.draw-dot,.chart-pt{animation:fade-in .6s ease-out 1.2s both}
+.type-line{animation:type-cycle 7s linear infinite}
+.tch{animation:type-char 7s linear infinite}
+.term-a{animation:answer-cycle 7s ease-out infinite}
+.caret{animation:blink 1s linear infinite}
+}
+.dash-stats{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dash-stat{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dash-stat + .dash-stat{padding-left:16px;border-left:1px solid var(--ln)}
+.dash-stat dt{font-size:0.75rem;font-weight:600;color:var(--tx3)}
+.dash-stat dd{margin:0;font-size:1.375rem;font-weight:700;line-height:1.3;letter-spacing:-0.01em}
+.bars{display:flex;align-items:flex-end;gap:6px;height:84px}
+.bar{flex:1;border-radius:4px 4px 0 0;background:var(--ac-r2b)}
+.bar:last-child{background:var(--ac)}
+.dash-news li + li{border-top:1px solid var(--ln)}
+.bar-days{display:flex;gap:6px;font-size:0.6875rem;color:var(--tx4);text-align:center}
+.bar-days span{flex:1}
+.bar-days span:last-child{color:var(--ac);font-weight:700}
+@media (prefers-reduced-motion:no-preference){
+.bars .bar:nth-child(1){animation-delay:560ms}.bars .bar:nth-child(2){animation-delay:630ms}.bars .bar:nth-child(3){animation-delay:700ms}.bars .bar:nth-child(4){animation-delay:770ms}.bars .bar:nth-child(5){animation-delay:840ms}.bars .bar:nth-child(6){animation-delay:910ms}.bars .bar:nth-child(7){animation-delay:980ms}
+.tile{transition-property:box-shadow,translate}
+@media (hover:hover){.tile:hover{translate:0 -2px}}
+[data-io="on"] .tile:not(.is-in) :is(.draw-line,.draw-fill,.draw-dot,.chart-pt,.type-line,.tch,.term-a,.caret){animation-play-state:paused}
+}
+.stage{position:relative;perspective:1200px}
+.dash-card{position:relative;isolation:isolate}
+.dash-card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%),color-mix(in srgb,var(--ac-b) 10%,transparent),transparent 65%);opacity:0;transition:opacity 250ms ease-out}
+.stage[data-hot="on"] .dash-card::after{opacity:1}
+.float-chip{position:absolute;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:var(--sf2);color:var(--tx);font-size:0.875rem;font-weight:700;white-space:nowrap;pointer-events:none;box-shadow:0 0 0 1px var(--ring),0 10px 28px -8px rgba(0,0,0,.18)}
+.chip-ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--ac-b)}
+.chip-a{top:-30px;right:28px}
+.chip-b{bottom:-22px;left:-28px}
+@media (max-width:860px){.float-chip{display:none}}
+@media (prefers-reduced-motion:no-preference){
+.dash-card{transform:rotateX(calc(var(--my, 0) * -5deg)) rotateY(calc(var(--mx, 0) * 7deg));transition:transform 500ms cubic-bezier(.22,1,.36,1)}
+.chip-a{transform:translate3d(calc(var(--mx, 0) * 22px), calc(var(--my, 0) * 6px), 0);transition:transform 700ms cubic-bezier(.22,1,.36,1)}
+.chip-b{transform:translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -6px), 0);transition:transform 850ms cubic-bezier(.22,1,.36,1)}
+}
+@media (prefers-reduced-motion:reduce){.switch,.knob{transition:none}}
+.iso{position:relative;display:flex;flex-direction:column;min-height:540px;border-radius:24px;background:var(--sf);box-shadow:0 0 0 1px var(--ring),0 1px 2px -1px rgba(0,0,0,.06),0 2px 4px 0 rgba(0,0,0,.04);overflow:hidden;isolation:isolate;-webkit-user-select:none;user-select:none}
+.iso:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.iso::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(var(--sub2),var(--sf) 45%,var(--sub3));pointer-events:none}
+.iso::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--ac-b) 13%,transparent),transparent 70%);opacity:0;transition:opacity 300ms ease-out}
+.iso[data-hot="on"]::after{opacity:1}
+.iso-stage-wrap{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:400px;padding:32px 16px 8px}
+.iso-stage{position:relative;width:100%;max-width:768px;height:320px;transform:perspective(1200px) rotateX(calc(var(--my,0) * -4.2deg)) rotateY(calc(var(--mx,0) * 5.4deg))}
+.iso-slot{position:absolute;left:50%;top:50%;width:184px;height:224px;margin:-112px 0 0 -92px;pointer-events:none}
+.iso-card{position:relative;width:100%;height:100%;pointer-events:auto}
+.iso-face{position:relative;width:100%;height:100%;overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px var(--ring3),0 20px 25px -5px rgba(0,0,0,.06),0 8px 10px -6px rgba(0,0,0,.05)}
+.iso-hit{position:absolute;inset:0;z-index:1;padding:0;border:0;border-radius:12px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.iso-hit:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.iso-t{position:relative;font-size:0.8125rem;font-weight:600;line-height:1.4;letter-spacing:-0.01em;color:#2B2D33;text-align:center}
+.iso-frosted{display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px var(--ring3),0 20px 25px -5px rgba(0,0,0,.05)}
+.iso-paper{display:flex;flex-direction:column;background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.iso-paper-band{position:relative;height:45%;display:flex;align-items:center;justify-content:center;padding:0 12px 0 24px;border-bottom:1px solid rgba(168,162,158,.5);background-color:#E7E5E4;background-image:radial-gradient(rgba(68,64,60,.12) .6px,transparent .9px);background-size:3px 3px}
+.iso-paper-pill{padding:4px 14px;border:1px solid rgba(168,162,158,.55);border-radius:999px;background:rgba(245,245,244,.9);font-size:0.75rem;font-weight:700;color:#44403C;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.iso-paper-glass{flex:1;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px 14px;background:linear-gradient(rgba(255,255,255,.25),rgba(231,229,228,.3))}
+.iso-paper-note{font-size:0.6875rem;font-weight:600;color:var(--tx4)}
+.iso-window{display:flex;flex-direction:column;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.iso-window-bar{display:flex;align-items:center;justify-content:flex-end;gap:6px;height:28px;padding:0 12px;border-bottom:1px solid rgba(23,24,28,.08);background:rgba(255,255,255,.35)}
+.iso-window-bar span{width:6px;height:6px;border-radius:50%;background:rgba(23,24,28,.2)}
+.iso-window-body{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:0 12px 0 24px}
+.iso-window-body::before{content:"";position:absolute;inset:12px;border:1px solid rgba(23,24,28,.1);border-radius:8px}
+.iso-mesh{display:flex;flex-direction:column;background:var(--ackh);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 20px 25px -5px color-mix(in srgb,var(--ac-d) 25%,transparent)}
+.iso-blob{position:absolute;border-radius:50%;filter:blur(24px);pointer-events:none}
+.iso-blob.b1{top:-24px;left:16px;width:144px;height:144px;background:rgba(245,245,244,.45)}
+.iso-blob.b2{top:40px;right:-16px;width:144px;height:144px;background:color-mix(in srgb,var(--ac-m) 60%,transparent)}
+.iso-blob.b3{bottom:16px;left:8px;width:128px;height:128px;background:color-mix(in srgb,var(--ac-r2) 45%,transparent)}
+.iso-blob.b4{bottom:-24px;right:16px;width:112px;height:112px;background:color-mix(in srgb,var(--ac-d) 70%,transparent);filter:blur(16px)}
+.iso-mesh-title{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:0 12px 0 24px;font-size:0.9375rem;font-weight:700;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.iso-mesh-cap{position:relative;display:flex;justify-content:space-between;gap:8px;padding:7px 12px 7px 24px;border-top:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:0.6875rem;font-weight:600;color:rgba(255,255,255,.92)}
+.iso-cta{display:flex;flex-direction:column;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.iso-cta-mid{flex:1}
+.iso-cta-foot{padding:8px 14px 10px 16px;border-top:1px solid rgba(23,24,28,.08);background:rgba(255,255,255,.5);text-align:right;font-size:0.6875rem;line-height:1.5;color:var(--tx4)}
+.iso-cta-foot b{display:block;font-weight:700;color:var(--tx2)}
+.iso-cta-btn{position:absolute;left:calc(50% + 10px);top:38%;z-index:2;translate:-50% -50%;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding-inline:18px;border-radius:999px;background:var(--ac);color:var(--on-ac);font-size:0.8125rem;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 4px 10px -2px color-mix(in srgb,var(--ac-d) 40%,transparent);transition:filter 150ms ease-out,scale 150ms ease-out}
+.iso-cta-btn::before{content:"";position:absolute;inset:-5px -4px}
+.iso-cta-btn:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.iso-metric{display:flex;flex-direction:column;justify-content:space-between;padding:18px 16px 16px 30px;background:#F5F5F4}
+.iso-metric-n{font-size:2.5rem;font-weight:600;line-height:1;letter-spacing:-0.02em;color:var(--ac)}
+.iso-metric-ticks{display:flex;justify-content:space-between;padding-left:48px;font-size:0.6875rem;font-weight:600;color:var(--tx4)}
+.iso-metric-bar{height:24px;margin-top:6px;overflow:hidden;border-radius:6px;background:#E7E5E4;box-shadow:inset 0 0 0 1px var(--ring2)}
+.iso-metric-fill{display:block;width:48%;height:100%;background:var(--ac-b)}
+.iso-illust{background:#E7E5E4}
+.iso-illust svg{display:block;width:100%;height:100%}
+.iso-illust-t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px 0 0 18px;font-size:0.8125rem;font-weight:700;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.mono-front{fill:var(--ackh)}.mono-top{fill:var(--ack)}.mono-side{fill:var(--ac-d)}.mono-hi{fill:color-mix(in srgb,var(--ack) 35%,transparent)}.mono-line{stroke:color-mix(in srgb,var(--ac-m) 28%,transparent)}.stem{stroke:var(--ac-d)}.leaf-1{fill:var(--ack)}.leaf-2{fill:var(--ackh)}.leaf-3{fill:var(--ac-b)}
+.iso-foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:4px clamp(16px,2.5vw,28px) 20px}
+.iso-ctrl{display:flex;align-items:center;gap:8px;min-width:180px}
+.iso-mid{display:flex;justify-content:center;flex:1 1 auto;min-width:0}
+.iso-end{display:flex;justify-content:flex-end;min-width:180px}
+.iso-ib{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--ln2);border-radius:50%;background:color-mix(in srgb,var(--sf) 90%,transparent);color:var(--tx3);cursor:pointer;-webkit-tap-highlight-color:transparent;transition-property:background-color,color,border-color,scale;transition-duration:150ms;transition-timing-function:ease-out}
+.iso-ib::before{content:"";position:absolute;inset:-4px}
+.iso-ib[aria-pressed="true"]{border-color:var(--ac-bd);background:var(--ac-t);color:var(--ac-h)}
+.iso-ib:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.iso-pill{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:0;padding:6px 14px;border:1px solid var(--ln2);border-radius:999px;background:color-mix(in srgb,var(--sf) 94%,transparent);font-size:0.8125rem;line-height:1.3;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.iso-pill-cat{padding:2px 8px;border-radius:999px;background:var(--ac-t);color:var(--ac-h);font-size:0.75rem;font-weight:700}
+.iso-pill-title{font-weight:700;color:var(--tx)}
+.iso-pill-sub{overflow:hidden;text-overflow:ellipsis;color:var(--tx3)}
+.iso-pill-n{font-size:0.75rem;color:var(--tx4)}
+.iso-pill-rest{position:relative;min-height:44px;color:var(--tx2);font:inherit;font-size:0.8125rem;font-weight:600;cursor:pointer}
+.iso-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:8px;font-size:0.875rem;font-weight:600;text-decoration:none}
+@media (hover:hover){.iso-ib:hover{background:var(--fill);color:var(--tx)}.iso-ib[aria-pressed="true"]:hover{background:var(--ac-t2);color:var(--ac-h)}.iso-pill-rest:hover{color:var(--tx)}.iso-cta-btn:hover{filter:brightness(1.08)}}
+@keyframes fcq-pill{from{opacity:0;translate:0 4px}}
+@media (prefers-reduced-motion:no-preference){
+.iso-stage{transition:transform 600ms cubic-bezier(.22,1,.36,1)}
+.iso-card{transition:transform 560ms cubic-bezier(.22,1,.36,1),opacity 280ms ease-out}
+.iso-pill{animation:fcq-pill 180ms ease-out both}
+.iso-ib:active,.iso-cta-btn:active{scale:.95}
+}
+@media (max-width:1023px){.iso-stage{scale:.92}}
+@media (max-width:767px){.iso-stage{scale:.8}.iso-pill-sub{display:none}.iso-stage-wrap{min-height:340px}}
+@media (max-width:560px){.iso-stage{scale:.56}.iso-stage-wrap{min-height:250px;padding-top:16px}.iso{min-height:0}.iso-ctrl,.iso-end{min-width:0}.iso-foot{justify-content:center}}
+
+.st-wall,.st-wash,.st-floor,.st-plinth,.st-plinth-s,.st-paper,.st-shadow{transition:fill 450ms ease-out}
+#top[data-mode="dark"] .switch-row[aria-checked="true"] .knob{background:var(--on-ac)}
+#top[data-mode="dark"] .iso-face{box-shadow:0 0 0 1px var(--ring3),0 20px 25px -5px rgba(0,0,0,.45),0 8px 10px -6px rgba(0,0,0,.35)}
+#top[data-mode="dark"] .iso-t{color:#E4E5E9}
+#top[data-mode="dark"] .iso-frosted{background:rgba(44,45,50,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px var(--ring3),0 20px 25px -5px rgba(0,0,0,.45)}
+#top[data-mode="dark"] .iso-paper{background:rgba(44,45,50,.5)}
+#top[data-mode="dark"] .iso-paper-band{border-bottom-color:rgba(120,113,108,.45);background-color:#292524;background-image:radial-gradient(rgba(231,229,228,.09) .6px,transparent .9px)}
+#top[data-mode="dark"] .iso-paper-pill{border-color:rgba(120,113,108,.55);background:rgba(41,37,36,.92);color:#E7E5E4}
+#top[data-mode="dark"] .iso-paper-glass{background:linear-gradient(rgba(255,255,255,.04),rgba(41,37,36,.35))}
+#top[data-mode="dark"] .iso-window{background:rgba(44,45,50,.62)}
+#top[data-mode="dark"] .iso-window-bar{border-bottom-color:rgba(255,255,255,.08);background:rgba(255,255,255,.04)}
+#top[data-mode="dark"] .iso-window-bar span{background:rgba(255,255,255,.24)}
+#top[data-mode="dark"] .iso-window-body::before{border-color:rgba(255,255,255,.12)}
+#top[data-mode="dark"] .iso-mesh{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 20px 25px -5px rgba(0,0,0,.45)}
+#top[data-mode="dark"] .iso-blob.b1{background:rgba(245,245,244,.16)}
+#top[data-mode="dark"] .iso-cta{background:rgba(44,45,50,.8)}
+#top[data-mode="dark"] .iso-cta-foot{border-top-color:rgba(255,255,255,.08);background:rgba(255,255,255,.04)}
+#top[data-mode="dark"] .iso-metric{background:#1C1917}
+#top[data-mode="dark"] .iso-metric-bar{background:#292524}
+#top[data-mode="dark"] .iso-illust{background:#292524}
+#top[data-mode="dark"] .st-wall{fill:#292524}#top[data-mode="dark"] .st-wash{fill:#44403C;fill-opacity:.35}#top[data-mode="dark"] .st-floor{fill:#0C0A09;fill-opacity:.9}#top[data-mode="dark"] .st-plinth{fill:#292524}#top[data-mode="dark"] .st-plinth-s{fill:#000000;fill-opacity:.6}#top[data-mode="dark"] .st-paper{fill:#44403C;fill-opacity:1}#top[data-mode="dark"] .st-shadow{fill:#000000;fill-opacity:.65}
+.intro{color:#FFFFFF;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}
+.intro-gl,.intro-still{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 500ms ease}
+.intro[data-gl="on"] .intro-gl{opacity:1}
+.intro[data-gl="off"] .intro-still{opacity:1}
+.intro-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,30px);padding:24px;pointer-events:none;text-align:center}
+.intro-slot{width:min(72vw,940px);aspect-ratio:263/100}
+.intro-tag,.intro-line{margin:0;opacity:0;transition:opacity 280ms ease}
+.intro-tag{font-size:0.8125rem;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:var(--ac-m)}
+.intro-line{margin-top:-8px;font-size:clamp(1rem,1.5vw,1.1875rem);font-weight:600;color:var(--ac-on)}
+.intro[data-phase="hold"] .intro-tag,.intro[data-phase="hold"] .intro-line{opacity:1;animation:fcq-rise 700ms cubic-bezier(.22,1,.36,1) both}
+.intro[data-phase="hold"] .intro-line{animation-delay:90ms}
+.intro-skip{position:absolute;top:clamp(12px,2vw,24px);right:clamp(12px,2vw,24px);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#FFFFFF;font:inherit;font-size:0.875rem;font-weight:600;cursor:pointer;transition:background-color 150ms ease-out,opacity 250ms ease}
+.intro-skip:hover{background:rgba(255,255,255,.16)}
+.intro-skip:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+.intro[data-phase="out"]{pointer-events:none}
+.intro[data-phase="out"] .curtain{animation:fcq-lift 900ms cubic-bezier(.76,0,.24,1) 200ms both}
+.intro[data-phase="out"] .intro-gl,.intro[data-phase="out"] .intro-still{opacity:0;transition:opacity 600ms ease 320ms}
+.intro[data-phase="out"] .intro-skip{opacity:0}
+@keyframes fcq-drop{from{translate:0 calc(-100% - clamp(56px,12vh,140px))}}
+.intro[data-phase="drop"] .curtain{animation:fcq-drop 640ms cubic-bezier(.76,0,.24,1) both}
+.intro-again{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:-8px;padding:0 16px 0 14px;border:1px solid var(--ln);border-radius:999px;background:transparent;color:var(--tx3);font:inherit;font-size:0.875rem;font-weight:600;cursor:pointer;transition:color 150ms ease-out,border-color 150ms ease-out,background-color 150ms ease-out}
+.intro-again:hover{color:var(--ac);border-color:var(--ac)}
+.intro-again:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.intro-again svg{flex:none}
+@media (max-width:640px){.intro-slot{width:min(58vw,250px);aspect-ratio:104/158.5}}
+@media (prefers-reduced-motion:reduce){.intro,.intro-again{display:none}}
+</style>
+<script>try{if(localStorage.getItem('fcq-mode')==='dark')document.documentElement.setAttribute('data-fcq-boot','dark')}catch(e){}</script>
+</head>
+<body>
+<div id="fcq-app"></div>
+<noscript><p class="fcq-noscript">FCQ를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+<!-- Page markup: {{ value }} holes, <sc-if>, <sc-for>. Rendered by assets/fcq-runtime.js. -->
+<template id="fcq-tpl">
+<div id="top" data-theme="{{ fcqTheme }}" data-mode="{{ fcqMode }}" ref="{{ fcqRoot }}" onPointerMove="{{ fcqMove }}" onPointerLeave="{{ fcqLeave }}" onFocus="{{ fcqFocusIn }}" onBlur="{{ fcqFocusOut }}" onClick="{{ fcqTap }}" data-hold="{{ fcqHold }}" style="background: var(--bg); color: var(--tx); font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 1rem; line-height: 1.6; overflow-x: clip">
+<sc-if value="{{ inShow }}" hint-placeholder-val="{{ false }}">
+<div class="intro" data-phase="{{ inPhase }}" data-gl="{{ inGl }}" onPointerMove="{{ inMove }}" onPointerDown="{{ inDown }}" onPointerUp="{{ inUp }}" onPointerCancel="{{ inLeave }}" onPointerLeave="{{ inLeave }}">
+<div class="curtain" aria-hidden="true"><svg class="curtain-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V58C1312 118 1160 142 990 112C830 84 712 26 530 46C340 68 186 140 0 104Z"></path></svg></div>
+<canvas class="intro-still" ref="{{ inStillRef }}" aria-hidden="true"></canvas>
+<canvas class="intro-gl" ref="{{ inGlRef }}" aria-hidden="true"></canvas>
+<div class="intro-stage" aria-hidden="true">
+<div class="intro-slot" ref="{{ inSlotRef }}"></div>
+<p class="intro-tag">Finance Conquered</p>
+<p class="intro-line">하루 5분, 돈 공부라는 산을 정복해요</p>
+</div>
+<button type="button" class="intro-skip" onClick="{{ inSkip }}">건너뛰기</button>
+</div>
+</sc-if>
+<sc-if value="{{ ptShow }}" hint-placeholder-val="{{ false }}">
+<div class="pt" data-phase="{{ ptPhase }}" aria-hidden="true"><div class="curtain"><svg class="curtain-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V58C1312 118 1160 142 990 112C830 84 712 26 530 46C340 68 186 140 0 104Z"></path></svg></div><span class="pt-mark"><svg class="mark" width="56" height="56" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg></span></div>
+</sc-if>
+<header style="border-bottom: 1px solid var(--ln); background: var(--bg)">
+<div style="max-width: 1120px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px">
+<a href="index.html" aria-label="FCQ 홈" class="brand">
+<svg class="mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg>
+<svg class="logotype" width="43.35" height="16.5" viewBox="0 -2 289 110" aria-hidden="true"><path d="M0 0L57 0L57 13.5L15 13.5L15 43L50 43L50 56.5L15 56.5L15 100L0 100ZM159.61 18.29A49 51.5 0 1 0 159.61 81.71L147.4 73.7A33.5 38.5 0 1 1 147.4 26.3ZM174.61 50A51 51.5 0 1 1 276.61 50A51 51.5 0 1 1 174.61 50ZM190.11 50A35.5 38.5 0 1 0 261.11 50A35.5 38.5 0 1 0 190.11 50ZM228.01 67L249.22 67L288.22 106L267.01 106Z" fill="currentColor"></path></svg>
+</a>
+<nav class="nav" aria-label="주요 메뉴">
+<a href="today.html">오늘의 경제</a>
+<a href="learn.html">배우기</a>
+<a href="company.html">기업·ETF</a>
+<a href="glossary.html">용어 사전</a>
+<a href="about.html">소개</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<a class="btn btn-tint hide-sm" href="#download">앱 받기</a>
+<div class="pal-wrap">
+<button type="button" class="btn btn-quiet pal-btn" aria-expanded="{{ palOpen }}" aria-controls="fcq-pal" onClick="{{ togglePal }}" style="padding-inline: 12px 14px"><span class="pal-cur" aria-hidden="true"></span>테마</button>
+<sc-if value="{{ palShow }}" hint-placeholder-val="{{ false }}">
+<div class="pal-scrim" aria-hidden="true" onClick="{{ closePal }}"></div>
+<div id="fcq-pal" class="pal" role="group" aria-label="테마 고르기" onKeyDown="{{ palKey }}">
+<p class="pal-title">화면</p>
+<div class="pal-modes">
+<button type="button" class="pal-mode" aria-pressed="{{ modeLight }}" onClick="{{ pickLight }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>밝게</button>
+<button type="button" class="pal-mode" aria-pressed="{{ modeDark }}" onClick="{{ pickDark }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg>어둡게</button>
+</div>
+<p class="pal-title">포인트 색</p>
+<div class="pal-row">
+<sc-for list="{{ themes }}" as="th" hint-placeholder-count="5">
+<button type="button" class="{{ th.cls }}" aria-pressed="{{ th.pressed }}" onClick="{{ th.pick }}"><span class="pal-dot" aria-hidden="true"></span>{{ th.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+<button type="button" class="btn btn-quiet menu-btn" aria-haspopup="dialog" onClick="{{ openMenu }}" style="padding-inline: 12px 14px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>메뉴</button>
+</div>
+</div>
+</header>
+<dialog class="menu" aria-label="전체 메뉴">
+<div class="menu-inner">
+<div class="menu-top">
+<span class="brand" style="color: #FFFFFF">
+<svg class="mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg>
+<svg class="logotype" width="43.35" height="16.5" viewBox="0 -2 289 110" aria-hidden="true"><path d="M0 0L57 0L57 13.5L15 13.5L15 43L50 43L50 56.5L15 56.5L15 100L0 100ZM159.61 18.29A49 51.5 0 1 0 159.61 81.71L147.4 73.7A33.5 38.5 0 1 1 147.4 26.3ZM174.61 50A51 51.5 0 1 1 276.61 50A51 51.5 0 1 1 174.61 50ZM190.11 50A35.5 38.5 0 1 0 261.11 50A35.5 38.5 0 1 0 190.11 50ZM228.01 67L249.22 67L288.22 106L267.01 106Z" fill="currentColor"></path></svg>
+</span>
+<button type="button" class="menu-close" onClick="{{ closeMenu }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>닫기</button>
+</div>
+<div class="menu-body">
+<nav aria-label="전체 메뉴 링크">
+<ul class="menu-links">
+<li><a class="menu-link" href="today.html" onClick="{{ closeMenu }}"><span class="menu-link-label">오늘의 경제</span><span class="menu-link-desc">매일 아침 7시, 뉴스 3개 해설</span></a></li>
+<li><a class="menu-link" href="learn.html" onClick="{{ closeMenu }}"><span class="menu-link-label">배우기</span><span class="menu-link-desc">6개 트랙 × 4개 레벨 레슨</span></a></li>
+<li><a class="menu-link" href="company.html" onClick="{{ closeMenu }}"><span class="menu-link-label">기업·ETF</span><span class="menu-link-desc">숫자를 쉬운 말로 읽기</span></a></li>
+<li><a class="menu-link" href="glossary.html" onClick="{{ closeMenu }}"><span class="menu-link-label">용어 사전</span><span class="menu-link-desc">뉴스에 나오는 금융 용어 25개</span></a></li>
+<li><a class="menu-link" href="about.html" onClick="{{ closeMenu }}"><span class="menu-link-label">소개</span><span class="menu-link-desc">FCQ가 하는 일과 약속</span></a></li>
+<li><a class="menu-link" href="index.html" onClick="{{ closeMenu }}" aria-current="page"><span class="menu-link-label">홈</span><span class="menu-link-desc">FCQ 소개</span></a></li>
+</ul>
+</nav>
+<div class="menu-side">
+<p class="menu-tagline">Finance Conquered.<br>용돈 관리부터 M&amp;A까지, 하루 5분 금융 공부.</p>
+<a class="btn menu-cta" href="#download" onClick="{{ closeMenu }}">앱 출시 알림 받기</a>
+<div class="menu-pal" role="group" aria-labelledby="menu-pal-label">
+<span id="menu-pal-label" class="menu-pal-label">테마</span>
+<div class="pal-modes">
+<button type="button" class="pal-mode" aria-pressed="{{ modeLight }}" onClick="{{ pickLight }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>밝게</button>
+<button type="button" class="pal-mode" aria-pressed="{{ modeDark }}" onClick="{{ pickDark }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg>어둡게</button>
+</div>
+<div class="pal-row">
+<sc-for list="{{ themes }}" as="th" hint-placeholder-count="5">
+<button type="button" class="{{ th.cls }}" aria-pressed="{{ th.pressed }}" onClick="{{ th.pick }}"><span class="pal-dot" aria-hidden="true"></span>{{ th.label }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+<div class="menu-bottom"><span>실제 돈 없이 연습 · 종목 추천 없음 · AI 해설은 사람이 검수</span><span>서울에서 만들어요</span></div>
+</div>
+</dialog>
+
+<main>
+
+<section class="hero" style="padding-block: clamp(48px, 7vw, 96px); padding-inline: clamp(16px, 4vw, 40px)">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 999 1 480px; display: flex; flex-direction: column; align-items: flex-start; gap: 28px">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+<span class="tag rise">중고등학생을 위한 금융 학습</span>
+<h1 class="rise d1" style="margin: 0; font-size: clamp(2.25rem, 4.4vw, 3.25rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em">용돈 관리부터 M&amp;A까지, <span style="color: var(--ac)">하루 5분</span> 금융 공부</h1>
+<p class="rise d2" style="margin: 0; max-width: 34em; font-size: 1.125rem; line-height: 1.7; color: var(--tx3)">짧은 레슨으로 개념을 익히고, 가상 돈 모의투자로 직접 해 보고, 매일 아침 경제뉴스 해설로 세상과 연결해요.</p>
+</div>
+<div class="rise d3" style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn btn-primary" href="learn.html" style="min-height: 48px; padding-inline: 22px">무료로 시작하기</a>
+<a class="btn btn-quiet" href="today.html" style="min-height: 48px; padding-inline: 22px">오늘의 경제 보기</a>
+</div>
+<ul class="rise d4" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.875rem; color: var(--tx2)">
+<li class="check"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>실제 돈 없이 연습</li>
+<li class="check"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>종목 추천 없음</li>
+<li class="check"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>AI 해설은 사람이 검수</li>
+</ul>
+<sc-if value="{{ inAgainShow }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="intro-again rise d5" onClick="{{ inAgain }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4 9"></path><path d="M4 4.5V9h4.5"></path></svg>인트로 다시 보기</button>
+</sc-if>
+</div>
+<div class="stage rise d2" style="flex: 1 1 380px">
+<div class="card dash-card" style="padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 700"><span class="live-dot" aria-hidden="true"></span>오늘의 FCQ</h2>
+<span style="font-size: 0.8125rem; color: var(--tx4)">예시 학습자</span>
+</div>
+<dl class="dash-stats">
+<div class="dash-stat rise d4"><dt>연속 학습</dt><dd style="color: var(--hot)"><span class="nf-w" aria-hidden="true">{{ streak.pre }}<span class="nf" data-nf="{{ streak.id }}" data-v="{{ streak.v }}" data-from="{{ streak.from }}" data-delay="{{ streak.delay }}" data-dur="{{ streak.dur }}" data-cont="{{ streak.cont }}"><sc-for list="{{ streak.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ streak.suf }}</span><span class="sr-only">{{ streak.label }}</span></dd></div>
+<div class="dash-stat rise d5"><dt>포인트</dt><dd style="color: var(--ac)"><span class="nf-w" aria-hidden="true">{{ pts.pre }}<span class="nf" data-nf="{{ pts.id }}" data-v="{{ pts.v }}" data-from="{{ pts.from }}" data-delay="{{ pts.delay }}" data-dur="{{ pts.dur }}" data-cont="{{ pts.cont }}"><sc-for list="{{ pts.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ pts.suf }}</span><span class="sr-only">{{ pts.label }}</span></dd></div>
+<div class="dash-stat rise d6"><dt>최근 7일</dt><dd><span class="nf-w" aria-hidden="true">{{ mins.pre }}<span class="nf" data-nf="{{ mins.id }}" data-v="{{ mins.v }}" data-from="{{ mins.from }}" data-delay="{{ mins.delay }}" data-dur="{{ mins.dur }}" data-cont="{{ mins.cont }}"><sc-for list="{{ mins.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ mins.suf }}</span><span class="sr-only">{{ mins.label }}</span></dd></div>
+</dl>
+<figure class="rise d6" style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<figcaption style="display: flex; justify-content: space-between; gap: 12px; font-size: 0.8125rem; font-weight: 700; color: var(--tx3)"><span>최근 7일 학습 시간</span><span style="font-weight: 500; color: var(--tx4)">단위: 분</span></figcaption>
+<div class="bars" role="img" aria-label="최근 7일 학습 시간: 화 6분, 수 8분, 목 5분, 금 9분, 토 7분, 일 4분, 오늘 3분"><span class="bar grow-y" style="height: 66.7%"></span><span class="bar grow-y" style="height: 88.9%"></span><span class="bar grow-y" style="height: 55.6%"></span><span class="bar grow-y" style="height: 100.0%"></span><span class="bar grow-y" style="height: 77.8%"></span><span class="bar grow-y" style="height: 44.4%"></span><span class="bar grow-y" style="height: 33.3%"></span></div>
+<div class="bar-days" aria-hidden="true"><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span><span>오늘</span></div>
+</figure>
+<div style="display: flex; flex-direction: column; padding-top: 12px; border-top: 1px solid var(--ln)">
+<div class="fade-in" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; animation-delay: 800ms">
+<h3 style="margin: 0; font-size: 0.8125rem; font-weight: 700; color: var(--tx3)">12월 2일 경제 해설</h3>
+<a href="today.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; font-weight: 600">전체 보기</a>
+</div>
+<ul class="dash-news" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{ news }}" as="n" hint-placeholder-count="3">
+<li class="slide" style="display: flex; align-items: baseline; gap: 12px; padding-block: 12px; animation-delay: {{ n.delay }}">
+<span class="{{ n.tagCls }}">{{ n.tag }}</span>
+<span style="font-size: 0.9375rem; font-weight: 500; line-height: 1.5">{{ n.title }}</span>
+</li>
+</sc-for>
+</ul>
+</div>
+</div>
+<div class="float-chip chip-a fade-in" aria-hidden="true" style="animation-delay: 1500ms"><span class="chip-ico"><svg class="on-ac-stroke" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>퀴즈 정답! +10점</div>
+<div class="float-chip chip-b fade-in" aria-hidden="true" style="animation-delay: 1700ms"><span style="color: var(--tx3); font-weight: 500">코스피</span><span class="num" style="color: var(--up)">▲ 1.22%</span></div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="mkt-title" style="padding-inline: clamp(16px, 4vw, 40px); padding-bottom: clamp(40px, 5vw, 64px)">
+<div class="card reveal" style="max-width: 1120px; margin-inline: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
+<h2 id="mkt-title" style="margin: 0; font-size: 1rem; font-weight: 700">주요 지수</h2>
+<span style="font-size: 0.8125rem; color: var(--tx4)">한국 12월 2일 · 미국 12월 1일(뉴욕) 종가 · 상승 ▲ 빨강</span>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px 20px">
+<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 0.8125rem; font-weight: 600; color: var(--tx3)">코스피</span><span class="num" style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">5,348.86</span><span class="num" style="font-size: 0.8125rem; font-weight: 600; color: var(--up)">▲ 1.22%</span></li>
+<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 0.8125rem; font-weight: 600; color: var(--tx3)">코스닥</span><span class="num" style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">732.20</span><span class="num" style="font-size: 0.8125rem; font-weight: 600; color: var(--up)">▲ 0.07%</span></li>
+<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 0.8125rem; font-weight: 600; color: var(--tx3)">다우존스</span><span class="num" style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">50,935.33</span><span class="num" style="font-size: 0.8125rem; font-weight: 600; color: var(--up)">▲ 0.22%</span></li>
+<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 0.8125rem; font-weight: 600; color: var(--tx3)">나스닥 종합</span><span class="num" style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">24,800.05</span><span class="num" style="font-size: 0.8125rem; font-weight: 600; color: var(--up)">▲ 1.31%</span></li>
+<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 0.8125rem; font-weight: 600; color: var(--tx3)">S&amp;P 500</span><span class="num" style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">7,404.20</span><span class="num" style="font-size: 0.8125rem; font-weight: 600; color: var(--up)">▲ 0.81%</span></li>
+<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 0.8125rem; font-weight: 600; color: var(--tx3)">필라델피아 반도체</span><span class="num" style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">9,883.19</span><span class="num" style="font-size: 0.8125rem; font-weight: 600; color: var(--up)">▲ 4.71%</span></li>
+</ul>
+<a href="today.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; font-weight: 600">지수마다 무슨 뜻인지 보기</a>
+</div>
+</section>
+
+<section aria-labelledby="bento-title" style="padding-block: clamp(48px, 6vw, 80px); padding-inline: clamp(16px, 4vw, 40px); background: var(--ac-bg)">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 32px">
+<div class="reveal" style="display: flex; flex-direction: column; gap: 8px; max-width: 40em">
+<h2 id="bento-title" style="margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em">배우고, 연습하고, 뉴스로 확인해요</h2>
+<p style="margin: 0; color: var(--tx3)">개념은 레슨으로, 감각은 모의투자로, 세상과의 연결은 매일 아침 해설로 익혀요.</p>
+</div>
+<div class="bento">
+
+<div class="tile spot tile-wide reveal">
+<div class="tile-visual">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px">
+<span style="font-size: 0.875rem; font-weight: 600; color: var(--tx2)">주간 퀴즈 점수</span>
+<span style="font-size: 0.8125rem; color: var(--tx4)">예시</span>
+</div>
+<div class="chart-box">
+<svg viewBox="0 0 400 140" role="img" aria-label="주간 퀴즈 점수 예시: 8주 동안 52점에서 86점으로 올랐어요">
+<defs><linearGradient id="bento-fill" x1="0" y1="0" x2="0" y2="1"><stop class="ac-stop" offset="0" stop-opacity="0.24"></stop><stop class="ac-stop" offset="1" stop-opacity="0"></stop></linearGradient></defs>
+<path class="ac-ln-stroke" d="M0 16H400M0 52H400M0 88H400" fill="none" stroke-width="0.6"></path>
+<path class="draw-fill" d="M10 102.4 C18.9 100.6 45.4 92.5 63.1 91.6 C80.9 90.7 98.6 98.8 116.3 97 C134 95.2 151.7 85.3 169.4 80.8 C187.1 76.3 204.9 71.2 222.6 70 C240.3 68.8 258 76.3 275.7 73.6 C293.4 70.9 311.1 59.2 328.9 53.8 C346.6 48.4 373.1 43.3 382 41.2 L382 140 L10 140 Z" fill="url(#bento-fill)"></path>
+<path class="ac-stroke draw-line" d="M10 102.4 C18.9 100.6 45.4 92.5 63.1 91.6 C80.9 90.7 98.6 98.8 116.3 97 C134 95.2 151.7 85.3 169.4 80.8 C187.1 76.3 204.9 71.2 222.6 70 C240.3 68.8 258 76.3 275.7 73.6 C293.4 70.9 311.1 59.2 328.9 53.8 C346.6 48.4 373.1 43.3 382 41.2" pathLength="1" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle class="ac-fill draw-dot sf-stroke" cx="382" cy="41.2" r="3.6" stroke="#FFFFFF" stroke-width="1.6"></circle>
+</svg>
+<span class="chart-pt" aria-hidden="true" style="left: 2.5%; top: 73.14%; translate: 0 14px; color: var(--tx3)">52점</span>
+<span class="chart-pt" aria-hidden="true" style="left: 95.5%; top: 29.43%; translate: -100% calc(-100% - 12px); color: var(--ac)">86점</span>
+</div>
+<div aria-hidden="true" style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.75rem; color: var(--tx4)"><span>8주 전</span><span>이번 주</span></div>
+</div>
+<div class="tile-text">
+<h3>실력이 쌓이는 게 보여요</h3>
+<p>레슨과 퀴즈 기록으로 내 실력 그래프를 그려 줘요. 자주 틀린 개념은 복습 목록에 모아 둬요.</p>
+<a href="learn.html">오늘 레슨 해 보기</a>
+</div>
+</div>
+
+<div class="tile spot reveal d2">
+<div class="tile-visual" style="align-items: flex-start">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 6px; color: var(--ac)"><span class="count"><span class="nf-w" aria-hidden="true">{{ levels.pre }}<span class="nf" data-nf="{{ levels.id }}" data-v="{{ levels.v }}" data-from="{{ levels.from }}" data-delay="{{ levels.delay }}" data-dur="{{ levels.dur }}" data-cont="{{ levels.cont }}"><sc-for list="{{ levels.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ levels.suf }}</span><span class="sr-only">{{ levels.label }}</span></span><span aria-hidden="true" style="font-size: 1.25rem; font-weight: 700">단계</span></p>
+<div class="mini-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+<div class="tile-text">
+<h3>6개 트랙 × 4개 레벨</h3>
+<p>용돈 예산에서 M&amp;A 사례까지 이어져요. 레벨 테스트로 내 수준에서 시작해요.</p>
+<a href="#tracks">트랙 살펴보기</a>
+</div>
+</div>
+
+<div class="tile spot reveal">
+<div class="tile-visual">
+<div class="switch-list" role="group" aria-label="알림 설정 예시">
+<sc-for list="{{ switches }}" as="sw" hint-placeholder-count="3">
+<button type="button" class="switch-row" role="switch" aria-checked="{{ sw.checked }}" onClick="{{ sw.toggle }}"><span>{{ sw.label }}</span><span class="switch" aria-hidden="true"><span class="knob"></span></span></button>
+</sc-for>
+</div>
+</div>
+<div class="tile-text">
+<h3>알림은 원하는 것만</h3>
+<p>아침 7시 경제 해설부터 퀴즈 알림까지, 켜고 끄는 건 내가 정해요.</p>
+<a href="today.html">오늘의 경제 보기</a>
+</div>
+</div>
+
+<div class="tile spot tile-wide reveal d2">
+<div class="tile-visual">
+<div class="term" aria-hidden="true">
+<div class="term-bar">AI 도우미에게 물어보기</div>
+<div class="type-line">
+<p class="term-q"><span class="term-prompt">Q.</span><span class="q-text"><span class="tch" style="animation-delay: -1.10s">기</span><span class="tch" style="animation-delay: -1.03s">준</span><span class="tch" style="animation-delay: -0.96s">금</span><span class="tch" style="animation-delay: -0.89s">리</span><span class="tch" style="animation-delay: -0.82s">가</span><span class="tch" style="animation-delay: -0.75s"> </span><span class="tch" style="animation-delay: -0.68s">오</span><span class="tch" style="animation-delay: -0.61s">르</span><span class="tch" style="animation-delay: -0.54s">면</span><span class="tch" style="animation-delay: -0.47s"> </span><span class="tch" style="animation-delay: -0.40s">내</span><span class="tch" style="animation-delay: -0.33s"> </span><span class="tch" style="animation-delay: -0.26s">적</span><span class="tch" style="animation-delay: -0.19s">금</span><span class="tch" style="animation-delay: -0.12s">은</span><span class="tch" style="animation-delay: -0.05s">?</span><span class="caret"></span></span></p>
+<div class="term-a"><b>AI 도우미</b><span>새로 가입하는 적금은 이자가 더 붙을 수 있어요. 이미 든 고정금리 적금은 만기까지 그대로예요.</span></div>
+</div>
+</div>
+</div>
+<div class="tile-text">
+<h3>모르는 말은 바로 물어봐요</h3>
+<p>뉴스에서 막히는 말을 물으면 AI 도우미가 쉬운 말과 예시로 답해요. 어떤 종목을 사라는 답은 하지 않아요.</p>
+<a href="glossary.html">용어 사전 보기</a>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section aria-labelledby="iso-title" style="padding-block: clamp(48px, 6vw, 80px); padding-inline: clamp(16px, 4vw, 40px)">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 24px">
+<div class="reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 32px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 40em">
+<h2 id="iso-title" style="margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em">FCQ를 이루는 7가지</h2>
+<p style="margin: 0; color: var(--tx3)">카드에 마우스를 올리거나 눌러 보세요. 화살표 키로도 한 장씩 넘길 수 있어요.</p>
+</div>
+</div>
+<div class="iso reveal-kids" tabindex="0" role="region" aria-label="FCQ를 이루는 7가지 카드 묶음" onKeyDown="{{ isoKey }}">
+<div class="iso-stage-wrap" onMouseLeave="{{ isoLeave }}">
+<div class="iso-stage">
+<div class="iso-slot kid d1" style="z-index: {{ isoC.c0.z }}; transform: {{ isoC.c0.slot }}" onMouseEnter="{{ isoC.c0.enter }}">
+<div class="iso-card" style="opacity: {{ isoC.c0.op }}; transform: {{ isoC.c0.tf }}">
+<div class="iso-face iso-frosted" aria-hidden="true"><span class="iso-t">아침 7시<br>경제 해설</span></div>
+<button type="button" class="iso-hit" aria-pressed="{{ isoC.c0.pressed }}" aria-label="{{ isoC.c0.aria }}" onClick="{{ isoC.c0.toggle }}"></button>
+</div>
+</div>
+<div class="iso-slot kid d2" style="z-index: {{ isoC.c1.z }}; transform: {{ isoC.c1.slot }}" onMouseEnter="{{ isoC.c1.enter }}">
+<div class="iso-card" style="opacity: {{ isoC.c1.op }}; transform: {{ isoC.c1.tf }}">
+<div class="iso-face iso-paper" aria-hidden="true"><div class="iso-paper-band"><span class="iso-paper-pill">기준금리</span></div><div class="iso-paper-glass"><span class="iso-paper-note">우리나라 이자의 기준점</span></div></div>
+<button type="button" class="iso-hit" aria-pressed="{{ isoC.c1.pressed }}" aria-label="{{ isoC.c1.aria }}" onClick="{{ isoC.c1.toggle }}"></button>
+</div>
+</div>
+<div class="iso-slot kid d3" style="z-index: {{ isoC.c2.z }}; transform: {{ isoC.c2.slot }}" onMouseEnter="{{ isoC.c2.enter }}">
+<div class="iso-card" style="opacity: {{ isoC.c2.op }}; transform: {{ isoC.c2.tf }}">
+<div class="iso-face iso-window" aria-hidden="true"><div class="iso-window-bar"><span></span><span></span><span></span></div><div class="iso-window-body"><span class="iso-t">3~5분 레슨</span></div></div>
+<button type="button" class="iso-hit" aria-pressed="{{ isoC.c2.pressed }}" aria-label="{{ isoC.c2.aria }}" onClick="{{ isoC.c2.toggle }}"></button>
+</div>
+</div>
+<div class="iso-slot kid d4" style="z-index: {{ isoC.c3.z }}; transform: {{ isoC.c3.slot }}" onMouseEnter="{{ isoC.c3.enter }}">
+<div class="iso-card" style="opacity: {{ isoC.c3.op }}; transform: {{ isoC.c3.tf }}">
+<div class="iso-face iso-mesh" aria-hidden="true"><span class="iso-blob b1"></span><span class="iso-blob b2"></span><span class="iso-blob b3"></span><span class="iso-blob b4"></span><span class="iso-mesh-title">모의투자</span><span class="iso-mesh-cap"><span>가상 돈으로 연습</span><span>실제 돈 없이</span></span></div>
+<button type="button" class="iso-hit" aria-pressed="{{ isoC.c3.pressed }}" aria-label="{{ isoC.c3.aria }}" onClick="{{ isoC.c3.toggle }}"></button>
+</div>
+</div>
+<div class="iso-slot kid d5" style="z-index: {{ isoC.c4.z }}; transform: {{ isoC.c4.slot }}" onMouseEnter="{{ isoC.c4.enter }}">
+<div class="iso-card" style="opacity: {{ isoC.c4.op }}; transform: {{ isoC.c4.tf }}">
+<div class="iso-face iso-cta" aria-hidden="true"><div class="iso-cta-mid"></div><div class="iso-cta-foot"><b>1분 퀴즈</b>맞히면 10포인트</div></div>
+<button type="button" class="iso-hit" aria-pressed="{{ isoC.c4.pressed }}" aria-label="{{ isoC.c4.aria }}" onClick="{{ isoC.c4.toggle }}"></button><a class="iso-cta-btn" href="today.html">퀴즈 풀기</a>
+</div>
+</div>
+<div class="iso-slot kid d6" style="z-index: {{ isoC.c5.z }}; transform: {{ isoC.c5.slot }}" onMouseEnter="{{ isoC.c5.enter }}">
+<div class="iso-card" style="opacity: {{ isoC.c5.op }}; transform: {{ isoC.c5.tf }}">
+<div class="iso-face iso-metric" aria-hidden="true"><span class="iso-metric-n"><span class="nf-w" aria-hidden="true">{{ iso48.pre }}<span class="nf" data-nf="{{ iso48.id }}" data-v="{{ iso48.v }}" data-from="{{ iso48.from }}" data-delay="{{ iso48.delay }}" data-dur="{{ iso48.dur }}" data-cont="{{ iso48.cont }}"><sc-for list="{{ iso48.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ iso48.suf }}</span><span class="sr-only">{{ iso48.label }}</span></span><div><div class="iso-metric-ticks"><span>50</span><span>100</span></div><div class="iso-metric-bar"><span class="iso-metric-fill grow-x"></span></div></div></div>
+<button type="button" class="iso-hit" aria-pressed="{{ isoC.c5.pressed }}" aria-label="{{ isoC.c5.aria }}" onClick="{{ isoC.c5.toggle }}"></button>
+</div>
+</div>
+<div class="iso-slot kid d7" style="z-index: {{ isoC.c6.z }}; transform: {{ isoC.c6.slot }}" onMouseEnter="{{ isoC.c6.enter }}">
+<div class="iso-card" style="opacity: {{ isoC.c6.op }}; transform: {{ isoC.c6.tf }}">
+<div class="iso-face iso-illust" aria-hidden="true"><svg viewBox="0 0 200 228" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="st-wall" width="200" height="228" fill="#E7E5E4"></rect><polygon class="st-wash" points="0,0 155,0 85,182 0,182" fill="#F5F5F4" fill-opacity="0.75"></polygon><polygon class="st-floor" points="0,174 200,188 200,228 0,228" fill="#D6D3D1" fill-opacity="0.75"></polygon><polygon class="st-plinth" points="0,184 200,198 200,220 0,206" fill="#FAFAF9"></polygon><polygon class="st-plinth-s" points="0,206 200,220 200,228 0,228" fill="#A8A29E" fill-opacity="0.45"></polygon><polygon class="st-paper" points="24,195 134,202 114,214 6,206" fill="#FFFFFF" fill-opacity="0.95"></polygon><polygon class="st-shadow" points="56,197 156,206 186,198 94,189" fill="#A8A29E" fill-opacity="0.55"></polygon><polygon class="mono-side" points="154,62 184,70 184,198 154,206"></polygon><polygon class="mono-top" points="56,52 92,48 184,70 154,62"></polygon><polygon class="mono-front" points="56,52 154,62 154,206 56,195"></polygon><polygon class="mono-hi" points="56,52 154,62 154,96 56,88"></polygon><g class="mono-line" stroke-width="1"><line x1="58" y1="70" x2="152" y2="79"></line><line x1="58" y1="84" x2="152" y2="93"></line><line x1="58" y1="99" x2="152" y2="108"></line><line x1="58" y1="115" x2="152" y2="124"></line><line x1="58" y1="132" x2="152" y2="140"></line><line x1="58" y1="149" x2="152" y2="157"></line><line x1="58" y1="166" x2="152" y2="174"></line><line x1="58" y1="182" x2="152" y2="190"></line></g><g class="mono-line" stroke-width="1"><line x1="155" y1="79" x2="183" y2="86"></line><line x1="155" y1="101" x2="183" y2="108"></line><line x1="155" y1="124" x2="183" y2="130"></line><line x1="155" y1="147" x2="183" y2="153"></line><line x1="155" y1="170" x2="183" y2="176"></line></g><path class="stem" d="M119 57C119 45 120 35 122 24" fill="none" stroke-width="1.6" stroke-linecap="round"></path><path class="stem" d="M120 44C111 40 105 35 102 29" fill="none" stroke-width="1.3" stroke-linecap="round"></path><path class="stem" d="M120 39C128 34 134 29 137 23" fill="none" stroke-width="1.3" stroke-linecap="round"></path><ellipse class="leaf-1" cx="100" cy="27" rx="5.8" ry="3.4" transform="rotate(-24 100 27)"></ellipse><ellipse class="leaf-2" cx="111" cy="21" rx="5.2" ry="3.2" transform="rotate(-48 111 21)"></ellipse><ellipse class="leaf-3" cx="124" cy="20" rx="5" ry="3.2" transform="rotate(14 124 20)"></ellipse><ellipse class="leaf-1" cx="138" cy="22" rx="5.6" ry="3.3" transform="rotate(28 138 22)"></ellipse><ellipse class="leaf-2" cx="130" cy="33" rx="4.4" ry="2.8" transform="rotate(20 130 33)"></ellipse><ellipse class="leaf-3" cx="108" cy="37" rx="4.3" ry="2.7" transform="rotate(-18 108 37)"></ellipse></svg><span class="iso-illust-t">복리</span></div>
+<button type="button" class="iso-hit" aria-pressed="{{ isoC.c6.pressed }}" aria-label="{{ isoC.c6.aria }}" onClick="{{ isoC.c6.toggle }}"></button>
+</div>
+</div>
+</div>
+</div>
+<div class="iso-foot kid d8">
+<div class="iso-ctrl">
+<button type="button" class="iso-ib" aria-label="이전 카드" onClick="{{ isoPrev }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button type="button" class="iso-ib" aria-label="다음 카드" onClick="{{ isoNext }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
+<button type="button" class="iso-ib" aria-pressed="{{ isoPlayPressed }}" aria-label="카드 자동으로 넘기기" onClick="{{ isoTogglePlay }}"><sc-if value="{{ isoPlaying }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"></rect><rect x="13.5" y="5" width="4" height="14" rx="1"></rect></svg></sc-if><sc-if value="{{ isoPaused }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></sc-if></button>
+<sc-if value="{{ isoLocked }}" hint-placeholder-val="{{ false }}"><button type="button" class="iso-ib" aria-label="처음 모양으로 되돌리기" onClick="{{ isoReset }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg></button></sc-if>
+</div>
+<div class="iso-mid" aria-live="polite">
+<sc-if value="{{ isoA }}" hint-placeholder-val="{{ false }}"><p class="iso-pill"><span class="iso-pill-cat">{{ isoCur.cat }}</span><span class="iso-pill-title">{{ isoCur.title }}</span><span class="iso-pill-sub">{{ isoCur.sub }}</span><span class="iso-pill-n"><span class="nf-w" aria-hidden="true">{{ isoN.pre }}<span class="nf" data-nf="{{ isoN.id }}" data-v="{{ isoN.v }}" data-from="{{ isoN.from }}" data-delay="{{ isoN.delay }}" data-dur="{{ isoN.dur }}" data-cont="{{ isoN.cont }}"><sc-for list="{{ isoN.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ isoN.suf }}</span><span class="sr-only">{{ isoN.label }}</span></span></p></sc-if>
+<sc-if value="{{ isoB }}" hint-placeholder-val="{{ false }}"><p class="iso-pill"><span class="iso-pill-cat">{{ isoCur.cat }}</span><span class="iso-pill-title">{{ isoCur.title }}</span><span class="iso-pill-sub">{{ isoCur.sub }}</span><span class="iso-pill-n"><span class="nf-w" aria-hidden="true">{{ isoN.pre }}<span class="nf" data-nf="{{ isoN.id }}" data-v="{{ isoN.v }}" data-from="{{ isoN.from }}" data-delay="{{ isoN.delay }}" data-dur="{{ isoN.dur }}" data-cont="{{ isoN.cont }}"><sc-for list="{{ isoN.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ isoN.suf }}</span><span class="sr-only">{{ isoN.label }}</span></span></p></sc-if>
+<sc-if value="{{ isoRest }}" hint-placeholder-val="{{ true }}"><button type="button" class="iso-pill iso-pill-rest" onClick="{{ isoNext }}">하나씩 넘겨 보기</button></sc-if>
+</div>
+<div class="iso-end"><a class="iso-more" href="learn.html">레슨 시작하기<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tracks" style="padding-block: clamp(48px, 6vw, 80px); padding-inline: clamp(16px, 4vw, 40px); background: var(--ac-bg)">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 32px">
+<div class="reveal" style="display: flex; flex-direction: column; gap: 8px; max-width: 40em">
+<h2 style="margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em">6개 트랙을 4개 레벨로 배워요</h2>
+<p style="margin: 0; color: var(--tx3)">레벨 테스트에서 70점을 넘으면 다음 레벨이 열려요. 학년은 시작점일 뿐이라 빨리 가도 괜찮아요.</p>
+</div>
+<ol class="reveal-kids" aria-label="레벨" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px">
+<li class="level-pill kid d1" style="background: var(--ac-bg2)"><b>L1</b><span style="font-weight: 600">기초</span></li>
+<li class="level-pill kid d2" style="background: var(--ac-bg2)"><b>L2</b><span style="font-weight: 600">입문 투자자</span></li>
+<li class="level-pill kid d3" style="background: var(--ac-bg2)"><b>L3</b><span style="font-weight: 600">중급</span></li>
+<li class="level-pill kid d4" style="background: var(--ac-bg2)"><b>L4</b><span style="font-weight: 600">심화·진로</span></li>
+</ol>
+<div class="reveal-kids" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px">
+<sc-for list="{{ tracks }}" as="t" hint-placeholder-count="6">
+<a class="card card-link kid spot tilt" href="learn.html" style="padding: 24px; animation-delay: {{ t.delay }}">
+<span style="display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; align-items: center; gap: 12px"><span class="track-badge" aria-hidden="true">{{ t.letter }}</span><span style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">{{ t.name }}</span></span>
+<span style="color: var(--tx3); line-height: 1.65">{{ t.desc }}</span>
+<span style="margin-top: 4px; font-size: 0.8125rem; color: var(--tx4)">{{ t.range }}</span>
+</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding-block: clamp(48px, 6vw, 80px); padding-inline: clamp(16px, 4vw, 40px)">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 32px">
+<div class="reveal" style="display: flex; flex-direction: column; gap: 8px; max-width: 40em">
+<h2 style="margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em">실제 돈 없이, 추천 없이, 검수한 정보로</h2>
+<p style="margin: 0; color: var(--tx3)">보호자가 안심하고 맡길 수 있도록 처음부터 이렇게 정했어요.</p>
+</div>
+<div class="reveal-kids" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 32px 24px">
+<div class="kid d1" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
+<span class="icon-dot" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="17" height="11" rx="2"></rect><circle cx="12" cy="12" r="2.25"></circle><path d="M4 4l16 16"></path></svg></span>
+<h3 style="margin: 0; font-size: 1rem; font-weight: 700">실제 돈은 쓰지 않아요</h3>
+<p style="margin: 0; font-size: 0.9375rem; line-height: 1.7; color: var(--tx3)">모의투자는 가상 돈으로만 해요. 충전·출금 기능이 없고, 포인트도 현금이나 주식으로 바꿀 수 없어요.</p>
+</div>
+<div class="kid d2" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
+<span class="icon-dot" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"></circle><path d="M15.5 15.5L20 20"></path></svg></span>
+<h3 style="margin: 0; font-size: 1rem; font-weight: 700">종목을 추천하지 않아요</h3>
+<p style="margin: 0; font-size: 0.9375rem; line-height: 1.7; color: var(--tx3)">무엇을 사라가 아니라 어떻게 분석하는지를 가르쳐요. AI 도우미와 뉴스 해설도 같은 규칙을 따라요.</p>
+</div>
+<div class="kid d3" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
+<span class="icon-dot" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7 2.8v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.3z"></path><path d="M8.8 12.2l2.2 2.2 4.2-4.4"></path></svg></span>
+<h3 style="margin: 0; font-size: 1rem; font-weight: 700">AI 해설은 사람이 검수해요</h3>
+<p style="margin: 0; font-size: 0.9375rem; line-height: 1.7; color: var(--tx3)">숫자는 한국은행·한국거래소 같은 공식 기관 자료에서 가져와요. 모든 해설에 AI 작성 표시와 출처를 달아요.</p>
+</div>
+<div class="kid d4" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
+<span class="icon-dot" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg></span>
+<h3 style="margin: 0; font-size: 1rem; font-weight: 700">개인정보는 최소로</h3>
+<p style="margin: 0; font-size: 0.9375rem; line-height: 1.7; color: var(--tx3)">만 14세 이상만 가입하고 닉네임·학년·이메일만 받아요. 자유 게시판과 1:1 메시지는 없어요.</p>
+</div>
+</div>
+<p class="reveal" style="margin: 0; padding-top: 24px; border-top: 1px solid var(--ac-ln); font-size: 0.9375rem; color: var(--tx3)">보호자용 주간 학습 리포트와 선생님용 학급 기능은 2단계에 열 예정이에요.</p>
+</div>
+</section>
+
+<section id="download" style="padding-block: clamp(48px, 6vw, 80px); padding-inline: clamp(16px, 4vw, 40px)">
+<div class="cta-panel reveal" style="max-width: 1120px; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; padding: clamp(24px, 4vw, 48px); border-radius: 24px">
+<div style="flex: 999 1 420px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em">매일 5분은 앱에서, 깊이 읽기는 웹에서</h2>
+<p style="margin: 0; max-width: 36em; color: var(--ac-on)">레슨, 모의투자, 아침 알림은 앱에서 하고 기업·ETF 페이지와 용어 사전, 지난 해설은 웹에서 이어 봐요. 학습 기록은 하나로 이어져요.</p>
+</div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" class="btn btn-white" onClick="{{ notifyIos }}">iOS 출시 알림 받기</button>
+<button type="button" class="btn btn-white" onClick="{{ notifyAndroid }}">Android 출시 알림 받기</button>
+</div>
+<p role="status" style="margin: 0; min-height: 1.6em; font-size: 0.875rem; color: var(--ac-on2)">{{ noticeText }}</p>
+</div>
+</div>
+</section>
+
+</main>
+<footer style="border-top: 1px solid var(--ln); background: var(--sub)">
+<div style="max-width: 1120px; margin-inline: auto; padding: 40px clamp(16px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<span class="foot-brand"><svg class="mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg><svg class="logotype" width="37.57" height="14.3" viewBox="0 -2 289 110" aria-hidden="true"><path d="M0 0L57 0L57 13.5L15 13.5L15 43L50 43L50 56.5L15 56.5L15 100L0 100ZM159.61 18.29A49 51.5 0 1 0 159.61 81.71L147.4 73.7A33.5 38.5 0 1 1 147.4 26.3ZM174.61 50A51 51.5 0 1 1 276.61 50A51 51.5 0 1 1 174.61 50ZM190.11 50A35.5 38.5 0 1 0 261.11 50A35.5 38.5 0 1 0 190.11 50ZM228.01 67L249.22 67L288.22 106L267.01 106Z" fill="currentColor"></path></svg><span class="foot-tag">Finance Conquered</span></span>
+<nav aria-label="사이트 메뉴" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.875rem; color: var(--tx3)">
+<a href="index.html" style="text-decoration: none">홈</a>
+<a href="today.html" style="text-decoration: none">오늘의 경제</a>
+<a href="learn.html" style="text-decoration: none">배우기</a>
+<a href="company.html" style="text-decoration: none">기업·ETF</a>
+<a href="glossary.html" style="text-decoration: none">용어 사전</a>
+<a href="about.html" style="text-decoration: none">소개</a>
+</nav>
+</div>
+<p style="margin: 0; max-width: 48em; font-size: 0.8125rem; line-height: 1.6; color: var(--tx4)">FCQ는 투자자문 서비스가 아니며 특정 금융상품을 사거나 팔라고 권하지 않아요. 지수와 뉴스는 12월 2일에 공개된 실제 자료이고, 회사 정보와 학습 기록은 학습용 예시예요.</p>
+</div>
+</footer>
+
+</div>
+</template>
+<script src="assets/vendor/preact.min.js?v=aa558e3224"></script>
+<script src="assets/fcq-runtime.js?v=b02a325238"></script>
+<script src="assets/fcq-page.js?v=eb9724a63c"></script>
+<script src="assets/fcq-liquid.js?v=db9808abd6"></script>
+<script>
+{
+class Component extends FcqLiquidPage {
+  constructor(...args) {
+    super(...args);
+    this.state = { notified: '', on: [true, false, true], bumped: false, isoHover: -1, isoLock: -1, isoPlay: false, isoFlip: false, inPhase: 'in', inGl: '', inDone: false };
+    this.ISO = [
+      { cat: '오늘의 경제', title: '아침 7시 해설', sub: '뉴스 3개를 AI가 정리하고 에디터가 검수해요' },
+      { cat: '용어 사전', title: '용어 카드', sub: '뉴스에 나온 말을 쉬운 말로 풀어 줘요' },
+      { cat: '배우기', title: '3~5분 레슨', sub: '6개 트랙을 4개 레벨로 나눠 배워요' },
+      { cat: '연습', title: '모의투자', sub: '가상 돈으로 사고팔며 판단을 연습해요' },
+      { cat: '1분 퀴즈', title: '퀴즈', sub: '맞히면 10포인트, 틀려도 해설이 남아요' },
+      { cat: '실력 그래프', title: '48%', sub: '지금 레벨을 얼마나 마쳤는지 보여 줘요' },
+      { cat: '꾸준함', title: '복리', sub: '매일 5분이 쌓이면 이자처럼 불어나요' }
+    ];
+    this.TAG = { '금리': 'tag tag-green', '물가': 'tag tag-amber', '주식': 'tag tag-violet', '환율': 'tag tag-sky' };
+    this.NEWS = [
+      { tag: '금리', title: '기준금리 오르자 은행 예·적금 금리도 올라' },
+      { tag: '물가', title: '11월 소비자물가 2.7% 상승, 석 달 연속 둔화' },
+      { tag: '주식', title: '코스피 1.22% 올라 5,348.86, 닷새 연속 상승' }
+    ];
+    this.SWITCHES = ['아침 7시 경제 해설', '주간 학습 리포트', '퀴즈 알림'];
+    this.TRACKS = [
+      { letter: 'A', name: '돈과 생활', desc: '용돈 예산에서 시작해 급여명세서, 세금, 보험까지', range: 'L1 용돈 예산 → L4 생애 재무설계' },
+      { letter: 'B', name: '금융 안전', desc: '휴대폰 소액결제깡, 리딩방, 보이스피싱을 구별하는 힘', range: 'L1 위험 신호 알기 → L4 금융소비자 보호 제도' },
+      { letter: 'C', name: '투자 기초', desc: '주식이 무엇인지부터 재무제표와 기업가치평가까지', range: 'L1 주식이란 → L4 투자 리포트 쓰기' },
+      { letter: 'D', name: '한국 금융상품', desc: '예금, 펀드, ETF, 연금저축·IRP·ISA를 한국 제도로', range: 'L1 금융회사가 하는 일 → L4 채권·리츠·절세 상품' },
+      { letter: 'E', name: '경제와 시장', desc: '물가·금리·환율이 내 지갑과 주가에 닿는 길', range: 'L1 물가와 인플레이션 → L4 금융위기 사례' },
+      { letter: 'F', name: '금융산업과 직업', desc: 'IPO, 투자은행, 사모펀드, M&A와 그 일을 하는 사람들', range: 'L1 금융 직업 지도 → L4 M&A 사례 스터디' }
+    ];
+  }
+  pageDidMount() {
+    this.inFitWatch(true);
+    if (this.inPlanned()) { this.inStart(); return; }
+    this.bumpStart();
+  }
+  pageDidUpdate() {
+    // a replay waits for the new intro canvases to be in the page
+    if (!this.inWant || !this.inGlEl || !this.inStillEl || !this.inSlotEl) return;
+    this.inWant = false;
+    const a = typeof document !== 'undefined' ? document.activeElement : null;
+    if (a && a === this.inBack && this.fcqEl && this.fcqEl.querySelector) {
+      const s = this.fcqEl.querySelector('.intro-skip');
+      if (s && s.focus) s.focus();
+    }
+    this.inTimer(600, () => {
+      if (this.inGoing) return;
+      this.setState({ inPhase: 'in' });
+      this.inStart();
+    });
+  }
+  pageWillUnmount() {
+    if (this.bumpT) clearTimeout(this.bumpT);
+    this.bumpT = null;
+    this.isoStop();
+    this.inStop();
+    this.inFitWatch(false);
+  }
+  bumpStart() {
+    if (this.fcqStill()) { this.setState({ bumped: true }); return; }
+    if (this.bumpT) clearTimeout(this.bumpT);
+    this.bumpT = setTimeout(() => { this.bumpT = null; this.setState({ bumped: true }); }, 1750);
+  }
+  // ---- intro: the logo gathers from liquid particles, then the curtain lifts onto the page ----
+  inFits() {
+    if (typeof window === 'undefined' || typeof Path2D === 'undefined' || this.fcqReduced() || this.fcqStill()) return false;
+    const h = window.innerHeight || 0, w = window.innerWidth || 0;
+    // the whole tall frame on the canvas overview is not a screen: no intro there
+    return h > 0 && h <= 1600 && w >= 300;
+  }
+  inPlanned() {
+    if (this.inPlan !== undefined) return this.inPlan;
+    this.inPlan = !this.fcqNavArrived() && this.inFits();
+    return this.inPlan;
+  }
+  // the replay button follows the screen: the canvas overview frame has none
+  inFitWatch(on) {
+    if (typeof window === 'undefined' || !window.addEventListener) return;
+    if (this.inFitFn) window.removeEventListener('resize', this.inFitFn);
+    this.inFitFn = null;
+    if (!on) return;
+    this.inFitFn = () => {
+      const f = this.inFits();
+      if (f !== !!(this.state || {}).inFit || typeof (this.state || {}).inFit !== 'boolean') this.setState({ inFit: f });
+    };
+    window.addEventListener('resize', this.inFitFn);
+  }
+  inOnScreen() {
+    const st = this.state || {};
+    return !!this.inWant || (this.inPlanned() && !st.inDone);
+  }
+  inReplay(e) {
+    if (this.inOnScreen() || !this.inFits()) return;
+    const b = e && e.currentTarget;
+    this.inBack = b && b.focus ? b : null;
+    this.inStop();
+    this.inPlan = true;
+    this.inRe = true;
+    this.inGoing = false;
+    this.inGlEl = null;
+    this.inStillEl = null;
+    this.inSlotEl = null;
+    this.inWant = true;
+    this.setState({ inDone: false, inPhase: 'drop', inGl: '' });
+  }
+  pageHold() {
+    // a replay plays over a page that is already in place: nothing behind it waits
+    return this.inPlanned() && !this.inGoing && !this.inRe;
+  }
+  inStart() {
+    this.inT0 = Date.now();
+    this.inH = this.fcqLqStart({
+      canvas: this.inGlEl,
+      still: this.inStillEl,
+      rect: (cr) => this.inRect(cr),
+      paint: (w, h, sc) => this.inPaint(w, h, sc),
+      opts: { density: 0.5, radius: 230, introMs: 2300, intro: true },
+      onState: (s) => this.setState({ inGl: s })
+    });
+    const gl = !!(this.inH && this.inH.eng);
+    if (!this.inH) this.setState({ inGl: 'off' });
+    this.inTimer(gl ? 2300 : 900, () => {
+      this.setState({ inPhase: 'hold' });
+      this.inTimer(gl ? 1100 : 1000, () => this.inMaybeOut());
+    });
+  }
+  inTimer(ms, fn) {
+    if (this.inT) clearTimeout(this.inT);
+    this.inT = setTimeout(() => { this.inT = 0; fn(); }, ms);
+  }
+  // someone is still stirring the logo: wait a little, but not forever
+  inMaybeOut() {
+    const eng = this.inH && this.inH.eng;
+    const busy = !!eng && typeof performance !== 'undefined' && performance.now() - eng.lastInput < 700;
+    if (busy && Date.now() - this.inT0 < 8000) { this.inTimer(300, () => this.inMaybeOut()); return; }
+    this.inOut(false);
+  }
+  inOut(fast) {
+    if (this.inGoing) return;
+    this.inGoing = true;
+    const eng = this.inH && this.inH.eng;
+    if (eng) eng.outro(fast ? 650 : 900);
+    this.setState({ inPhase: 'out' });
+    this.fcqRelease();
+    this.bumpStart();
+    this.inTimer(1150, () => this.inEnd());
+  }
+  inEnd() {
+    const a = typeof document !== 'undefined' ? document.activeElement : null;
+    const had = !!(a && a.closest && a.closest('.intro'));
+    this.fcqLqStop(this.inH);
+    this.inH = null;
+    this.setState({ inDone: true });
+    const back = this.inBack;
+    this.inBack = null;
+    if (!had) return;
+    if (back && back.isConnected !== false) { back.focus(); return; }
+    if (this.fcqEl && this.fcqEl.querySelector) {
+      const b = this.fcqEl.querySelector('header .brand');
+      if (b && b.focus) b.focus();
+    }
+  }
+  inStop() {
+    if (this.inT) clearTimeout(this.inT);
+    this.inT = 0;
+    this.fcqLqStop(this.inH);
+    this.inH = null;
+  }
+  inRect(cr) {
+    const s = this.inSlotEl;
+    if (!s || !s.getBoundingClientRect) return null;
+    const r = s.getBoundingClientRect();
+    return { x: r.left - cr.left, y: r.top - cr.top, w: r.width, h: r.height };
+  }
+  // the FCQ lockup drawn from the same paths as the header logo
+  inPaint(w, h, sc) {
+    if (typeof document === 'undefined' || typeof Path2D === 'undefined') return null;
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * sc));
+    c.height = Math.max(1, Math.round(h * sc));
+    const x = c.getContext('2d');
+    if (!x) return null;
+    const cs = this.fcqEl && typeof getComputedStyle !== 'undefined' ? getComputedStyle(this.fcqEl) : null;
+    const lg = (cs && String(cs.getPropertyValue('--lg2')).trim()) || '#07875A';
+    let M, mx, my, cap, wx, wy;
+    if (w / h < 1.4) {
+      M = h / 1.585; mx = (w - M) / 2; my = 0;
+      cap = M * 0.36; wx = (w - cap * 2.89) / 2; wy = M * 1.2;
+    } else {
+      M = h; my = 0; cap = M * 0.46;
+      const total = M * 1.3 + cap * 2.89;
+      mx = (w - total) / 2; wx = mx + M * 1.3; wy = (M - cap) / 2;
+    }
+    x.scale(sc, sc);
+    x.save();
+    x.translate(mx, my);
+    x.scale(M / 32, M / 32);
+    x.fillStyle = lg;
+    x.fill(new Path2D('M9 0H23A9 9 0 0 1 32 9V23A9 9 0 0 1 23 32H9A9 9 0 0 1 0 23V9A9 9 0 0 1 9 0Z'));
+    x.fillStyle = '#FFFFFF';
+    ['M5.2 26.85L12 19.45L23.2 26.85Z', 'M10.6 8H13.4V20.9H10.6Z', 'M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z'].forEach((d) => x.fill(new Path2D(d)));
+    x.restore();
+    x.save();
+    x.translate(wx, wy);
+    x.scale(cap / 100, cap / 100);
+    x.fillStyle = '#FFFFFF';
+    x.fill(new Path2D('M0 0L57 0L57 13.5L15 13.5L15 43L50 43L50 56.5L15 56.5L15 100L0 100ZM159.61 18.29A49 51.5 0 1 0 159.61 81.71L147.4 73.7A33.5 38.5 0 1 1 147.4 26.3ZM174.61 50A51 51.5 0 1 1 276.61 50A51 51.5 0 1 1 174.61 50ZM190.11 50A35.5 38.5 0 1 0 261.11 50A35.5 38.5 0 1 0 190.11 50ZM228.01 67L249.22 67L288.22 106L267.01 106Z'));
+    x.restore();
+    return c;
+  }
+  inVals(st) {
+    if (!this.inFns) {
+      const eng = () => this.inH;
+      this.inFns = {
+        gl: (el) => { if (el) this.inGlEl = el; },
+        still: (el) => { if (el) this.inStillEl = el; },
+        slot: (el) => { if (el) this.inSlotEl = el; },
+        move: (e) => this.fcqLqPointer(eng(), 'move', e),
+        down: (e) => this.fcqLqPointer(eng(), 'down', e),
+        up: (e) => this.fcqLqPointer(eng(), 'up', e),
+        leave: (e) => this.fcqLqPointer(eng(), 'leave', e),
+        skip: () => { if (this.inT) clearTimeout(this.inT); this.inT = 0; this.inOut(true); },
+        again: (e) => this.inReplay(e)
+      };
+    }
+    return {
+      inShow: this.inPlanned() && !st.inDone,
+      inPhase: st.inPhase || 'in',
+      inGl: st.inGl || '',
+      inGlRef: this.inFns.gl,
+      inStillRef: this.inFns.still,
+      inSlotRef: this.inFns.slot,
+      inMove: this.inFns.move,
+      inDown: this.inFns.down,
+      inUp: this.inFns.up,
+      inLeave: this.inFns.leave,
+      inSkip: this.inFns.skip,
+      inAgainShow: typeof st.inFit === 'boolean' ? st.inFit : this.inFits(),
+      inAgain: this.inFns.again
+    };
+  }
+  isoActive(st) {
+    const h = typeof st.isoHover === 'number' ? st.isoHover : -1;
+    const l = typeof st.isoLock === 'number' ? st.isoLock : -1;
+    return h >= 0 ? h : l;
+  }
+  isoSet(patch) {
+    const st = this.state || {};
+    const next = Object.assign({}, st, patch);
+    if (this.isoActive(next) !== this.isoActive(st)) patch.isoFlip = !st.isoFlip;
+    this.setState(patch);
+  }
+  isoStop() {
+    if (this.isoTimer) clearInterval(this.isoTimer);
+    this.isoTimer = null;
+  }
+  isoStep(d) {
+    const st = this.state || {};
+    const n = this.ISO.length;
+    const l = typeof st.isoLock === 'number' ? st.isoLock : -1;
+    this.isoStop();
+    this.isoSet({ isoLock: l < 0 ? (d > 0 ? 0 : n - 1) : (l + d + n) % n, isoHover: -1, isoPlay: false });
+  }
+  isoPick(i) {
+    const st = this.state || {};
+    this.isoStop();
+    this.isoSet({ isoLock: st.isoLock === i ? -1 : i, isoPlay: false });
+  }
+  isoClear() {
+    this.isoStop();
+    this.isoSet({ isoLock: -1, isoHover: -1, isoPlay: false });
+  }
+  isoTogglePlay() {
+    const st = this.state || {};
+    if (st.isoPlay) { this.isoStop(); this.setState({ isoPlay: false }); return; }
+    this.isoStop();
+    this.setState({ isoPlay: true });
+    this.isoTimer = setInterval(() => {
+      const s = this.state || {};
+      if (typeof s.isoHover === 'number' && s.isoHover >= 0) return;
+      const n = this.ISO.length;
+      const l = typeof s.isoLock === 'number' ? s.isoLock : -1;
+      this.isoSet({ isoLock: l < 0 ? 0 : (l + 1) % n });
+    }, 2800);
+  }
+  isoKeyDown(e) {
+    if (!e || !e.key) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { if (e.preventDefault) e.preventDefault(); this.isoStep(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { if (e.preventDefault) e.preventDefault(); this.isoStep(-1); }
+    else if (e.key === 'Escape') { if (e.preventDefault) e.preventDefault(); this.isoClear(); }
+  }
+  toggleSwitch(i) {
+    const st = this.state || {};
+    const cur = Array.isArray(st.on) ? st.on : [true, false, true];
+    const next = cur.slice();
+    next[i] = !next[i];
+    this.setState(Object.assign({}, st, { on: next }));
+  }
+  notify(os) {
+    const st = this.state || {};
+    this.setState(Object.assign({}, st, { notified: os }));
+  }
+  pageVals() {
+    const st = this.state || {};
+    const notified = st.notified || '';
+    const on = Array.isArray(st.on) ? st.on : [true, false, true];
+    const isoN = this.ISO.length;
+    const isoMid = (isoN - 1) / 2;
+    const isoAct = this.isoActive(st);
+    const isoLock = typeof st.isoLock === 'number' ? st.isoLock : -1;
+    const isoC = {};
+    this.ISO.forEach((c, i) => {
+      const off = i - isoMid;
+      let x = 0, y = 0, sc = 1, ry = 46, sk = 6, op = 1, z = (isoN - i) * 10;
+      if (isoAct >= 0) {
+        if (i === isoAct) { y = -22; sc = 1.08; ry = 16; sk = 2; z = 100; }
+        else if (i < isoAct) { x = -24; y = 10; sc = 0.96; op = 0.52; }
+        else { x = 24; y = -10; sc = 0.97; op = 0.72; }
+      }
+      isoC['c' + i] = {
+        z: String(z),
+        slot: 'translate3d(' + (off * 82) + 'px, ' + (-off * 22) + 'px, 0)',
+        tf: 'perspective(1100px) translate(' + x + 'px, ' + y + 'px) scale(' + sc + ') rotateY(' + ry + 'deg) skewY(' + sk + 'deg)',
+        op: String(op),
+        pressed: isoLock === i ? 'true' : 'false',
+        aria: c.cat + ': ' + c.title + ' 카드 앞으로 꺼내기',
+        enter: () => { if ((this.state || {}).isoHover !== i) this.isoSet({ isoHover: i }); },
+        toggle: () => this.isoPick(i)
+      };
+    });
+    const isoCard = isoAct >= 0 ? this.ISO[isoAct] : this.ISO[0];
+    return Object.assign(this.inVals(st), {
+      isoC: isoC,
+      isoCur: { cat: isoCard.cat, title: isoCard.title, sub: isoCard.sub },
+      isoN: this.fcqNum(isoAct >= 0 ? isoAct + 1 : 1, { id: 'isoN', suf: '/' + isoN, dur: 420 }),
+      iso48: this.fcqNum(48, { id: 'iso48', from: 0, delay: 900, suf: '%' }),
+      isoA: isoAct >= 0 && !!st.isoFlip,
+      isoB: isoAct >= 0 && !st.isoFlip,
+      isoRest: isoAct < 0,
+      isoLocked: isoLock >= 0,
+      isoPlaying: !!st.isoPlay,
+      isoPaused: !st.isoPlay,
+      isoPlayPressed: st.isoPlay ? 'true' : 'false',
+      isoPrev: () => this.isoStep(-1),
+      isoNext: () => this.isoStep(1),
+      isoTogglePlay: () => this.isoTogglePlay(),
+      isoReset: () => this.isoClear(),
+      isoKey: (e) => this.isoKeyDown(e),
+      isoLeave: () => { if ((this.state || {}).isoHover !== -1) this.isoSet({ isoHover: -1 }); },
+      streak: this.fcqNum(4, { id: 'streak', from: 0, delay: 480, suf: '일' }),
+      pts: this.fcqNum(st.bumped ? 320 : 310, { id: 'pts', from: 0, delay: 480, suf: '점', cont: true, dur: 900 }),
+      mins: this.fcqNum(42, { id: 'mins', from: 0, delay: 480, suf: '분' }),
+      levels: this.fcqNum(24, { id: 'levels', from: 0, delay: 260, label: '24단계' }),
+      news: this.NEWS.map((n, i) => ({ tag: n.tag, title: n.title, tagCls: this.TAG[n.tag] || 'tag tag-gray', delay: (900 + i * 110) + 'ms' })),
+      tracks: this.TRACKS.map((t, i) => Object.assign({}, t, { delay: (i % 3) * 90 + Math.floor(i / 3) * 140 + 'ms' })),
+      switches: this.SWITCHES.map((label, i) => ({
+        label: label,
+        checked: on[i] ? 'true' : 'false',
+        toggle: () => this.toggleSwitch(i)
+      })),
+      noticeText: notified === '' ? '' : notified + ' 출시 알림을 신청했어요. 출시되면 가장 먼저 알려 드릴게요. (예시 동작)',
+      notifyIos: () => this.notify('iOS'),
+      notifyAndroid: () => this.notify('Android')
+    });
+  }
+}
+FCQ.boot(Component);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCQ 배우기</title>
+<meta name="description" content="돈의 기초부터 투자까지, 6개 트랙 4개 레벨의 짧은 레슨으로 차근차근 배워요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FCQ">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="FCQ 배우기">
+<meta property="og:description" content="돈의 기초부터 투자까지, 6개 트랙 4개 레벨의 짧은 레슨으로 차근차근 배워요.">
+<meta property="og:url" content="https://jakeleee0321.github.io/FCQ/learn.html">
+<meta property="og:image" content="https://jakeleee0321.github.io/FCQ/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jakeleee0321.github.io/FCQ/learn.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fcq.css?v=c692a2d392">
+<style>
+.quiz-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:10px 14px;border:1px solid transparent;border-radius:10px;background:var(--sub3);color:var(--tx);font:inherit;font-size:0.9375rem;font-weight:500;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition-property:background-color,color,scale;transition-duration:150ms;transition-timing-function:ease-out}
+.quiz-opt.center{flex-direction:column;justify-content:center;gap:0;font-size:1.0625rem;font-weight:700}
+.quiz-opt.is-correct{background:var(--ok-bg);color:var(--ok);font-weight:700}
+.quiz-opt.is-wrong{background:var(--warn-bg);color:var(--warn);font-weight:700}
+.cell{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid transparent;border-radius:12px;background:var(--sf);color:var(--tx);box-shadow:0 0 0 1px var(--ring),0 1px 2px -1px rgba(0,0,0,.06)}
+.cell.is-done{background:var(--ac-bg2);box-shadow:0 0 0 1px var(--ac-t2)}
+.cell.is-done .cell-status{color:var(--ac-h)}
+.cell.is-now{box-shadow:0 0 0 2px var(--ac)}
+.cell.is-now .cell-status{color:var(--ac)}
+.cell.is-lock{background:var(--fill);box-shadow:none;color:var(--tx3)}
+.cell-status{font-size:0.8125rem;font-weight:700;white-space:nowrap}
+@media (hover:hover){.quiz-opt:not(.is-correct):not(.is-wrong):hover{background:var(--fill2)}}
+@media (prefers-reduced-motion:no-preference){.quiz-opt:active{scale:0.98}}
+
+.bar-fill{transition-property:width;transition-duration:450ms;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:no-preference){.step-in{animation:fcq-rise 480ms cubic-bezier(.22,1,.36,1) both}.bar-fill{animation-delay:700ms}}
+@media (prefers-reduced-motion:reduce){.bar-fill{transition:none}}
+</style>
+<script>try{if(localStorage.getItem('fcq-mode')==='dark')document.documentElement.setAttribute('data-fcq-boot','dark')}catch(e){}</script>
+</head>
+<body>
+<div id="fcq-app"></div>
+<noscript><p class="fcq-noscript">FCQ를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+<!-- Page markup: {{ value }} holes, <sc-if>, <sc-for>. Rendered by assets/fcq-runtime.js. -->
+<template id="fcq-tpl">
+<div id="top" data-theme="{{ fcqTheme }}" data-mode="{{ fcqMode }}" ref="{{ fcqRoot }}" onPointerMove="{{ fcqMove }}" onPointerLeave="{{ fcqLeave }}" onFocus="{{ fcqFocusIn }}" onBlur="{{ fcqFocusOut }}" onClick="{{ fcqTap }}" data-hold="{{ fcqHold }}" style="background: var(--bg); color: var(--tx); font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 1rem; line-height: 1.6; overflow-x: clip">
+<sc-if value="{{ ptShow }}" hint-placeholder-val="{{ false }}">
+<div class="pt" data-phase="{{ ptPhase }}" aria-hidden="true"><div class="curtain"><svg class="curtain-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V58C1312 118 1160 142 990 112C830 84 712 26 530 46C340 68 186 140 0 104Z"></path></svg></div><span class="pt-mark"><svg class="mark" width="56" height="56" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg></span></div>
+</sc-if>
+<header style="border-bottom: 1px solid var(--ln); background: var(--bg)">
+<div style="max-width: 1120px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px">
+<a href="index.html" aria-label="FCQ 홈" class="brand">
+<svg class="mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg>
+<svg class="logotype" width="43.35" height="16.5" viewBox="0 -2 289 110" aria-hidden="true"><path d="M0 0L57 0L57 13.5L15 13.5L15 43L50 43L50 56.5L15 56.5L15 100L0 100ZM159.61 18.29A49 51.5 0 1 0 159.61 81.71L147.4 73.7A33.5 38.5 0 1 1 147.4 26.3ZM174.61 50A51 51.5 0 1 1 276.61 50A51 51.5 0 1 1 174.61 50ZM190.11 50A35.5 38.5 0 1 0 261.11 50A35.5 38.5 0 1 0 190.11 50ZM228.01 67L249.22 67L288.22 106L267.01 106Z" fill="currentColor"></path></svg>
+</a>
+<nav class="nav" aria-label="주요 메뉴">
+<a href="today.html">오늘의 경제</a>
+<a href="learn.html" aria-current="page">배우기</a>
+<a href="company.html">기업·ETF</a>
+<a href="glossary.html">용어 사전</a>
+<a href="about.html">소개</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<a class="btn btn-tint hide-sm" href="index.html#download">앱 받기</a>
+<div class="pal-wrap">
+<button type="button" class="btn btn-quiet pal-btn" aria-expanded="{{ palOpen }}" aria-controls="fcq-pal" onClick="{{ togglePal }}" style="padding-inline: 12px 14px"><span class="pal-cur" aria-hidden="true"></span>테마</button>
+<sc-if value="{{ palShow }}" hint-placeholder-val="{{ false }}">
+<div class="pal-scrim" aria-hidden="true" onClick="{{ closePal }}"></div>
+<div id="fcq-pal" class="pal" role="group" aria-label="테마 고르기" onKeyDown="{{ palKey }}">
+<p class="pal-title">화면</p>
+<div class="pal-modes">
+<button type="button" class="pal-mode" aria-pressed="{{ modeLight }}" onClick="{{ pickLight }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>밝게</button>
+<button type="button" class="pal-mode" aria-pressed="{{ modeDark }}" onClick="{{ pickDark }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg>어둡게</button>
+</div>
+<p class="pal-title">포인트 색</p>
+<div class="pal-row">
+<sc-for list="{{ themes }}" as="th" hint-placeholder-count="5">
+<button type="button" class="{{ th.cls }}" aria-pressed="{{ th.pressed }}" onClick="{{ th.pick }}"><span class="pal-dot" aria-hidden="true"></span>{{ th.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+<button type="button" class="btn btn-quiet menu-btn" aria-haspopup="dialog" onClick="{{ openMenu }}" style="padding-inline: 12px 14px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>메뉴</button>
+</div>
+</div>
+</header>
+<dialog class="menu" aria-label="전체 메뉴">
+<div class="menu-inner">
+<div class="menu-top">
+<span class="brand" style="color: #FFFFFF">
+<svg class="mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg>
+<svg class="logotype" width="43.35" height="16.5" viewBox="0 -2 289 110" aria-hidden="true"><path d="M0 0L57 0L57 13.5L15 13.5L15 43L50 43L50 56.5L15 56.5L15 100L0 100ZM159.61 18.29A49 51.5 0 1 0 159.61 81.71L147.4 73.7A33.5 38.5 0 1 1 147.4 26.3ZM174.61 50A51 51.5 0 1 1 276.61 50A51 51.5 0 1 1 174.61 50ZM190.11 50A35.5 38.5 0 1 0 261.11 50A35.5 38.5 0 1 0 190.11 50ZM228.01 67L249.22 67L288.22 106L267.01 106Z" fill="currentColor"></path></svg>
+</span>
+<button type="button" class="menu-close" onClick="{{ closeMenu }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>닫기</button>
+</div>
+<div class="menu-body">
+<nav aria-label="전체 메뉴 링크">
+<ul class="menu-links">
+<li><a class="menu-link" href="today.html" onClick="{{ closeMenu }}"><span class="menu-link-label">오늘의 경제</span><span class="menu-link-desc">매일 아침 7시, 뉴스 3개 해설</span></a></li>
+<li><a class="menu-link" href="learn.html" onClick="{{ closeMenu }}" aria-current="page"><span class="menu-link-label">배우기</span><span class="menu-link-desc">6개 트랙 × 4개 레벨 레슨</span></a></li>
+<li><a class="menu-link" href="company.html" onClick="{{ closeMenu }}"><span class="menu-link-label">기업·ETF</span><span class="menu-link-desc">숫자를 쉬운 말로 읽기</span></a></li>
+<li><a class="menu-link" href="glossary.html" onClick="{{ closeMenu }}"><span class="menu-link-label">용어 사전</span><span class="menu-link-desc">뉴스에 나오는 금융 용어 25개</span></a></li>
+<li><a class="menu-link" href="about.html" onClick="{{ closeMenu }}"><span class="menu-link-label">소개</span><span class="menu-link-desc">FCQ가 하는 일과 약속</span></a></li>
+<li><a class="menu-link" href="index.html" onClick="{{ closeMenu }}"><span class="menu-link-label">홈</span><span class="menu-link-desc">FCQ 소개</span></a></li>
+</ul>
+</nav>
+<div class="menu-side">
+<p class="menu-tagline">Finance Conquered.<br>용돈 관리부터 M&amp;A까지, 하루 5분 금융 공부.</p>
+<a class="btn menu-cta" href="index.html#download" onClick="{{ closeMenu }}">앱 출시 알림 받기</a>
+<div class="menu-pal" role="group" aria-labelledby="menu-pal-label">
+<span id="menu-pal-label" class="menu-pal-label">테마</span>
+<div class="pal-modes">
+<button type="button" class="pal-mode" aria-pressed="{{ modeLight }}" onClick="{{ pickLight }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>밝게</button>
+<button type="button" class="pal-mode" aria-pressed="{{ modeDark }}" onClick="{{ pickDark }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg>어둡게</button>
+</div>
+<div class="pal-row">
+<sc-for list="{{ themes }}" as="th" hint-placeholder-count="5">
+<button type="button" class="{{ th.cls }}" aria-pressed="{{ th.pressed }}" onClick="{{ th.pick }}"><span class="pal-dot" aria-hidden="true"></span>{{ th.label }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+<div class="menu-bottom"><span>실제 돈 없이 연습 · 종목 추천 없음 · AI 해설은 사람이 검수</span><span>서울에서 만들어요</span></div>
+</div>
+</dialog>
+
+<main>
+
+<section class="page-head" style="padding-block: clamp(32px, 5vw, 56px) 28px; padding-inline: clamp(16px, 4vw, 40px)">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 class="rise" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em">배우기</h1>
+<p class="rise d1" style="margin: 0; max-width: 44em; color: var(--tx3)">6개 트랙을 4개 레벨로 나눈 3~5분 레슨이에요. 레벨 테스트에서 70점을 넘으면 다음 레벨이 열려요.</p>
+</div>
+<section class="card rise d2 spot" aria-labelledby="me-title" style="padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<h2 id="me-title" style="margin: 0; font-size: 1rem; font-weight: 700">내 학습 <span style="font-size: 0.875rem; font-weight: 500; color: var(--tx4)">예시 학습자</span></h2>
+<span class="tag rise d7">모의투자 열림</span>
+</div>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 12px 40px">
+<div class="rise d3" style="display: flex; flex-direction: column"><dt style="font-size: 0.8125rem; color: var(--tx4)">지금 레벨</dt><dd style="margin: 0; font-weight: 700">L2 입문 투자자</dd></div>
+<div class="rise d4" style="display: flex; flex-direction: column"><dt style="font-size: 0.8125rem; color: var(--tx4)">연속 학습</dt><dd style="margin: 0; font-weight: 700; color: var(--hot)">4일째</dd></div>
+<div class="rise d5" style="display: flex; flex-direction: column"><dt style="font-size: 0.8125rem; color: var(--tx4)">포인트</dt><dd style="position: relative; margin: 0; font-weight: 700; color: var(--ac)"><span class="nf-w" aria-hidden="true">{{ mePts.pre }}<span class="nf" data-nf="{{ mePts.id }}" data-v="{{ mePts.v }}" data-from="{{ mePts.from }}" data-delay="{{ mePts.delay }}" data-dur="{{ mePts.dur }}" data-cont="{{ mePts.cont }}"><sc-for list="{{ mePts.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ mePts.suf }}</span><span class="sr-only">{{ mePts.label }}</span><sc-if value="{{ ptsPop }}" hint-placeholder-val="{{ false }}"><span class="pts-pop" aria-hidden="true">+10</span></sc-if></dd></div>
+<div class="rise d6" style="display: flex; flex-direction: column"><dt style="font-size: 0.8125rem; color: var(--tx4)">완료한 레벨</dt><dd style="margin: 0; font-weight: 700">5 / 24</dd></div>
+</dl>
+</section>
+</div>
+</section>
+
+<section style="padding-inline: clamp(16px, 4vw, 40px); padding-bottom: clamp(40px, 5vw, 64px)">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 40px">
+<section class="card rise d3" aria-labelledby="lesson-title" style="flex: 999 1 600px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+<span class="tag">오늘의 레슨</span>
+<span style="font-size: 0.875rem; color: var(--tx3)">A트랙 돈과 생활 · L2 · 4분</span>
+<span class="num" style="margin-inline-start: auto; font-size: 0.875rem; font-weight: 600; color: var(--tx2)"><span class="nf-w" aria-hidden="true">{{ stepN.pre }}<span class="nf" data-nf="{{ stepN.id }}" data-v="{{ stepN.v }}" data-from="{{ stepN.from }}" data-delay="{{ stepN.delay }}" data-dur="{{ stepN.dur }}" data-cont="{{ stepN.cont }}"><sc-for list="{{ stepN.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ stepN.suf }}</span><span class="sr-only">{{ stepN.label }}</span></span>
+</div>
+<div role="progressbar" aria-label="레슨 진행" aria-valuemin="1" aria-valuemax="5" aria-valuenow="{{ stepNo }}" style="height: 4px; border-radius: 2px; background: var(--ln); overflow: hidden">
+<div class="grow-x bar-fill" style="height: 100%; border-radius: 2px; background: var(--ac); width: {{ progress }}"></div>
+</div>
+<h2 id="lesson-title" style="margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em">복리, 시간이 돈을 불리는 방법</h2>
+
+<sc-if value="{{ isS1 }}" hint-placeholder-val="{{ true }}">
+<div class="step-in" style="display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 1.125rem; font-weight: 700">이자에도 이자가 붙어요</h3>
+<p style="margin: 0; max-width: 40em; line-height: 1.75">100만 원을 연 5% 복리로 맡기면 1년 뒤 105만 원이 돼요. 2년째에는 처음 100만 원이 아니라 105만 원 전체에 5%가 붙어서 110만 2,500원이 돼요.</p>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 12px; background: var(--sub)">
+<div style="display: grid; grid-template-columns: 4.5em minmax(0, 1fr) 7.5em; align-items: center; gap: 12px"><span style="font-size: 0.875rem; font-weight: 600">시작</span><span style="display: flex; gap: 2px; height: 20px"><span style="width: 90.7%; border-radius: 0 4px 4px 0; background: var(--mut)"></span></span><span class="num" style="font-size: 0.875rem; font-weight: 600; text-align: end">100만 원</span></div>
+<div style="display: grid; grid-template-columns: 4.5em minmax(0, 1fr) 7.5em; align-items: center; gap: 12px"><span style="font-size: 0.875rem; font-weight: 600">1년 뒤</span><span style="display: flex; gap: 2px; height: 20px"><span class="grow-x" style="width: 90.7%; background: var(--mut); animation-delay: 150ms"></span><span class="grow-x" style="width: 4.5%; border-radius: 0 4px 4px 0; background: var(--ac-b); animation-delay: 450ms"></span></span><span class="num" style="font-size: 0.875rem; font-weight: 600; text-align: end">105만 원</span></div>
+<div style="display: grid; grid-template-columns: 4.5em minmax(0, 1fr) 7.5em; align-items: center; gap: 12px"><span style="font-size: 0.875rem; font-weight: 600">2년 뒤</span><span style="display: flex; gap: 2px; height: 20px"><span class="grow-x" style="width: 90.7%; background: var(--mut); animation-delay: 150ms"></span><span class="grow-x" style="width: 9.3%; border-radius: 0 4px 4px 0; background: var(--ac-b); animation-delay: 450ms"></span></span><span class="num" style="font-size: 0.875rem; font-weight: 600; text-align: end">110만 2,500원</span></div>
+<figcaption style="display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 4px; font-size: 0.8125rem; color: var(--tx3)"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--mut)"></span>원금</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--ac-b)"></span>쌓인 이자</span></figcaption>
+</figure>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}">
+<div class="step-in" style="display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 1.125rem; font-weight: 700">단리와 비교해 보기</h3>
+<p style="margin: 0; max-width: 40em; line-height: 1.75">단리는 처음 원금에만 이자가 붙어요. 같은 100만 원을 연 5%로 10년 두면 단리는 150만 원, 복리는 약 163만 원이에요. 차이 약 13만 원은 이자에 붙은 이자예요.</p>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 12px; background: var(--sub)">
+<div style="display: grid; grid-template-columns: 4.5em minmax(0, 1fr) 7.5em; align-items: center; gap: 12px"><span style="font-size: 0.875rem; font-weight: 600">단리</span><span style="display: flex; gap: 2px; height: 20px"><span class="grow-x" style="width: 61.4%; background: var(--mut); animation-delay: 150ms"></span><span class="grow-x" style="width: 30.7%; border-radius: 0 4px 4px 0; background: var(--ac-b); animation-delay: 450ms"></span></span><span class="num" style="font-size: 0.875rem; font-weight: 600; text-align: end">150만 원</span></div>
+<div style="display: grid; grid-template-columns: 4.5em minmax(0, 1fr) 7.5em; align-items: center; gap: 12px"><span style="font-size: 0.875rem; font-weight: 600">복리</span><span style="display: flex; gap: 2px; height: 20px"><span class="grow-x" style="width: 61.4%; background: var(--mut); animation-delay: 150ms"></span><span class="grow-x" style="width: 38.6%; border-radius: 0 4px 4px 0; background: var(--ac-b); animation-delay: 450ms"></span></span><span class="num" style="font-size: 0.875rem; font-weight: 600; text-align: end">약 163만 원</span></div>
+<figcaption style="display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 4px; font-size: 0.8125rem; color: var(--tx3)"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--mut)"></span>원금</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--ac-b)"></span>이자</span><span>10년 뒤, 세금은 빼고 계산했어요</span></figcaption>
+</figure>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}">
+<div class="step-in" style="display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 1.125rem; font-weight: 700">두 배가 되는 시간, 72의 법칙</h3>
+<p style="margin: 0; max-width: 40em; line-height: 1.75">72를 연 이율로 나누면 원금이 두 배가 되는 대략의 햇수가 나와요. 계산기 없이도 상품을 빠르게 비교할 수 있어요.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 24px; border-radius: 12px; background: var(--sub3)">
+<span style="font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap">72 ÷ 6 = 12년</span>
+<span style="max-width: 22em; font-size: 0.9375rem; line-height: 1.65; color: var(--tx2)">연 6%라면 약 12년이에요. 실제로 연 6% 복리로 12년이 지나면 약 2.01배가 돼요.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS4 }}" hint-placeholder-val="{{ false }}">
+<div class="step-in" style="display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 1.125rem; font-weight: 700">시간이 가장 큰 재료예요</h3>
+<p style="margin: 0; max-width: 40em; line-height: 1.75">매달 5만 원씩 연 5%(월 복리)로 모으면 10년 뒤 약 776만 원, 20년 뒤 약 2,055만 원이 돼요. 넣은 돈은 2배인데 결과는 약 2.6배예요.</p>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 12px; background: var(--sub)">
+<div style="display: grid; grid-template-columns: 4.5em minmax(0, 1fr) 7.5em; align-items: center; gap: 12px"><span style="font-size: 0.875rem; font-weight: 600">10년</span><span style="display: flex; gap: 2px; height: 20px"><span class="grow-x" style="width: 29.2%; background: var(--mut); animation-delay: 150ms"></span><span class="grow-x" style="width: 8.6%; border-radius: 0 4px 4px 0; background: var(--ac-b); animation-delay: 450ms"></span></span><span class="num" style="font-size: 0.875rem; font-weight: 600; text-align: end">약 776만 원</span></div>
+<div style="display: grid; grid-template-columns: 4.5em minmax(0, 1fr) 7.5em; align-items: center; gap: 12px"><span style="font-size: 0.875rem; font-weight: 600">20년</span><span style="display: flex; gap: 2px; height: 20px"><span class="grow-x" style="width: 58.4%; background: var(--mut); animation-delay: 150ms"></span><span class="grow-x" style="width: 41.6%; border-radius: 0 4px 4px 0; background: var(--ac-b); animation-delay: 450ms"></span></span><span class="num" style="font-size: 0.875rem; font-weight: 600; text-align: end">약 2,055만 원</span></div>
+<figcaption style="display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 4px; font-size: 0.8125rem; color: var(--tx3)"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--mut)"></span>넣은 돈 (600만 원, 1,200만 원)</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--ac-b)"></span>이자</span><span>세금은 빼고 계산했어요</span></figcaption>
+</figure>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS5 }}" hint-placeholder-val="{{ false }}">
+<div class="step-in" style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 1.125rem; font-weight: 700">확인 퀴즈</h3>
+<p style="margin: 0; font-weight: 600; line-height: 1.6">연 4% 복리라면 원금이 두 배가 되는 데 대략 몇 년 걸릴까요?</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ quizOptions }}" as="o" hint-placeholder-count="3">
+<button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}"><span>{{ o.label }}</span><span style="font-size: 0.8125rem; font-weight: 700">{{ o.mark }}</span></button>
+</sc-for>
+</div>
+<p role="status" style="margin: 0; font-size: 0.9375rem; line-height: 1.65; color: var(--tx2)">{{ quizFeedback }}</p>
+</div>
+</sc-if>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--ln)">
+<button type="button" class="btn btn-quiet" aria-disabled="{{ prevDisabled }}" onClick="{{ prev }}">이전</button>
+<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}">
+<button type="button" class="btn btn-primary" onClick="{{ next }}">다음</button>
+</sc-if>
+<sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="btn btn-quiet" onClick="{{ restart }}">처음부터 다시 보기</button>
+</sc-if>
+</div>
+</section>
+
+<aside class="reveal-kids" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 24px; padding-top: 8px">
+<section class="kid d4" aria-labelledby="flow-title" style="display: flex; flex-direction: column; gap: 10px">
+<h2 id="flow-title" style="margin: 0; font-size: 1rem; font-weight: 700">레슨은 이렇게 흘러가요</h2>
+<ol style="margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.6; color: var(--tx2)">
+<li>개념 카드로 핵심을 하나씩</li>
+<li>한국 실제 사례와 숫자로 확인</li>
+<li>확인 퀴즈로 70점 넘기기</li>
+<li>앱 모의투자에서 직접 해 보기</li>
+</ol>
+</section>
+<section class="kid d5" aria-labelledby="next-title" style="display: flex; flex-direction: column; gap: 10px; padding-top: 24px; border-top: 1px solid var(--ln)">
+<h2 id="next-title" style="margin: 0; font-size: 1rem; font-weight: 700">이어서 볼 것</h2>
+<a href="glossary.html" style="font-weight: 500">용어 사전에서 복리 다시 보기</a>
+<a href="today.html" style="font-weight: 500">오늘의 경제: 예·적금 금리 인상 해설</a>
+<span style="font-size: 0.875rem; color: var(--tx4)">다음 레슨: 예금과 적금, 무엇이 다를까</span>
+</section>
+</aside>
+</div>
+</section>
+
+<section aria-labelledby="map-title" style="padding-block: clamp(40px, 5vw, 64px); padding-inline: clamp(16px, 4vw, 40px); background: var(--ac-bg)">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 20px">
+<div class="reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 id="map-title" style="margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em">전체 커리큘럼</h2>
+<p style="margin: 0; font-size: 0.9375rem; color: var(--tx3)">모의투자는 B트랙 L1과 C트랙 L1을 마치면 열려요. 진행 상황은 예시 학습자 기준이에요.</p>
+</div>
+<ul aria-label="상태 표시" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8125rem; color: var(--tx2)">
+<li>✓ 완료</li><li>● 학습 중</li><li>○ 열림</li><li>잠김</li>
+</ul>
+</div>
+<div class="reveal" role="group" aria-label="트랙 고르기" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="7">
+<button type="button" class="chip" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}">{{ c.label }}</button>
+</sc-for>
+</div>
+<div style="overflow-x: auto; padding-bottom: 4px">
+<div class="reveal-kids" style="min-width: 880px; display: flex; flex-direction: column; gap: 8px">
+<div aria-hidden="true" style="display: grid; grid-template-columns: minmax(150px, 1fr) repeat(4, minmax(0, 1.4fr)); gap: 8px; padding-inline: 4px; font-size: 0.8125rem; font-weight: 700; color: var(--tx3)">
+<span>트랙</span><span>L1 기초</span><span>L2 입문 투자자</span><span>L3 중급</span><span>L4 심화·진로</span>
+</div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+<div class="kid" style="display: grid; grid-template-columns: minmax(150px, 1fr) repeat(4, minmax(0, 1.4fr)); gap: 8px; animation-delay: {{ r.delay }}">
+<div style="display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 12px 4px">
+<span style="font-size: 0.8125rem; font-weight: 700; color: var(--tx4)">{{ r.letter }}트랙</span>
+<h3 style="margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.4">{{ r.name }}</h3>
+</div>
+<sc-for list="{{ r.cells }}" as="cl" hint-placeholder-count="4">
+<div class="{{ cl.cls }}">
+<span class="cell-status">{{ cl.label }}</span>
+<span style="font-size: 0.875rem; line-height: 1.55">{{ cl.topics }}</span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<footer style="border-top: 1px solid var(--ln); background: var(--sub)">
+<div style="max-width: 1120px; margin-inline: auto; padding: 40px clamp(16px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<span class="foot-brand"><svg class="mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg><svg class="logotype" width="37.57" height="14.3" viewBox="0 -2 289 110" aria-hidden="true"><path d="M0 0L57 0L57 13.5L15 13.5L15 43L50 43L50 56.5L15 56.5L15 100L0 100ZM159.61 18.29A49 51.5 0 1 0 159.61 81.71L147.4 73.7A33.5 38.5 0 1 1 147.4 26.3ZM174.61 50A51 51.5 0 1 1 276.61 50A51 51.5 0 1 1 174.61 50ZM190.11 50A35.5 38.5 0 1 0 261.11 50A35.5 38.5 0 1 0 190.11 50ZM228.01 67L249.22 67L288.22 106L267.01 106Z" fill="currentColor"></path></svg><span class="foot-tag">Finance Conquered</span></span>
+<nav aria-label="사이트 메뉴" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.875rem; color: var(--tx3)">
+<a href="index.html" style="text-decoration: none">홈</a>
+<a href="today.html" style="text-decoration: none">오늘의 경제</a>
+<a href="learn.html" style="text-decoration: none">배우기</a>
+<a href="company.html" style="text-decoration: none">기업·ETF</a>
+<a href="glossary.html" style="text-decoration: none">용어 사전</a>
+<a href="about.html" style="text-decoration: none">소개</a>
+</nav>
+</div>
+<p style="margin: 0; max-width: 48em; font-size: 0.8125rem; line-height: 1.6; color: var(--tx4)">레슨 속 계산은 교육용 예시이며 세금과 수수료를 빼고 계산했어요. FCQ는 특정 금융상품을 권하지 않아요.</p>
+</div>
+</footer>
+
+</div>
+</template>
+<script src="assets/vendor/preact.min.js?v=aa558e3224"></script>
+<script src="assets/fcq-runtime.js?v=b02a325238"></script>
+<script src="assets/fcq-page.js?v=eb9724a63c"></script>
+<script>
+{
+class Component extends FcqPage {
+  constructor(...args) {
+    super(...args);
+    this.state = { track: 'all', step: 0, answer: '', earned: false, fresh: false };
+    this.TRACKS = [
+      { key: 'A', name: '돈과 생활', status: ['done', 'now', 'lock', 'lock'],
+        levels: ['용돈 예산, 저축과 소비, 체크·선불카드', '이자와 복리, 예금·적금, 신용점수', '급여명세서, 세금, 4대보험, 대출과 금리', '생애 재무설계, 보험의 원리'] },
+      { key: 'B', name: '금융 안전', status: ['done', 'open', 'lock', 'lock'],
+        levels: ['위험 신호 알기: 소액결제깡, 대리입금, 도박성 게임', '투자 사기·리딩방·보이스피싱 구별', '가상자산 변동성과 사기 사례', '금융소비자 보호 제도'] },
+      { key: 'C', name: '투자 기초', status: ['done', 'now', 'lock', 'lock'],
+        levels: ['주식이란, 주가는 왜 움직이나', '분산과 위험, 장기투자, 배당', '재무제표 읽기, PER·PBR·ROE', '기업가치평가(DCF) 입문, 투자 리포트 쓰기'] },
+      { key: 'D', name: '한국 금융상품', status: ['done', 'open', 'lock', 'lock'],
+        levels: ['은행·증권사·보험사가 하는 일', '펀드와 ETF, 국내 대표 ETF 읽는 법', '연금 3층 구조, 연금저축·IRP·ISA', '채권, 리츠, 절세 상품 비교'] },
+      { key: 'E', name: '경제와 시장', status: ['done', 'open', 'lock', 'lock'],
+        levels: ['물가와 인플레이션', '금리·환율과 주가, 한국은행의 역할', '코스피·코스닥, 경기 사이클, 실적 발표 읽기', '글로벌 시장, 금융위기 사례 분석'] },
+      { key: 'F', name: '금융산업과 직업', status: ['open', 'lock', 'lock', 'lock'],
+        levels: ['금융 직업 지도: 은행·증권·보험·운용사의 일', '상장(IPO)은 어떻게 이뤄지나', '투자은행·사모펀드·VC의 일', 'M&A 사례 스터디, 애널리스트·IB 직무 체험'] }
+    ];
+    this.STATUS = {
+      done: { label: '✓ 완료', cls: 'cell is-done' },
+      now: { label: '● 학습 중', cls: 'cell is-now' },
+      open: { label: '○ 열림', cls: 'cell' },
+      lock: { label: '잠김', cls: 'cell is-lock' }
+    };
+    this.QUIZ = { answer: '18', options: ['9', '18', '36'] };
+  }
+  pageVals() {
+    const st = this.state || {};
+    const track = st.track || 'all';
+    const step = typeof st.step === 'number' ? st.step : 0;
+    const answer = st.answer || '';
+    const last = 4;
+    const chipList = [{ key: 'all', label: '전체' }].concat(this.TRACKS.map((t) => ({ key: t.key, label: t.key + ' ' + t.name })));
+    const chips = chipList.map((c) => ({
+      label: c.label,
+      pressed: c.key === track ? 'true' : 'false',
+      pick: () => this.setState({ track: c.key })
+    }));
+    const rows = this.TRACKS.filter((t) => track === 'all' || t.key === track).map((t, ri) => ({
+      letter: t.key,
+      name: t.name,
+      delay: (ri * 80) + 'ms',
+      cells: t.levels.map((topics, i) => {
+        const s = this.STATUS[t.status[i]];
+        return { topics: topics, label: s.label, cls: s.cls };
+      })
+    }));
+    const quizOptions = this.QUIZ.options.map((key) => {
+      let cls = 'quiz-opt center';
+      let mark = '';
+      if (answer !== '') {
+        if (key === this.QUIZ.answer) { cls = 'quiz-opt center is-correct'; mark = '정답'; }
+        else if (key === answer) { cls = 'quiz-opt center is-wrong'; mark = '내 답'; }
+      }
+      const right = key === this.QUIZ.answer;
+      return { label: key + '년', cls: cls, mark: mark, pressed: key === answer ? 'true' : 'false', pick: () => { if (answer !== key) this.setState({ answer: key, earned: !!st.earned || right, fresh: right && !st.earned }); } };
+    });
+    let quizFeedback = '';
+    if (answer === this.QUIZ.answer) quizFeedback = '정답이에요. 72 ÷ 4 = 18년이에요. ' + (st.fresh ? '레슨을 끝내서 10포인트를 받았어요.' : '이 레슨 포인트는 처음 맞혔을 때 받았어요.') + ' 다음 레슨은 예금과 적금 비교예요.';
+    else if (answer !== '') quizFeedback = '아쉬워요. 72를 이율 4로 나눠 보세요. 답은 18년이에요.';
+    return {
+      chips: chips,
+      rows: rows,
+      stepNo: step + 1,
+      stepN: this.fcqNum(step + 1, { id: 'step', suf: ' / 5', dur: 520 }),
+      mePts: this.fcqNum(st.earned ? 330 : 320, { id: 'mepts', suf: '점', cont: true, dur: 900 }),
+      ptsPop: !!st.fresh && answer === this.QUIZ.answer,
+      progress: ((step + 1) / 5 * 100) + '%',
+      isS1: step === 0,
+      isS2: step === 1,
+      isS3: step === 2,
+      isS4: step === 3,
+      isS5: step === 4,
+      isLast: step === last,
+      notLast: step !== last,
+      prevDisabled: step === 0 ? 'true' : 'false',
+      prev: () => { if (step > 0) this.setState({ step: step - 1 }); },
+      next: () => this.setState({ step: Math.min(last, step + 1) }),
+      restart: () => this.setState({ step: 0, answer: '', fresh: false }),
+      quizOptions: quizOptions,
+      quizFeedback: quizFeedback
+    };
+  }
+}
+FCQ.boot(Component);
+}
+</script>
+</body>
+</html>

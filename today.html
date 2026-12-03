@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCQ 오늘의 경제</title>
+<meta name="description" content="금리·물가·주식 뉴스 3개를 쉬운 말로 풀고 숫자마다 출처를 달았어요. 주요 지수와 오늘의 퀴즈도 볼 수 있어요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FCQ">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="FCQ 오늘의 경제">
+<meta property="og:description" content="금리·물가·주식 뉴스 3개를 쉬운 말로 풀고 숫자마다 출처를 달았어요. 주요 지수와 오늘의 퀴즈도 볼 수 있어요.">
+<meta property="og:url" content="https://jakeleee0321.github.io/FCQ/today.html">
+<meta property="og:image" content="https://jakeleee0321.github.io/FCQ/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jakeleee0321.github.io/FCQ/today.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fcq.css?v=c692a2d392">
+<style>
+.quiz-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 14px;border:1px solid transparent;border-radius:10px;background:var(--sub3);color:var(--tx);font:inherit;font-size:0.9375rem;font-weight:500;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition-property:background-color,color,scale;transition-duration:150ms;transition-timing-function:ease-out}
+.quiz-opt.is-correct{background:var(--ok-bg);color:var(--ok);font-weight:600}
+.quiz-opt.is-wrong{background:var(--warn-bg);color:var(--warn);font-weight:600}
+@media (hover:hover){.quiz-opt:not(.is-correct):not(.is-wrong):hover{background:var(--fill2)}.row-link:hover .row-title{text-decoration:underline}}
+@media (prefers-reduced-motion:no-preference){.quiz-opt:active{scale:0.98}}
+
+@media (prefers-reduced-motion:no-preference){.ind-change{animation-delay:1500ms}}
+.explain{margin:0;display:flex;flex-direction:column;gap:14px}
+.explain-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 20px}
+.explain-row dt{flex:0 0 8rem;display:flex;flex-direction:column;font-size:0.8125rem;font-weight:700;color:var(--ac)}
+.explain-row dt span{font-weight:500;color:var(--tx4)}
+.explain-row dd{flex:1 1 20rem;min-width:0;margin:0;line-height:1.75}
+.article-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding-top:12px;border-top:1px solid var(--ln)}
+@keyframes fcq-pop{from{opacity:0;scale:.96}}
+.peek{position:absolute;left:0;top:0;z-index:2;box-sizing:border-box;width:280px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;border-radius:14px;background:var(--sf2);pointer-events:none;box-shadow:0 0 0 1px var(--ring),0 14px 34px -10px rgba(0,0,0,.22);transform:translate(var(--px, 0px), calc(var(--py, 0px) - 50%))}
+.peek-title{font-size:0.9375rem;line-height:1.45}
+.peek-sum{font-size:0.875rem;line-height:1.6;color:var(--tx3)}
+@media (prefers-reduced-motion:no-preference){.peek{transition:transform 180ms cubic-bezier(.22,1,.36,1);animation:fcq-pop 180ms ease-out both}}
+</style>
+<script>try{if(localStorage.getItem('fcq-mode')==='dark')document.documentElement.setAttribute('data-fcq-boot','dark')}catch(e){}</script>
+</head>
+<body>
+<div id="fcq-app"></div>
+<noscript><p class="fcq-noscript">FCQ를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+<!-- Page markup: {{ value }} holes, <sc-if>, <sc-for>. Rendered by assets/fcq-runtime.js. -->
+<template id="fcq-tpl">
+<div id="top" data-theme="{{ fcqTheme }}" data-mode="{{ fcqMode }}" ref="{{ fcqRoot }}" onPointerMove="{{ fcqMove }}" onPointerLeave="{{ fcqLeave }}" onFocus="{{ fcqFocusIn }}" onBlur="{{ fcqFocusOut }}" onClick="{{ fcqTap }}" data-hold="{{ fcqHold }}" style="background: var(--bg); color: var(--tx); font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 1rem; line-height: 1.6; overflow-x: clip">
+<sc-if value="{{ ptShow }}" hint-placeholder-val="{{ false }}">
+<div class="pt" data-phase="{{ ptPhase }}" aria-hidden="true"><div class="curtain"><svg class="curtain-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V58C1312 118 1160 142 990 112C830 84 712 26 530 46C340 68 186 140 0 104Z"></path></svg></div><span class="pt-mark"><svg class="mark" width="56" height="56" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg></span></div>
+</sc-if>
+<header style="border-bottom: 1px solid var(--ln); background: var(--bg)">
+<div style="max-width: 1120px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px">
+<a href="index.html" aria-label="FCQ 홈" class="brand">
+<svg class="mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg>
+<svg class="logotype" width="43.35" height="16.5" viewBox="0 -2 289 110" aria-hidden="true"><path d="M0 0L57 0L57 13.5L15 13.5L15 43L50 43L50 56.5L15 56.5L15 100L0 100ZM159.61 18.29A49 51.5 0 1 0 159.61 81.71L147.4 73.7A33.5 38.5 0 1 1 147.4 26.3ZM174.61 50A51 51.5 0 1 1 276.61 50A51 51.5 0 1 1 174.61 50ZM190.11 50A35.5 38.5 0 1 0 261.11 50A35.5 38.5 0 1 0 190.11 50ZM228.01 67L249.22 67L288.22 106L267.01 106Z" fill="currentColor"></path></svg>
+</a>
+<nav class="nav" aria-label="주요 메뉴">
+<a href="today.html" aria-current="page">오늘의 경제</a>
+<a href="learn.html">배우기</a>
+<a href="company.html">기업·ETF</a>
+<a href="glossary.html">용어 사전</a>
+<a href="about.html">소개</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<a class="btn btn-tint hide-sm" href="index.html#download">앱 받기</a>
+<div class="pal-wrap">
+<button type="button" class="btn btn-quiet pal-btn" aria-expanded="{{ palOpen }}" aria-controls="fcq-pal" onClick="{{ togglePal }}" style="padding-inline: 12px 14px"><span class="pal-cur" aria-hidden="true"></span>테마</button>
+<sc-if value="{{ palShow }}" hint-placeholder-val="{{ false }}">
+<div class="pal-scrim" aria-hidden="true" onClick="{{ closePal }}"></div>
+<div id="fcq-pal" class="pal" role="group" aria-label="테마 고르기" onKeyDown="{{ palKey }}">
+<p class="pal-title">화면</p>
+<div class="pal-modes">
+<button type="button" class="pal-mode" aria-pressed="{{ modeLight }}" onClick="{{ pickLight }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>밝게</button>
+<button type="button" class="pal-mode" aria-pressed="{{ modeDark }}" onClick="{{ pickDark }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg>어둡게</button>
+</div>
+<p class="pal-title">포인트 색</p>
+<div class="pal-row">
+<sc-for list="{{ themes }}" as="th" hint-placeholder-count="5">
+<button type="button" class="{{ th.cls }}" aria-pressed="{{ th.pressed }}" onClick="{{ th.pick }}"><span class="pal-dot" aria-hidden="true"></span>{{ th.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+<button type="button" class="btn btn-quiet menu-btn" aria-haspopup="dialog" onClick="{{ openMenu }}" style="padding-inline: 12px 14px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>메뉴</button>
+</div>
+</div>
+</header>
+<dialog class="menu" aria-label="전체 메뉴">
+<div class="menu-inner">
+<div class="menu-top">
+<span class="brand" style="color: #FFFFFF">
+<svg class="mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg>
+<svg class="logotype" width="43.35" height="16.5" viewBox="0 -2 289 110" aria-hidden="true"><path d="M0 0L57 0L57 13.5L15 13.5L15 43L50 43L50 56.5L15 56.5L15 100L0 100ZM159.61 18.29A49 51.5 0 1 0 159.61 81.71L147.4 73.7A33.5 38.5 0 1 1 147.4 26.3ZM174.61 50A51 51.5 0 1 1 276.61 50A51 51.5 0 1 1 174.61 50ZM190.11 50A35.5 38.5 0 1 0 261.11 50A35.5 38.5 0 1 0 190.11 50ZM228.01 67L249.22 67L288.22 106L267.01 106Z" fill="currentColor"></path></svg>
+</span>
+<button type="button" class="menu-close" onClick="{{ closeMenu }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>닫기</button>
+</div>
+<div class="menu-body">
+<nav aria-label="전체 메뉴 링크">
+<ul class="menu-links">
+<li><a class="menu-link" href="today.html" onClick="{{ closeMenu }}" aria-current="page"><span class="menu-link-label">오늘의 경제</span><span class="menu-link-desc">매일 아침 7시, 뉴스 3개 해설</span></a></li>
+<li><a class="menu-link" href="learn.html" onClick="{{ closeMenu }}"><span class="menu-link-label">배우기</span><span class="menu-link-desc">6개 트랙 × 4개 레벨 레슨</span></a></li>
+<li><a class="menu-link" href="company.html" onClick="{{ closeMenu }}"><span class="menu-link-label">기업·ETF</span><span class="menu-link-desc">숫자를 쉬운 말로 읽기</span></a></li>
+<li><a class="menu-link" href="glossary.html" onClick="{{ closeMenu }}"><span class="menu-link-label">용어 사전</span><span class="menu-link-desc">뉴스에 나오는 금융 용어 25개</span></a></li>
+<li><a class="menu-link" href="about.html" onClick="{{ closeMenu }}"><span class="menu-link-label">소개</span><span class="menu-link-desc">FCQ가 하는 일과 약속</span></a></li>
+<li><a class="menu-link" href="index.html" onClick="{{ closeMenu }}"><span class="menu-link-label">홈</span><span class="menu-link-desc">FCQ 소개</span></a></li>
+</ul>
+</nav>
+<div class="menu-side">
+<p class="menu-tagline">Finance Conquered.<br>용돈 관리부터 M&amp;A까지, 하루 5분 금융 공부.</p>
+<a class="btn menu-cta" href="index.html#download" onClick="{{ closeMenu }}">앱 출시 알림 받기</a>
+<div class="menu-pal" role="group" aria-labelledby="menu-pal-label">
+<span id="menu-pal-label" class="menu-pal-label">테마</span>
+<div class="pal-modes">
+<button type="button" class="pal-mode" aria-pressed="{{ modeLight }}" onClick="{{ pickLight }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>밝게</button>
+<button type="button" class="pal-mode" aria-pressed="{{ modeDark }}" onClick="{{ pickDark }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"></path></svg>어둡게</button>
+</div>
+<div class="pal-row">
+<sc-for list="{{ themes }}" as="th" hint-placeholder-count="5">
+<button type="button" class="{{ th.cls }}" aria-pressed="{{ th.pressed }}" onClick="{{ th.pick }}"><span class="pal-dot" aria-hidden="true"></span>{{ th.label }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+<div class="menu-bottom"><span>실제 돈 없이 연습 · 종목 추천 없음 · AI 해설은 사람이 검수</span><span>서울에서 만들어요</span></div>
+</div>
+</dialog>
+
+<main>
+
+<section class="page-head" style="padding-block: clamp(32px, 5vw, 56px) 28px; padding-inline: clamp(16px, 4vw, 40px)">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 class="rise" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em">오늘의 경제</h1>
+<p class="rise d1" style="margin: 0; max-width: 44em; color: var(--tx3)">12월 2일 (수) 장이 끝난 뒤 정리했어요. 금리·물가·주식 뉴스 3개를 AI가 쉬운 말로 풀고, 숫자마다 출처를 달았어요.</p>
+</div>
+<div class="rise d2" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+<span id="level-label" style="font-size: 0.875rem; font-weight: 600">설명 난이도</span>
+<div class="seg" role="group" aria-labelledby="level-label">
+<sc-for list="{{ levels }}" as="lv" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ lv.pressed }}" onClick="{{ lv.pick }}">{{ lv.label }}</button>
+</sc-for>
+</div>
+<span style="font-size: 0.8125rem; color: var(--tx4)">‘무슨 뜻?’ 설명의 깊이가 바뀌어요.</span>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="ind-title" style="padding-inline: clamp(16px, 4vw, 40px); padding-bottom: 40px">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px">
+<div class="rise d2" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
+<h2 id="ind-title" style="margin: 0; font-size: 1rem; font-weight: 700">오늘의 지표</h2>
+<span style="font-size: 0.8125rem; color: var(--tx4)">12월 2일 기준 · 상승은 빨강 ▲, 하락은 파랑 ▼</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{ indicators }}" as="k" hint-placeholder-count="4">
+<div class="card kid spot" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 2px; animation-delay: {{ k.delay }}">
+<span style="font-size: 0.875rem; color: var(--tx3)">{{ k.label }}</span>
+<strong class="num" style="font-size: 1.5rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em"><span class="nf-w" aria-hidden="true">{{ k.n.pre }}<span class="nf" data-nf="{{ k.n.id }}" data-v="{{ k.n.v }}" data-from="{{ k.n.from }}" data-delay="{{ k.n.delay }}" data-dur="{{ k.n.dur }}" data-cont="{{ k.n.cont }}"><sc-for list="{{ k.n.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ k.n.suf }}</span><span class="sr-only">{{ k.n.label }}</span></strong>
+<span class="fade-in ind-change" style="font-size: 0.875rem; font-weight: 600; color: {{ k.color }}">{{ k.change }}</span>
+<span style="margin-top: 6px; font-size: 0.8125rem; color: var(--tx4)">출처: {{ k.source }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="idx-title" style="padding-inline: clamp(16px, 4vw, 40px); padding-bottom: 40px">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px">
+<div class="rise d3" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
+<h2 id="idx-title" style="margin: 0; font-size: 1rem; font-weight: 700">주요 지수</h2>
+<span style="font-size: 0.8125rem; color: var(--tx4)">한국은 12월 2일, 미국은 12월 1일(뉴욕) 종가예요.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{ indices }}" as="x" hint-placeholder-count="6">
+<div class="card kid spot" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 2px; animation-delay: {{ x.delay }}">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+<span style="font-size: 0.9375rem; font-weight: 700">{{ x.name }}</span>
+<span style="font-size: 0.8125rem; color: var(--tx4)">{{ x.where }}</span>
+</div>
+<strong class="num" style="font-size: 1.5rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em"><span class="nf-w" aria-hidden="true">{{ x.n.pre }}<span class="nf" data-nf="{{ x.n.id }}" data-v="{{ x.n.v }}" data-from="{{ x.n.from }}" data-delay="{{ x.n.delay }}" data-dur="{{ x.n.dur }}" data-cont="{{ x.n.cont }}"><sc-for list="{{ x.n.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ x.n.suf }}</span><span class="sr-only">{{ x.n.label }}</span></strong>
+<span class="fade-in ind-change" style="font-size: 0.875rem; font-weight: 600; color: {{ x.color }}">{{ x.change }}</span>
+<p style="margin: 6px 0 0; font-size: 0.875rem; line-height: 1.6; color: var(--tx3)">{{ x.what }}</p>
+<span style="margin-top: 4px; font-size: 0.8125rem; color: var(--tx4)">{{ x.when }}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 0.8125rem; line-height: 1.6; color: var(--tx4)">출처: <a href="https://view.asiae.co.kr/article/2026120216134211842" target="_blank" rel="noopener noreferrer">아시아경제 국내 증시 마감<span class="sr-only">, 새 탭에서 열려요</span></a>, <a href="https://www.seoul.co.kr/news/economy/securities/2026/12/02/20261202500005" target="_blank" rel="noopener noreferrer">서울신문 미국 증시 마감<span class="sr-only">, 새 탭에서 열려요</span></a>. 지수는 시장 전체의 흐름을 보는 숫자이고, 살 종목을 고르라는 뜻이 아니에요.</p>
+</div>
+</section>
+
+<section style="padding-inline: clamp(16px, 4vw, 40px); padding-bottom: clamp(40px, 5vw, 64px)">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px">
+<div class="reveal-kids" style="flex: 999 1 600px; display: flex; flex-direction: column; gap: 16px">
+<h2 class="kid" style="margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.4">오늘의 뉴스 3개</h2>
+<sc-for list="{{ news }}" as="n" hint-placeholder-count="3">
+<article class="card kid" style="padding: 24px; display: flex; flex-direction: column; gap: 16px; animation-delay: {{ n.delay }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+<span class="{{ n.tagCls }}">{{ n.tag }}</span>
+<span style="font-size: 0.8125rem; color: var(--tx4)">{{ n.read }} · AI 작성</span>
+</div>
+<h3 style="margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em">{{ n.title }}</h3>
+<dl class="explain">
+<div class="explain-row"><dt>무슨 일?</dt><dd>{{ n.what }}</dd></div>
+<div class="explain-row"><dt>무슨 뜻?<span>{{ n.levelLabel }}</span></dt><dd>{{ n.mean }}</dd></div>
+<div class="explain-row"><dt>나랑 무슨 상관?</dt><dd>{{ n.me }}</dd></div>
+</dl>
+<div class="article-foot">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.875rem">
+<a href="glossary.html">{{ n.term }} 뜻 보기</a>
+<a href="learn.html">관련 레슨: {{ n.lesson }}</a>
+</div>
+<button type="button" class="btn btn-ghost" onClick="{{ n.report }}" style="padding-inline: 10px; font-size: 0.875rem">틀린 곳 신고</button>
+<span style="flex-basis: 100%; font-size: 0.8125rem; color: var(--tx4)">출처: {{ n.source }} · <a href="{{ n.url }}" target="_blank" rel="noopener noreferrer">원문 기사 보기<span class="sr-only">, 새 탭에서 원문이 열려요</span></a></span>
+<p role="status" style="margin: 0; flex-basis: 100%; font-size: 0.875rem; color: var(--tx2)">{{ n.reportText }}</p>
+</div>
+</article>
+</sc-for>
+</div>
+
+<aside class="reveal-kids" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
+<section class="card kid d2" aria-labelledby="quiz-title" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 id="quiz-title" style="margin: 0; font-size: 1rem; font-weight: 700">1분 퀴즈</h2>
+<span style="font-size: 0.8125rem; color: var(--tx4)">맞히면 10포인트</span>
+</div>
+<p style="position: relative; margin: 0; font-size: 0.8125rem; color: var(--tx3); white-space: nowrap">내 포인트 <strong style="font-size: 1rem; font-weight: 700; color: var(--ac)"><span class="nf-w" aria-hidden="true">{{ qpts.pre }}<span class="nf" data-nf="{{ qpts.id }}" data-v="{{ qpts.v }}" data-from="{{ qpts.from }}" data-delay="{{ qpts.delay }}" data-dur="{{ qpts.dur }}" data-cont="{{ qpts.cont }}"><sc-for list="{{ qpts.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ qpts.suf }}</span><span class="sr-only">{{ qpts.label }}</span></strong><sc-if value="{{ ptsPop }}" hint-placeholder-val="{{ false }}"><span class="pts-pop" aria-hidden="true">+10</span></sc-if></p>
+</div>
+<p style="margin: 0; font-weight: 600; line-height: 1.6">한국은행이 기준금리를 연 3.25%로 올렸어요. 은행 예금 이자는 보통 어떻게 될까요?</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ quizOptions }}" as="o" hint-placeholder-count="3">
+<button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}"><span>{{ o.label }}</span><span style="font-size: 0.8125rem; font-weight: 700">{{ o.mark }}</span></button>
+</sc-for>
+</div>
+<p role="status" style="margin: 0; font-size: 0.875rem; line-height: 1.65; color: var(--tx2)">{{ quizFeedback }}</p>
+<sc-if value="{{ answered }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="btn btn-quiet fade-in" onClick="{{ resetQuiz }}" style="align-self: flex-start; min-height: 36px; font-size: 0.875rem">다시 풀기</button>
+</sc-if>
+</section>
+
+<section class="card kid d3" aria-labelledby="headline-title" style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="headline-title" style="margin: 0; font-size: 1rem; font-weight: 700">같은 뉴스, 다른 제목</h2>
+<p style="margin: 0; font-size: 0.875rem; line-height: 1.65; color: var(--tx3)">11월 소비자물가 발표를 세 곳이 이렇게 보도했어요. 무엇을 앞세웠는지 비교해 보세요.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<li style="border-bottom: 1px solid var(--ln)"><a class="row-link" href="https://biz.heraldcorp.com/article/10956011" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; gap: 2px; padding-block: 12px; text-decoration: none"><span style="font-size: 0.8125rem; color: var(--tx4)">헤럴드경제 · 흐름을 앞세움</span><span class="row-title" style="font-weight: 600; line-height: 1.5">11월 소비자물가 2.7% 상승…석 달 연속 상승폭 둔화</span><span class="sr-only">, 새 탭에서 원문이 열려요</span></a></li>
+<li style="border-bottom: 1px solid var(--ln)"><a class="row-link" href="https://www.thepowernews.co.kr/view.php?ud=202612020911119846de3f0aa1be_7" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; gap: 2px; padding-block: 12px; text-decoration: none"><span style="font-size: 0.8125rem; color: var(--tx4)">더파워 · 생활 영향을 앞세움</span><span class="row-title" style="font-weight: 600; line-height: 1.5">11월 소비자물가 2.7%↑…생활물가 2.3%·교통비 5.9% 상승</span><span class="sr-only">, 새 탭에서 원문이 열려요</span></a></li>
+<li><a class="row-link" href="https://www.news1.kr/economy/trend/6373025" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; gap: 2px; padding-block: 12px; text-decoration: none"><span style="font-size: 0.8125rem; color: var(--tx4)">뉴스1 · 남은 부담을 앞세움</span><span class="row-title" style="font-weight: 600; line-height: 1.5">11월 물가 2.7%↑, 가공식품·석유류 상승…근원물가 2.9%로 더 올라</span><span class="sr-only">, 새 탭에서 원문이 열려요</span></a></li>
+</ul>
+<p style="margin: 0; font-size: 0.8125rem; line-height: 1.6; color: var(--tx4)">제목과 원문 링크만 보여 주고 기사 본문은 옮기지 않아요. 제목을 누르면 원문이 새 탭에서 열려요.</p>
+</section>
+
+<section class="kid d4" aria-labelledby="rule-title" style="padding-inline: 4px; display: flex; flex-direction: column; gap: 8px">
+<h2 id="rule-title" style="margin: 0; font-size: 0.9375rem; font-weight: 700">이 해설을 만드는 원칙</h2>
+<ul style="margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; line-height: 1.65; color: var(--tx3)">
+<li>숫자는 공식 데이터 값을 그대로 넣고, AI는 설명 문장만 써요.</li>
+<li>종목 추천과 오를지 내릴지 하는 예측은 하지 않아요.</li>
+<li>발행 전에 에디터가 사실과 표현을 확인해요.</li>
+<li>틀린 곳은 신고를 받아 고치고, 정정 기록으로 공개해요.</li>
+</ul>
+</section>
+</aside>
+</div>
+</section>
+
+<section aria-labelledby="archive-title" style="padding-block: clamp(40px, 5vw, 64px); padding-inline: clamp(16px, 4vw, 40px); background: var(--ac-bg)">
+<div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px">
+<div class="reveal" style="display: flex; flex-direction: column; gap: 4px">
+<h2 id="archive-title" style="margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.4">지난 해설</h2>
+<p style="margin: 0; font-size: 0.9375rem; color: var(--tx3)">웹에서는 지난 해설을 날짜와 주제로 다시 찾아볼 수 있어요.</p>
+</div>
+<div class="peek-host" style="position: relative">
+<ul class="reveal-kids" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{ archive }}" as="ar" hint-placeholder-count="5">
+<li class="kid" style="border-bottom: 1px solid var(--ln2); animation-delay: {{ ar.delay }}">
+<a class="row-link" href="today.html" data-row="{{ ar.idx }}" style="display: grid; grid-template-columns: 7.5em minmax(0, 1fr) auto; align-items: baseline; gap: 16px; min-height: 48px; padding-block: 14px; text-decoration: none">
+<span class="num" style="font-size: 0.875rem; color: var(--tx4)">{{ ar.date }}</span>
+<span class="row-title" style="font-weight: 500; line-height: 1.5">{{ ar.title }}<span class="sr-only"> {{ ar.sum }}</span></span>
+<span class="{{ ar.tagCls }}">{{ ar.tag }}</span>
+</a>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{ peekOn }}" hint-placeholder-val="{{ false }}">
+<div class="peek" aria-hidden="true">
+<span style="display: flex; align-items: center; gap: 8px"><span class="{{ peek.tagCls }}">{{ peek.tag }}</span><span class="num" style="font-size: 0.8125rem; color: var(--tx4)">{{ peek.date }}</span></span>
+<strong class="peek-title">{{ peek.title }}</strong>
+<span class="peek-sum">{{ peek.sum }}</span>
+<span style="font-size: 0.8125rem; font-weight: 600; color: var(--ac)">3분이면 읽어요</span>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+</main>
+<footer style="border-top: 1px solid var(--ln); background: var(--sub)">
+<div style="max-width: 1120px; margin-inline: auto; padding: 40px clamp(16px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<span class="foot-brand"><svg class="mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--lg2)"></rect><path d="M5.2 26.85L12 19.45L23.2 26.85Z" fill="#FFFFFF"></path><path d="M10.6 8H13.4V20.9H10.6Z" fill="#FFFFFF"></path><path class="mk-flag" d="M13.4 9.65L17 6.35L19.9 9.15L26.8 5.15V12.35L13.4 16.85Z" fill="#FFFFFF"></path></svg><svg class="logotype" width="37.57" height="14.3" viewBox="0 -2 289 110" aria-hidden="true"><path d="M0 0L57 0L57 13.5L15 13.5L15 43L50 43L50 56.5L15 56.5L15 100L0 100ZM159.61 18.29A49 51.5 0 1 0 159.61 81.71L147.4 73.7A33.5 38.5 0 1 1 147.4 26.3ZM174.61 50A51 51.5 0 1 1 276.61 50A51 51.5 0 1 1 174.61 50ZM190.11 50A35.5 38.5 0 1 0 261.11 50A35.5 38.5 0 1 0 190.11 50ZM228.01 67L249.22 67L288.22 106L267.01 106Z" fill="currentColor"></path></svg><span class="foot-tag">Finance Conquered</span></span>
+<nav aria-label="사이트 메뉴" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.875rem; color: var(--tx3)">
+<a href="index.html" style="text-decoration: none">홈</a>
+<a href="today.html" style="text-decoration: none">오늘의 경제</a>
+<a href="learn.html" style="text-decoration: none">배우기</a>
+<a href="company.html" style="text-decoration: none">기업·ETF</a>
+<a href="glossary.html" style="text-decoration: none">용어 사전</a>
+<a href="about.html" style="text-decoration: none">소개</a>
+</nav>
+</div>
+<p style="margin: 0; max-width: 48em; font-size: 0.8125rem; line-height: 1.6; color: var(--tx4)">FCQ는 투자자문 서비스가 아니며 특정 금융상품을 사거나 팔라고 권하지 않아요. 지표와 뉴스는 각 출처의 12월 2일 자료를 쉬운 말로 풀어 쓴 것이니, 자세한 내용은 원문에서 확인하세요.</p>
+</div>
+</footer>
+
+</div>
+</template>
+<script src="assets/vendor/preact.min.js?v=aa558e3224"></script>
+<script src="assets/fcq-runtime.js?v=b02a325238"></script>
+<script src="assets/fcq-page.js?v=eb9724a63c"></script>
+<script>
+{
+class Component extends FcqPage {
+  constructor(...args) {
+    super(...args);
+    this.state = { level: 'easy', reported: {}, answer: '', earned: false, fresh: false };
+    this.TAG = { '금리': 'tag tag-green', '물가': 'tag tag-amber', '주식': 'tag tag-violet', '환율': 'tag tag-sky' };
+    this.LEVELS = [
+      { key: 'easy', label: '쉬움' },
+      { key: 'normal', label: '보통' },
+      { key: 'deep', label: '심화' }
+    ];
+    this.INDICATORS = [
+      { label: '기준금리', value: '연 3.25%', pre: '연 ', suf: '%', num: 3.25, prev: 3.0, dec: 2, change: '▲ 0.25%p, 11월 26일 인상', dir: 1, source: '한국은행 · 11월 26일 결정' },
+      { label: '소비자물가 상승률', value: '2.7%', pre: '', suf: '%', num: 2.7, prev: 2.8, dec: 1, change: '▼ 0.1%p, 전월 2.8%', dir: -1, source: '국가데이터처 · 11월 기준' },
+      { label: '원/달러 환율', value: '1,326.20원', pre: '', suf: '원', num: 1326.2, prev: 1326.1, dec: 2, change: '▲ 0.10원, 거의 그대로', dir: 1, source: '서울외환시장 · 12월 2일 오후 3시 30분' }
+    ];
+    this.INDICES = [
+      { name: '코스피', where: '한국', value: '5,348.86', num: 5348.86, prev: 5284.58, change: '▲ 64.28 (+1.22%)', dir: 1, what: '유가증권시장에 상장된 회사 전체의 주가 흐름이에요.', when: '12월 2일 종가' },
+      { name: '코스닥', where: '한국', value: '732.20', num: 732.2, prev: 731.72, change: '▲ 0.48 (+0.07%)', dir: 1, what: '기술·성장 기업이 많은 코스닥 시장 전체를 보여 줘요.', when: '12월 2일 종가' },
+      { name: '다우존스', where: '미국', value: '50,935.33', num: 50935.33, prev: 50823.73, change: '▲ 111.60 (+0.22%)', dir: 1, what: '미국을 대표하는 큰 회사 30곳의 주가로 만든 지수예요.', when: '12월 1일 종가 (뉴욕)' },
+      { name: '나스닥 종합', where: '미국', value: '24,800.05', num: 24800.05, prev: 24479.21, change: '▲ 320.84 (+1.31%)', dir: 1, what: '기술 기업이 많은 나스닥 시장에 상장된 회사 전체예요.', when: '12월 1일 종가 (뉴욕)' },
+      { name: 'S&P 500', where: '미국', value: '7,404.20', num: 7404.2, prev: 7344.73, change: '▲ 59.47 (+0.81%)', dir: 1, what: '미국 대형주 500곳을 담아 미국 시장 전체를 가장 넓게 보여 줘요.', when: '12월 1일 종가 (뉴욕)' },
+      { name: '필라델피아 반도체', where: '미국', value: '9,883.19', num: 9883.19, prev: 9438.71, change: '▲ 444.48 (+4.71%)', dir: 1, what: '미국에 상장된 큰 반도체 회사들의 지수라 우리 반도체 주가와 자주 함께 움직여요.', when: '12월 1일 종가 (뉴욕)' }
+    ];
+    this.NEWS = [
+      { id: 'n1', tag: '금리', read: '3분 읽기', title: '기준금리 오르자 은행 예·적금 금리도 올라',
+        what: '한국은행이 11월 26일 기준금리를 연 3.00%에서 3.25%로 올리자 은행들이 예금과 적금 금리를 잇따라 올렸어요. KB국민은행은 일부 정기예금 금리를 0.15%p, 우리은행은 12월 1일부터 주요 예·적금 금리를 최대 0.25%p 올렸어요.',
+        mean: {
+          easy: '기준금리는 우리나라 이자의 기준점이에요. 기준점이 올라가면 은행도 돈을 맡긴 사람에게 주는 이자를 올려요.',
+          normal: '은행은 예금으로 모은 돈을 대출로 빌려주고 그 이자 차이로 돈을 벌어요. 기준금리가 오르면 예금을 모으려는 경쟁이 붙어 예금 금리도 따라 오르는 편이에요. 우대 조건을 모두 채우면 연 4%대를 주는 정기예금도 나왔어요.',
+          deep: '예금 금리가 오르면 은행이 돈을 모으는 비용도 커져요. 이 비용이 코픽스(COFIX)에 반영되면 코픽스를 따르는 변동금리 대출 이자도 오를 수 있어요. 한국은행은 이렇게 돈을 빌리는 비용을 높여 물가 오름세를 누그러뜨리려고 해요.'
+        },
+        me: '적금을 새로 들 생각이라면 금리가 전보다 조금 올랐어요. 다만 광고에 나오는 최고 금리는 우대 조건을 모두 채워야 받을 수 있으니, 기본금리가 얼마인지 먼저 확인하세요.',
+        term: '기준금리', lesson: '예금과 적금, 무엇이 다를까', source: '폴리뉴스 · KB국민은행·우리은행 발표', url: 'https://www.polinews.co.kr/news/articleView.html?idxno=749578' },
+      { id: 'n2', tag: '물가', read: '3분 읽기', title: '11월 소비자물가 2.7% 상승, 석 달 연속 둔화',
+        what: '국가데이터처 발표에 따르면 11월 소비자물가는 1년 전보다 2.7% 올랐어요. 10월 2.8%보다 오름폭이 줄어 석 달째 둔화했어요. 석유류는 11.1%, 가공식품은 3.2%, 외식은 3.0% 올랐고, 농축수산물은 2.4% 내렸어요.',
+        mean: {
+          easy: '물가 상승률은 같은 물건을 사는 데 돈이 얼마나 더 드는지 보여 줘요. 2.7% 올랐다면 1년 전 1만 원어치 물건이 평균 1만 270원쯤 된 셈이에요.',
+          normal: '전체 숫자는 수백 가지 품목의 평균이에요. 채소와 과일 같은 농산물값이 내려 평균을 끌어내렸지만, 기름값과 가공식품은 여전히 많이 올라서 사람마다 느끼는 물가는 다를 수 있어요.',
+          deep: '날씨에 따라 크게 흔들리는 식료품과 에너지를 뺀 근원물가는 2.9%로 전체보다 높아요. 근원물가가 높게 버티면 물가가 쉽게 내려가지 않는다는 신호라서, 한국은행이 기준금리를 올린 이유로도 꼽혔어요.'
+        },
+        me: '라면이나 과자 같은 가공식품, 떡볶이 같은 외식 메뉴가 1년 전보다 3% 정도 올랐어요. 용돈이 그대로라면 간식과 외식 예산을 조금 넉넉하게 잡아 두세요.',
+        term: '인플레이션', lesson: 'E트랙 L1 물가와 인플레이션', source: '더파워 · 국가데이터처 11월 소비자물가동향', url: 'https://www.thepowernews.co.kr/view.php?ud=202612020911119846de3f0aa1be_7' },
+      { id: 'n3', tag: '주식', read: '4분 읽기', title: '코스피 1.22% 올라 5,348.86, 닷새 연속 상승',
+        what: '코스피가 64.28포인트(1.22%) 오른 5,348.86으로 장을 마치며 닷새 연속 올랐어요. 외국인 투자자는 산 금액이 판 금액보다 9,569억 원 많았고, 삼성전기·SK스퀘어·SK하이닉스 같은 종목이 올랐어요. 코스닥은 0.07% 오른 732.20으로 거의 제자리였어요.',
+        mean: {
+          easy: '코스피는 우리나라 대표 기업들의 주가를 한 숫자로 묶은 지수예요. 덩치가 큰 회사가 오르면 지수도 크게 움직여요.',
+          normal: '외국인이 산 금액이 판 금액보다 많은 것을 순매수라고 해요. 외국인 돈이 많이 들어오면 시가총액이 큰 회사부터 오르는 경우가 많아서 지수 전체가 끌려 올라가요.',
+          deep: '11월 수출에서 반도체가 절반 넘게 차지할 만큼 반도체 비중이 커졌어요. 그만큼 코스피도 반도체 회사 몇 곳의 주가에 크게 흔들려요. 지수가 오를 때 어느 업종이 끌어올렸는지 보면 시장이 한쪽에 얼마나 몰려 있는지 알 수 있어요.'
+        },
+        me: '모의투자에서 코스피를 따라가는 ETF를 담았다면 오늘 수익률도 비슷하게 움직였을 거예요. 하루 등락보다 왜 움직였는지를 투자 일지에 한 줄 적어 보세요.',
+        term: '시가총액', lesson: 'C트랙 L1 주가는 왜 움직이나', source: '아시아경제 · 한국거래소 장 마감 시황', url: 'https://view.asiae.co.kr/article/2026120216134211842' }
+    ];
+    this.QUIZ = {
+      answer: 'up',
+      options: [
+        { key: 'up', label: '따라서 오르는 편이에요' },
+        { key: 'down', label: '반대로 내려가요' },
+        { key: 'none', label: '아무 상관이 없어요' }
+      ]
+    };
+    this.ARCHIVE = [
+      { date: '12월 1일 (화)', title: '11월 수출 1,216억 달러로 역대 최대, 반도체가 절반 넘어', tag: '수출', sum: '반도체 수출이 1년 전보다 265% 늘어난 약 630억 달러로 전체 수출의 절반을 넘었어요. 한 품목에 크게 기대면 그 품목이 흔들릴 때 전체도 함께 흔들릴 수 있어요.' },
+      { date: '11월 30일 (월)', title: '10월 생산·소비·투자 모두 줄어, 소매판매는 6년여 만에 최대 감소', tag: '경기', sum: '9월에 반도체와 자동차 생산이 크게 늘었던 데 따른 기저효과가 컸어요. 정부는 일시적인 흔들림으로 보고 경기 개선 흐름은 견조하다고 평가했어요.' },
+      { date: '11월 28일 (토)', title: '이번 주 경제 5분 정리와 주간 퀴즈', tag: '주간 정리', sum: '기준금리 인상과 코스피·코스닥 급반등 소식을 한 번에 정리하고 주간 퀴즈 5문제로 확인해요.' },
+      { date: '11월 27일 (금)', title: '코스피 4.34%, 코스닥 8.13% 급등, 외국인 1조 원 넘게 순매수', tag: '주식', sum: '증권시장안정펀드가 가동될 거라는 기대와 외국인·기관의 동반 매수가 겹쳤어요. 크게 오른 날일수록 그 전에 얼마나 내렸는지도 함께 봐야 해요.' },
+      { date: '11월 26일 (목)', title: '한국은행, 기준금리 연 3.25%로 인상, 올해 세 번째', tag: '금리', sum: '반도체 수출 덕에 성장세가 강해지고 근원물가가 목표보다 높게 오르자 금리를 0.25%p 올렸어요. 7월과 8월에 이은 올해 세 번째 인상이에요.' }
+    ];
+  }
+  setPeek(idx) {
+    if (this.peekIdx === idx) return;
+    this.peekIdx = idx;
+    this.setState({ peek: idx });
+  }
+  placePeek(host, x, y) {
+    const r = host.getBoundingClientRect();
+    const left = Math.max(0, Math.min(x - r.left + 20, r.width - 300));
+    host.style.setProperty('--px', left.toFixed(0) + 'px');
+    host.style.setProperty('--py', (y - r.top).toFixed(0) + 'px');
+  }
+  pagePointer(e) {
+    const host = e.target && e.target.closest ? e.target.closest('.peek-host') : null;
+    const row = host ? e.target.closest('[data-row]') : null;
+    if (host) this.placePeek(host, e.clientX, e.clientY);
+    this.setPeek(row ? Number(row.getAttribute('data-row')) : -1);
+  }
+  pageLeave() {
+    this.setPeek(-1);
+  }
+  pageFocus(e) {
+    const row = e && e.target && e.target.closest ? e.target.closest('[data-row]') : null;
+    if (!row) return;
+    const host = row.closest('.peek-host');
+    if (host) {
+      const rr = row.getBoundingClientRect();
+      this.placePeek(host, rr.left + rr.width * 0.55, rr.top + rr.height / 2);
+    }
+    this.setPeek(Number(row.getAttribute('data-row')));
+  }
+  pageBlur(e) {
+    const row = e && e.target && e.target.closest ? e.target.closest('[data-row]') : null;
+    if (row) this.setPeek(-1);
+  }
+  pageVals() {
+    const st = this.state || {};
+    const level = st.level || 'easy';
+    const reported = st.reported || {};
+    const answer = st.answer || '';
+    const lvl = this.LEVELS.find((l) => l.key === level) || this.LEVELS[0];
+    const dirColor = (d) => (d > 0 ? 'var(--up)' : (d < 0 ? 'var(--down)' : 'var(--tx3)'));
+    const peekIdx = typeof st.peek === 'number' ? st.peek : -1;
+    const peekItem = peekIdx >= 0 ? this.ARCHIVE[peekIdx] : null;
+    const news = this.NEWS.map((n) => ({
+      tag: n.tag, tagCls: this.TAG[n.tag] || 'tag tag-gray', delay: (80 + this.NEWS.indexOf(n) * 120) + 'ms', read: n.read, title: n.title, what: n.what, mean: n.mean[level], me: n.me,
+      levelLabel: lvl.label + ' 설명', term: n.term, lesson: n.lesson, source: n.source, url: n.url,
+      reportText: reported[n.id] ? '신고를 받았어요. 에디터가 확인하고, 고친 내용은 정정 기록에 남겨요. (예시 동작)' : '',
+      report: () => { const next = Object.assign({}, reported); next[n.id] = true; this.setState({ reported: next }); }
+    }));
+    const levels = this.LEVELS.map((l) => ({
+      label: l.label,
+      pressed: l.key === level ? 'true' : 'false',
+      pick: () => this.setState({ level: l.key })
+    }));
+    const quizOptions = this.QUIZ.options.map((o) => {
+      let cls = 'quiz-opt';
+      let mark = '';
+      if (answer !== '') {
+        if (o.key === this.QUIZ.answer) { cls = 'quiz-opt is-correct'; mark = '정답'; }
+        else if (o.key === answer) { cls = 'quiz-opt is-wrong'; mark = '내 답'; }
+      }
+      const right = o.key === this.QUIZ.answer;
+      return { label: o.label, cls: cls, mark: mark, pressed: o.key === answer ? 'true' : 'false', pick: () => { if (answer !== o.key) this.setState({ answer: o.key, earned: !!st.earned || right, fresh: right && !st.earned }); } };
+    });
+    let quizFeedback = '';
+    if (answer === this.QUIZ.answer) quizFeedback = '정답이에요. 은행은 기준금리를 보고 예금과 대출 금리를 정해서, 기준금리가 오르면 예금 이자도 따라 오르는 경우가 많아요. ' + (st.fresh ? '10포인트를 받았어요.' : '이 퀴즈 포인트는 처음 맞혔을 때 받았어요.');
+    else if (answer !== '') quizFeedback = '아쉬워요. 기준금리는 은행 이자의 기준점이라, 오르면 예금 이자도 따라 오르는 경우가 많아요. ‘정답’ 표시가 붙은 답을 확인해 보세요.';
+    return {
+      levels: levels,
+      indicators: this.INDICATORS.map((k, i) => ({ label: k.label, value: k.value, n: this.fcqNum(k.num, { id: 'ind' + i, dec: k.dec, from: k.prev, pre: k.pre, suf: k.suf, delay: 420 + i * 90, label: k.value }), change: k.change, source: k.source, color: dirColor(k.dir), delay: (240 + i * 90) + 'ms' })),
+      indices: this.INDICES.map((x, i) => ({ name: x.name, where: x.where, n: this.fcqNum(x.num, { id: 'ix' + i, dec: 2, from: x.prev, delay: 480 + i * 70, label: x.value }), change: x.change, color: dirColor(x.dir), what: x.what, when: x.when, delay: (300 + i * 70) + 'ms' })),
+      qpts: this.fcqNum(st.earned ? 330 : 320, { id: 'qpts', suf: '점', cont: true, dur: 900 }),
+      ptsPop: !!st.fresh && answer === this.QUIZ.answer,
+      news: news,
+      quizOptions: quizOptions,
+      quizFeedback: quizFeedback,
+      answered: answer !== '',
+      resetQuiz: () => this.setState({ answer: '', fresh: false }),
+      archive: this.ARCHIVE.map((a, i) => ({ idx: String(i), date: a.date, title: a.title, tag: a.tag, sum: a.sum, tagCls: this.TAG[a.tag] || 'tag tag-gray', delay: (i * 70) + 'ms' })),
+      peekOn: !!peekItem,
+      peek: peekItem ? { tag: peekItem.tag, tagCls: this.TAG[peekItem.tag] || 'tag tag-gray', date: peekItem.date, title: peekItem.title, sum: peekItem.sum } : { tag: '', tagCls: 'tag', date: '', title: '', sum: '' }
+    };
+  }
+}
+FCQ.boot(Component);
+}
+</script>
+</body>
+</html>
