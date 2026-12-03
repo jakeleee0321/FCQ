@@ -135,7 +135,7 @@
 <div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h1 class="rise" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em">오늘의 경제</h1>
-<p class="rise d1" style="margin: 0; max-width: 44em; color: var(--tx3)">12월 2일 (수) 장이 끝난 뒤 정리했어요. 금리·물가·주식 뉴스 3개를 AI가 쉬운 말로 풀고, 숫자마다 출처를 달았어요.</p>
+<p class="rise d1" style="margin: 0; max-width: 44em; color: var(--tx3)">{{ intro }}</p>
 </div>
 <div class="rise d2" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
 <span id="level-label" style="font-size: 0.875rem; font-weight: 600">설명 난이도</span>
@@ -153,7 +153,7 @@
 <div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px">
 <div class="rise d2" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
 <h2 id="ind-title" style="margin: 0; font-size: 1rem; font-weight: 700">오늘의 지표</h2>
-<span style="font-size: 0.8125rem; color: var(--tx4)">12월 2일 기준 · 상승은 빨강 ▲, 하락은 파랑 ▼</span>
+<span style="font-size: 0.8125rem; color: var(--tx4)">{{ indAsOf }} · 상승은 빨강 ▲, 하락은 파랑 ▼</span>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px">
 <sc-for list="{{ indicators }}" as="k" hint-placeholder-count="4">
@@ -172,7 +172,7 @@
 <div style="max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px">
 <div class="rise d3" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
 <h2 id="idx-title" style="margin: 0; font-size: 1rem; font-weight: 700">주요 지수</h2>
-<span style="font-size: 0.8125rem; color: var(--tx4)">한국은 12월 2일, 미국은 12월 1일(뉴욕) 종가예요.</span>
+<span style="font-size: 0.8125rem; color: var(--tx4)">{{ idxNote }}</span>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px">
 <sc-for list="{{ indices }}" as="x" hint-placeholder-count="6">
@@ -188,7 +188,7 @@
 </div>
 </sc-for>
 </div>
-<p style="margin: 0; font-size: 0.8125rem; line-height: 1.6; color: var(--tx4)">출처: <a href="https://view.asiae.co.kr/article/2026120216134211842" target="_blank" rel="noopener noreferrer">아시아경제 국내 증시 마감<span class="sr-only">, 새 탭에서 열려요</span></a>, <a href="https://www.seoul.co.kr/news/economy/securities/2026/12/02/20261202500005" target="_blank" rel="noopener noreferrer">서울신문 미국 증시 마감<span class="sr-only">, 새 탭에서 열려요</span></a>. 지수는 시장 전체의 흐름을 보는 숫자이고, 살 종목을 고르라는 뜻이 아니에요.</p>
+<p style="margin: 0; font-size: 0.8125rem; line-height: 1.6; color: var(--tx4)">출처: <sc-for list="{{ idxSources }}" as="s"><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.label }}<span class="sr-only">, 새 탭에서 열려요</span></a>{{ s.sep }}</sc-for>. 지수는 시장 전체의 흐름을 보는 숫자이고, 살 종목을 고르라는 뜻이 아니에요.</p>
 </div>
 </section>
 
@@ -230,7 +230,7 @@
 </div>
 <p style="position: relative; margin: 0; font-size: 0.8125rem; color: var(--tx3); white-space: nowrap">내 포인트 <strong style="font-size: 1rem; font-weight: 700; color: var(--ac)"><span class="nf-w" aria-hidden="true">{{ qpts.pre }}<span class="nf" data-nf="{{ qpts.id }}" data-v="{{ qpts.v }}" data-from="{{ qpts.from }}" data-delay="{{ qpts.delay }}" data-dur="{{ qpts.dur }}" data-cont="{{ qpts.cont }}"><sc-for list="{{ qpts.cols }}" as="nd" hint-placeholder-count="3"><span class="{{ nd.cls }}" data-d="{{ nd.d }}" data-f="{{ nd.f }}"><span class="nf-g">{{ nd.ch }}</span><span class="nf-r"></span></span></sc-for></span>{{ qpts.suf }}</span><span class="sr-only">{{ qpts.label }}</span></strong><sc-if value="{{ ptsPop }}" hint-placeholder-val="{{ false }}"><span class="pts-pop" aria-hidden="true">+10</span></sc-if></p>
 </div>
-<p style="margin: 0; font-weight: 600; line-height: 1.6">한국은행이 기준금리를 연 3.25%로 올렸어요. 은행 예금 이자는 보통 어떻게 될까요?</p>
+<p style="margin: 0; font-weight: 600; line-height: 1.6">{{ quizQ }}</p>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{ quizOptions }}" as="o" hint-placeholder-count="3">
 <button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}"><span>{{ o.label }}</span><span style="font-size: 0.8125rem; font-weight: 700">{{ o.mark }}</span></button>
@@ -244,11 +244,11 @@
 
 <section class="card kid d3" aria-labelledby="headline-title" style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <h2 id="headline-title" style="margin: 0; font-size: 1rem; font-weight: 700">같은 뉴스, 다른 제목</h2>
-<p style="margin: 0; font-size: 0.875rem; line-height: 1.65; color: var(--tx3)">11월 소비자물가 발표를 세 곳이 이렇게 보도했어요. 무엇을 앞세웠는지 비교해 보세요.</p>
+<p style="margin: 0; font-size: 0.875rem; line-height: 1.65; color: var(--tx3)">{{ headIntro }}</p>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
-<li style="border-bottom: 1px solid var(--ln)"><a class="row-link" href="https://biz.heraldcorp.com/article/10956011" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; gap: 2px; padding-block: 12px; text-decoration: none"><span style="font-size: 0.8125rem; color: var(--tx4)">헤럴드경제 · 흐름을 앞세움</span><span class="row-title" style="font-weight: 600; line-height: 1.5">11월 소비자물가 2.7% 상승…석 달 연속 상승폭 둔화</span><span class="sr-only">, 새 탭에서 원문이 열려요</span></a></li>
-<li style="border-bottom: 1px solid var(--ln)"><a class="row-link" href="https://www.thepowernews.co.kr/view.php?ud=202612020911119846de3f0aa1be_7" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; gap: 2px; padding-block: 12px; text-decoration: none"><span style="font-size: 0.8125rem; color: var(--tx4)">더파워 · 생활 영향을 앞세움</span><span class="row-title" style="font-weight: 600; line-height: 1.5">11월 소비자물가 2.7%↑…생활물가 2.3%·교통비 5.9% 상승</span><span class="sr-only">, 새 탭에서 원문이 열려요</span></a></li>
-<li><a class="row-link" href="https://www.news1.kr/economy/trend/6373025" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; gap: 2px; padding-block: 12px; text-decoration: none"><span style="font-size: 0.8125rem; color: var(--tx4)">뉴스1 · 남은 부담을 앞세움</span><span class="row-title" style="font-weight: 600; line-height: 1.5">11월 물가 2.7%↑, 가공식품·석유류 상승…근원물가 2.9%로 더 올라</span><span class="sr-only">, 새 탭에서 원문이 열려요</span></a></li>
+<sc-for list="{{ heads }}" as="hd" hint-placeholder-count="3">
+<li style="{{ hd.liStyle }}"><a class="row-link" href="{{ hd.url }}" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; gap: 2px; padding-block: 12px; text-decoration: none"><span style="font-size: 0.8125rem; color: var(--tx4)">{{ hd.outlet }} · {{ hd.angle }}</span><span class="row-title" style="font-weight: 600; line-height: 1.5">{{ hd.title }}</span><span class="sr-only">, 새 탭에서 원문이 열려요</span></a></li>
+</sc-for>
 </ul>
 <p style="margin: 0; font-size: 0.8125rem; line-height: 1.6; color: var(--tx4)">제목과 원문 링크만 보여 주고 기사 본문은 옮기지 않아요. 제목을 누르면 원문이 새 탭에서 열려요.</p>
 </section>
@@ -310,7 +310,7 @@
 <a href="about.html" style="text-decoration: none">소개</a>
 </nav>
 </div>
-<p style="margin: 0; max-width: 48em; font-size: 0.8125rem; line-height: 1.6; color: var(--tx4)">FCQ는 투자자문 서비스가 아니며 특정 금융상품을 사거나 팔라고 권하지 않아요. 지표와 뉴스는 각 출처의 12월 2일 자료를 쉬운 말로 풀어 쓴 것이니, 자세한 내용은 원문에서 확인하세요.</p>
+<p style="margin: 0; max-width: 48em; font-size: 0.8125rem; line-height: 1.6; color: var(--tx4)">FCQ는 투자자문 서비스가 아니며 특정 금융상품을 사거나 팔라고 권하지 않아요. 지표와 뉴스는 각 출처의 공개 자료를 AI가 쉬운 말로 풀어 쓴 것이니, 자세한 내용은 원문에서 확인하세요.</p>
 </div>
 </footer>
 
@@ -319,6 +319,7 @@
 <script src="assets/vendor/preact.min.js?v=aa558e3224"></script>
 <script src="assets/fcq-runtime.js?v=b02a325238"></script>
 <script src="assets/fcq-page.js?v=eb9724a63c"></script>
+<script src="data/today.js?v=90caf36832"></script>
 <script>
 {
 class Component extends FcqPage {
@@ -331,63 +332,14 @@ class Component extends FcqPage {
       { key: 'normal', label: '보통' },
       { key: 'deep', label: '심화' }
     ];
-    this.INDICATORS = [
-      { label: '기준금리', value: '연 3.25%', pre: '연 ', suf: '%', num: 3.25, prev: 3.0, dec: 2, change: '▲ 0.25%p, 11월 26일 인상', dir: 1, source: '한국은행 · 11월 26일 결정' },
-      { label: '소비자물가 상승률', value: '2.7%', pre: '', suf: '%', num: 2.7, prev: 2.8, dec: 1, change: '▼ 0.1%p, 전월 2.8%', dir: -1, source: '국가데이터처 · 11월 기준' },
-      { label: '원/달러 환율', value: '1,326.20원', pre: '', suf: '원', num: 1326.2, prev: 1326.1, dec: 2, change: '▲ 0.10원, 거의 그대로', dir: 1, source: '서울외환시장 · 12월 2일 오후 3시 30분' }
-    ];
-    this.INDICES = [
-      { name: '코스피', where: '한국', value: '5,348.86', num: 5348.86, prev: 5284.58, change: '▲ 64.28 (+1.22%)', dir: 1, what: '유가증권시장에 상장된 회사 전체의 주가 흐름이에요.', when: '12월 2일 종가' },
-      { name: '코스닥', where: '한국', value: '732.20', num: 732.2, prev: 731.72, change: '▲ 0.48 (+0.07%)', dir: 1, what: '기술·성장 기업이 많은 코스닥 시장 전체를 보여 줘요.', when: '12월 2일 종가' },
-      { name: '다우존스', where: '미국', value: '50,935.33', num: 50935.33, prev: 50823.73, change: '▲ 111.60 (+0.22%)', dir: 1, what: '미국을 대표하는 큰 회사 30곳의 주가로 만든 지수예요.', when: '12월 1일 종가 (뉴욕)' },
-      { name: '나스닥 종합', where: '미국', value: '24,800.05', num: 24800.05, prev: 24479.21, change: '▲ 320.84 (+1.31%)', dir: 1, what: '기술 기업이 많은 나스닥 시장에 상장된 회사 전체예요.', when: '12월 1일 종가 (뉴욕)' },
-      { name: 'S&P 500', where: '미국', value: '7,404.20', num: 7404.2, prev: 7344.73, change: '▲ 59.47 (+0.81%)', dir: 1, what: '미국 대형주 500곳을 담아 미국 시장 전체를 가장 넓게 보여 줘요.', when: '12월 1일 종가 (뉴욕)' },
-      { name: '필라델피아 반도체', where: '미국', value: '9,883.19', num: 9883.19, prev: 9438.71, change: '▲ 444.48 (+4.71%)', dir: 1, what: '미국에 상장된 큰 반도체 회사들의 지수라 우리 반도체 주가와 자주 함께 움직여요.', when: '12월 1일 종가 (뉴욕)' }
-    ];
-    this.NEWS = [
-      { id: 'n1', tag: '금리', read: '3분 읽기', title: '기준금리 오르자 은행 예·적금 금리도 올라',
-        what: '한국은행이 11월 26일 기준금리를 연 3.00%에서 3.25%로 올리자 은행들이 예금과 적금 금리를 잇따라 올렸어요. KB국민은행은 일부 정기예금 금리를 0.15%p, 우리은행은 12월 1일부터 주요 예·적금 금리를 최대 0.25%p 올렸어요.',
-        mean: {
-          easy: '기준금리는 우리나라 이자의 기준점이에요. 기준점이 올라가면 은행도 돈을 맡긴 사람에게 주는 이자를 올려요.',
-          normal: '은행은 예금으로 모은 돈을 대출로 빌려주고 그 이자 차이로 돈을 벌어요. 기준금리가 오르면 예금을 모으려는 경쟁이 붙어 예금 금리도 따라 오르는 편이에요. 우대 조건을 모두 채우면 연 4%대를 주는 정기예금도 나왔어요.',
-          deep: '예금 금리가 오르면 은행이 돈을 모으는 비용도 커져요. 이 비용이 코픽스(COFIX)에 반영되면 코픽스를 따르는 변동금리 대출 이자도 오를 수 있어요. 한국은행은 이렇게 돈을 빌리는 비용을 높여 물가 오름세를 누그러뜨리려고 해요.'
-        },
-        me: '적금을 새로 들 생각이라면 금리가 전보다 조금 올랐어요. 다만 광고에 나오는 최고 금리는 우대 조건을 모두 채워야 받을 수 있으니, 기본금리가 얼마인지 먼저 확인하세요.',
-        term: '기준금리', lesson: '예금과 적금, 무엇이 다를까', source: '폴리뉴스 · KB국민은행·우리은행 발표', url: 'https://www.polinews.co.kr/news/articleView.html?idxno=749578' },
-      { id: 'n2', tag: '물가', read: '3분 읽기', title: '11월 소비자물가 2.7% 상승, 석 달 연속 둔화',
-        what: '국가데이터처 발표에 따르면 11월 소비자물가는 1년 전보다 2.7% 올랐어요. 10월 2.8%보다 오름폭이 줄어 석 달째 둔화했어요. 석유류는 11.1%, 가공식품은 3.2%, 외식은 3.0% 올랐고, 농축수산물은 2.4% 내렸어요.',
-        mean: {
-          easy: '물가 상승률은 같은 물건을 사는 데 돈이 얼마나 더 드는지 보여 줘요. 2.7% 올랐다면 1년 전 1만 원어치 물건이 평균 1만 270원쯤 된 셈이에요.',
-          normal: '전체 숫자는 수백 가지 품목의 평균이에요. 채소와 과일 같은 농산물값이 내려 평균을 끌어내렸지만, 기름값과 가공식품은 여전히 많이 올라서 사람마다 느끼는 물가는 다를 수 있어요.',
-          deep: '날씨에 따라 크게 흔들리는 식료품과 에너지를 뺀 근원물가는 2.9%로 전체보다 높아요. 근원물가가 높게 버티면 물가가 쉽게 내려가지 않는다는 신호라서, 한국은행이 기준금리를 올린 이유로도 꼽혔어요.'
-        },
-        me: '라면이나 과자 같은 가공식품, 떡볶이 같은 외식 메뉴가 1년 전보다 3% 정도 올랐어요. 용돈이 그대로라면 간식과 외식 예산을 조금 넉넉하게 잡아 두세요.',
-        term: '인플레이션', lesson: 'E트랙 L1 물가와 인플레이션', source: '더파워 · 국가데이터처 11월 소비자물가동향', url: 'https://www.thepowernews.co.kr/view.php?ud=202612020911119846de3f0aa1be_7' },
-      { id: 'n3', tag: '주식', read: '4분 읽기', title: '코스피 1.22% 올라 5,348.86, 닷새 연속 상승',
-        what: '코스피가 64.28포인트(1.22%) 오른 5,348.86으로 장을 마치며 닷새 연속 올랐어요. 외국인 투자자는 산 금액이 판 금액보다 9,569억 원 많았고, 삼성전기·SK스퀘어·SK하이닉스 같은 종목이 올랐어요. 코스닥은 0.07% 오른 732.20으로 거의 제자리였어요.',
-        mean: {
-          easy: '코스피는 우리나라 대표 기업들의 주가를 한 숫자로 묶은 지수예요. 덩치가 큰 회사가 오르면 지수도 크게 움직여요.',
-          normal: '외국인이 산 금액이 판 금액보다 많은 것을 순매수라고 해요. 외국인 돈이 많이 들어오면 시가총액이 큰 회사부터 오르는 경우가 많아서 지수 전체가 끌려 올라가요.',
-          deep: '11월 수출에서 반도체가 절반 넘게 차지할 만큼 반도체 비중이 커졌어요. 그만큼 코스피도 반도체 회사 몇 곳의 주가에 크게 흔들려요. 지수가 오를 때 어느 업종이 끌어올렸는지 보면 시장이 한쪽에 얼마나 몰려 있는지 알 수 있어요.'
-        },
-        me: '모의투자에서 코스피를 따라가는 ETF를 담았다면 오늘 수익률도 비슷하게 움직였을 거예요. 하루 등락보다 왜 움직였는지를 투자 일지에 한 줄 적어 보세요.',
-        term: '시가총액', lesson: 'C트랙 L1 주가는 왜 움직이나', source: '아시아경제 · 한국거래소 장 마감 시황', url: 'https://view.asiae.co.kr/article/2026120216134211842' }
-    ];
-    this.QUIZ = {
-      answer: 'up',
-      options: [
-        { key: 'up', label: '따라서 오르는 편이에요' },
-        { key: 'down', label: '반대로 내려가요' },
-        { key: 'none', label: '아무 상관이 없어요' }
-      ]
-    };
-    this.ARCHIVE = [
-      { date: '12월 1일 (화)', title: '11월 수출 1,216억 달러로 역대 최대, 반도체가 절반 넘어', tag: '수출', sum: '반도체 수출이 1년 전보다 265% 늘어난 약 630억 달러로 전체 수출의 절반을 넘었어요. 한 품목에 크게 기대면 그 품목이 흔들릴 때 전체도 함께 흔들릴 수 있어요.' },
-      { date: '11월 30일 (월)', title: '10월 생산·소비·투자 모두 줄어, 소매판매는 6년여 만에 최대 감소', tag: '경기', sum: '9월에 반도체와 자동차 생산이 크게 늘었던 데 따른 기저효과가 컸어요. 정부는 일시적인 흔들림으로 보고 경기 개선 흐름은 견조하다고 평가했어요.' },
-      { date: '11월 28일 (토)', title: '이번 주 경제 5분 정리와 주간 퀴즈', tag: '주간 정리', sum: '기준금리 인상과 코스피·코스닥 급반등 소식을 한 번에 정리하고 주간 퀴즈 5문제로 확인해요.' },
-      { date: '11월 27일 (금)', title: '코스피 4.34%, 코스닥 8.13% 급등, 외국인 1조 원 넘게 순매수', tag: '주식', sum: '증권시장안정펀드가 가동될 거라는 기대와 외국인·기관의 동반 매수가 겹쳤어요. 크게 오른 날일수록 그 전에 얼마나 내렸는지도 함께 봐야 해요.' },
-      { date: '11월 26일 (목)', title: '한국은행, 기준금리 연 3.25%로 인상, 올해 세 번째', tag: '금리', sum: '반도체 수출 덕에 성장세가 강해지고 근원물가가 목표보다 높게 오르자 금리를 0.25%p 올렸어요. 7월과 8월에 이은 올해 세 번째 인상이에요.' }
-    ];
+    // Daily content lives in data/today.json (see docs/daily-update.md).
+    const D = window.FCQ_TODAY;
+    this.D = D;
+    this.INDICATORS = D.indicators.items;
+    this.INDICES = D.indices.items;
+    this.NEWS = D.news;
+    this.QUIZ = D.quiz;
+    this.ARCHIVE = D.archive;
   }
   setPeek(idx) {
     if (this.peekIdx === idx) return;
@@ -454,10 +406,17 @@ class Component extends FcqPage {
       return { label: o.label, cls: cls, mark: mark, pressed: o.key === answer ? 'true' : 'false', pick: () => { if (answer !== o.key) this.setState({ answer: o.key, earned: !!st.earned || right, fresh: right && !st.earned }); } };
     });
     let quizFeedback = '';
-    if (answer === this.QUIZ.answer) quizFeedback = '정답이에요. 은행은 기준금리를 보고 예금과 대출 금리를 정해서, 기준금리가 오르면 예금 이자도 따라 오르는 경우가 많아요. ' + (st.fresh ? '10포인트를 받았어요.' : '이 퀴즈 포인트는 처음 맞혔을 때 받았어요.');
-    else if (answer !== '') quizFeedback = '아쉬워요. 기준금리는 은행 이자의 기준점이라, 오르면 예금 이자도 따라 오르는 경우가 많아요. ‘정답’ 표시가 붙은 답을 확인해 보세요.';
+    if (answer === this.QUIZ.answer) quizFeedback = this.QUIZ.right + ' ' + (st.fresh ? '10포인트를 받았어요.' : '이 퀴즈 포인트는 처음 맞혔을 때 받았어요.');
+    else if (answer !== '') quizFeedback = this.QUIZ.wrong + ' ‘정답’ 표시가 붙은 답을 확인해 보세요.';
     return {
       levels: levels,
+      intro: this.D.intro,
+      indAsOf: this.D.indicators.asOfLabel,
+      idxNote: this.D.indices.note,
+      idxSources: this.D.indices.sources,
+      quizQ: this.QUIZ.question,
+      headIntro: this.D.headlines.intro,
+      heads: this.D.headlines.items,
       indicators: this.INDICATORS.map((k, i) => ({ label: k.label, value: k.value, n: this.fcqNum(k.num, { id: 'ind' + i, dec: k.dec, from: k.prev, pre: k.pre, suf: k.suf, delay: 420 + i * 90, label: k.value }), change: k.change, source: k.source, color: dirColor(k.dir), delay: (240 + i * 90) + 'ms' })),
       indices: this.INDICES.map((x, i) => ({ name: x.name, where: x.where, n: this.fcqNum(x.num, { id: 'ix' + i, dec: 2, from: x.prev, delay: 480 + i * 70, label: x.value }), change: x.change, color: dirColor(x.dir), what: x.what, when: x.when, delay: (300 + i * 70) + 'ms' })),
       qpts: this.fcqNum(st.earned ? 330 : 320, { id: 'qpts', suf: '점', cont: true, dur: 900 }),

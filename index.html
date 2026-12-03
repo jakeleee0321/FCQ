@@ -380,7 +380,7 @@
 </figure>
 <div style="display: flex; flex-direction: column; padding-top: 12px; border-top: 1px solid var(--ln)">
 <div class="fade-in" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; animation-delay: 800ms">
-<h3 style="margin: 0; font-size: 0.8125rem; font-weight: 700; color: var(--tx3)">12월 2일 경제 해설</h3>
+<h3 style="margin: 0; font-size: 0.8125rem; font-weight: 700; color: var(--tx3)">{{ newsTitle }}</h3>
 <a href="today.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; font-weight: 600">전체 보기</a>
 </div>
 <ul class="dash-news" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
@@ -394,7 +394,7 @@
 </div>
 </div>
 <div class="float-chip chip-a fade-in" aria-hidden="true" style="animation-delay: 1500ms"><span class="chip-ico"><svg class="on-ac-stroke" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>퀴즈 정답! +10점</div>
-<div class="float-chip chip-b fade-in" aria-hidden="true" style="animation-delay: 1700ms"><span style="color: var(--tx3); font-weight: 500">코스피</span><span class="num" style="color: var(--up)">▲ 1.22%</span></div>
+<div class="float-chip chip-b fade-in" aria-hidden="true" style="animation-delay: 1700ms"><span style="color: var(--tx3); font-weight: 500">코스피</span><span class="num" style="color: {{ kospiColor }}">{{ kospiPct }}</span></div>
 </div>
 </div>
 </section>
@@ -403,15 +403,12 @@
 <div class="card reveal" style="max-width: 1120px; margin-inline: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
 <h2 id="mkt-title" style="margin: 0; font-size: 1rem; font-weight: 700">주요 지수</h2>
-<span style="font-size: 0.8125rem; color: var(--tx4)">한국 12월 2일 · 미국 12월 1일(뉴욕) 종가 · 상승 ▲ 빨강</span>
+<span style="font-size: 0.8125rem; color: var(--tx4)">{{ idxHomeNote }} · 상승 ▲ 빨강</span>
 </div>
 <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px 20px">
-<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 0.8125rem; font-weight: 600; color: var(--tx3)">코스피</span><span class="num" style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">5,348.86</span><span class="num" style="font-size: 0.8125rem; font-weight: 600; color: var(--up)">▲ 1.22%</span></li>
-<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 0.8125rem; font-weight: 600; color: var(--tx3)">코스닥</span><span class="num" style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">732.20</span><span class="num" style="font-size: 0.8125rem; font-weight: 600; color: var(--up)">▲ 0.07%</span></li>
-<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 0.8125rem; font-weight: 600; color: var(--tx3)">다우존스</span><span class="num" style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">50,935.33</span><span class="num" style="font-size: 0.8125rem; font-weight: 600; color: var(--up)">▲ 0.22%</span></li>
-<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 0.8125rem; font-weight: 600; color: var(--tx3)">나스닥 종합</span><span class="num" style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">24,800.05</span><span class="num" style="font-size: 0.8125rem; font-weight: 600; color: var(--up)">▲ 1.31%</span></li>
-<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 0.8125rem; font-weight: 600; color: var(--tx3)">S&amp;P 500</span><span class="num" style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">7,404.20</span><span class="num" style="font-size: 0.8125rem; font-weight: 600; color: var(--up)">▲ 0.81%</span></li>
-<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 0.8125rem; font-weight: 600; color: var(--tx3)">필라델피아 반도체</span><span class="num" style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">9,883.19</span><span class="num" style="font-size: 0.8125rem; font-weight: 600; color: var(--up)">▲ 4.71%</span></li>
+<sc-for list="{{ mkt }}" as="m" hint-placeholder-count="6">
+<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 0.8125rem; font-weight: 600; color: var(--tx3)">{{ m.name }}</span><span class="num" style="font-size: 1.125rem; font-weight: 700; line-height: 1.4">{{ m.value }}</span><span class="num" style="font-size: 0.8125rem; font-weight: 600; color: {{ m.color }}">{{ m.pct }}</span></li>
+</sc-for>
 </ul>
 <a href="today.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; font-weight: 600">지수마다 무슨 뜻인지 보기</a>
 </div>
@@ -660,7 +657,7 @@
 <a href="about.html" style="text-decoration: none">소개</a>
 </nav>
 </div>
-<p style="margin: 0; max-width: 48em; font-size: 0.8125rem; line-height: 1.6; color: var(--tx4)">FCQ는 투자자문 서비스가 아니며 특정 금융상품을 사거나 팔라고 권하지 않아요. 지수와 뉴스는 12월 2일에 공개된 실제 자료이고, 회사 정보와 학습 기록은 학습용 예시예요.</p>
+<p style="margin: 0; max-width: 48em; font-size: 0.8125rem; line-height: 1.6; color: var(--tx4)">FCQ는 투자자문 서비스가 아니며 특정 금융상품을 사거나 팔라고 권하지 않아요. 지수와 뉴스는 매일 공개되는 실제 자료를 정리한 것이고, 회사 정보와 학습 기록은 학습용 예시예요.</p>
 </div>
 </footer>
 
@@ -669,6 +666,7 @@
 <script src="assets/vendor/preact.min.js?v=aa558e3224"></script>
 <script src="assets/fcq-runtime.js?v=b02a325238"></script>
 <script src="assets/fcq-page.js?v=eb9724a63c"></script>
+<script src="data/today.js?v=90caf36832"></script>
 <script src="assets/fcq-liquid.js?v=db9808abd6"></script>
 <script>
 {
@@ -686,11 +684,9 @@ class Component extends FcqLiquidPage {
       { cat: '꾸준함', title: '복리', sub: '매일 5분이 쌓이면 이자처럼 불어나요' }
     ];
     this.TAG = { '금리': 'tag tag-green', '물가': 'tag tag-amber', '주식': 'tag tag-violet', '환율': 'tag tag-sky' };
-    this.NEWS = [
-      { tag: '금리', title: '기준금리 오르자 은행 예·적금 금리도 올라' },
-      { tag: '물가', title: '11월 소비자물가 2.7% 상승, 석 달 연속 둔화' },
-      { tag: '주식', title: '코스피 1.22% 올라 5,348.86, 닷새 연속 상승' }
-    ];
+    // Daily content lives in data/today.json (see docs/daily-update.md).
+    this.DAY = window.FCQ_TODAY;
+    this.NEWS = this.DAY.news;
     this.SWITCHES = ['아침 7시 경제 해설', '주간 학습 리포트', '퀴즈 알림'];
     this.TRACKS = [
       { letter: 'A', name: '돈과 생활', desc: '용돈 예산에서 시작해 급여명세서, 세금, 보험까지', range: 'L1 용돈 예산 → L4 생애 재무설계' },
@@ -972,6 +968,9 @@ class Component extends FcqLiquidPage {
     const st = this.state || {};
     this.setState(Object.assign({}, st, { notified: os }));
   }
+  fcqDirColor(d) {
+    return d > 0 ? 'var(--up)' : (d < 0 ? 'var(--down)' : 'var(--tx3)');
+  }
   pageVals() {
     const st = this.state || {};
     const notified = st.notified || '';
@@ -1024,6 +1023,11 @@ class Component extends FcqLiquidPage {
       mins: this.fcqNum(42, { id: 'mins', from: 0, delay: 480, suf: '분' }),
       levels: this.fcqNum(24, { id: 'levels', from: 0, delay: 260, label: '24단계' }),
       news: this.NEWS.map((n, i) => ({ tag: n.tag, title: n.title, tagCls: this.TAG[n.tag] || 'tag tag-gray', delay: (900 + i * 110) + 'ms' })),
+      newsTitle: this.DAY.newsTitle,
+      kospiPct: this.DAY.indices.items[0].pct,
+      kospiColor: this.fcqDirColor(this.DAY.indices.items[0].dir),
+      idxHomeNote: this.DAY.indices.homeNote,
+      mkt: this.DAY.indices.items.map((x) => ({ name: x.name, value: x.value, pct: x.pct, color: this.fcqDirColor(x.dir) })),
       tracks: this.TRACKS.map((t, i) => Object.assign({}, t, { delay: (i % 3) * 90 + Math.floor(i / 3) * 140 + 'ms' })),
       switches: this.SWITCHES.map((label, i) => ({
         label: label,

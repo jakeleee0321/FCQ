@@ -29,14 +29,15 @@
    - `<sc-for list="{{ 목록 }}" as="x"> … </sc-for>`: 목록의 항목마다 반복해요
    - `onClick="{{ 함수 }}"`: 클릭 같은 이벤트
 2. 맨 아래 `<script>`의 `class Component`: 데이터와 동작이에요.
-   - `constructor()` 안의 `this.NEWS`, `this.INDICES` 같은 배열이 화면에 나오는 데이터예요.
+   - `constructor()` 안의 배열이 화면에 나오는 데이터예요. 홈과 오늘의 경제는 `data/today.json`에서 가져와요.
    - `pageVals()`가 템플릿에 넘길 값을 만들어요.
 
-## 매일 바뀌는 내용 고치기
+## 매일 바뀌는 내용
 
-- **오늘의 경제** (`today.html`): `this.INDICATORS`(기준금리·물가·환율), `this.INDICES`(주요 지수), `this.NEWS`(뉴스 3개), `this.QUIZ`, `this.ARCHIVE`(지난 해설)
-- **홈** (`index.html`): `this.NEWS`(오늘의 해설 미리 보기)와 템플릿의 "주요 지수" 줄
-- 날짜 문구는 템플릿 안에 직접 적혀 있어요(예: "12월 2일 기준"). 함께 바꿔 주세요.
+- 홈과 오늘의 경제에 나오는 지표, 주요 지수, 뉴스 3개, 퀴즈, 같은 뉴스 다른 제목, 지난 해설은 모두 `data/today.json` 한 파일에 있어요.
+- 고친 뒤 `python3 tools/update_data.py`를 실행하면 내용을 검사하고 `data/today.js`를 새로 만들어요. 숫자 범위, 날짜, 출처 주소, 투자 권유 문장 등을 검사해서 문제가 있으면 아무것도 바꾸지 않아요.
+- `node tools/smoke_test.js`는 모든 페이지를 브라우저로 열어 오류가 없는지 확인해요.
+- 매일 아침 예약 작업은 `docs/daily-update.md`의 순서를 따라요.
 
 ## 공통 파일 (`assets/`)
 
@@ -49,7 +50,7 @@
 | `vendor/preact.min.js` | Preact 10.29.8 |
 | `fonts/PretendardVariable.woff2` | Pretendard 글꼴 |
 
-공통 파일을 고친 뒤에는 각 HTML에서 그 파일을 부르는 주소 끝의 `?v=` 값을 바꿔 주세요. 방문자 브라우저에 남아 있는 예전 파일 대신 새 파일을 받게 돼요.
+공통 파일을 고친 뒤에는 `python3 tools/stamp_assets.py`를 실행해 주세요. 각 HTML이 파일을 부르는 주소 끝의 `?v=` 값이 바뀌어서, 방문자 브라우저가 예전 파일 대신 새 파일을 받아요.
 
 ## 라이선스
 
