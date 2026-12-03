@@ -125,7 +125,7 @@
 </div>
 </div>
 </div>
-<div class="menu-bottom"><span>실제 돈 없이 연습 · 종목 추천 없음 · AI 해설은 사람이 검수</span><span>서울에서 만들어요</span></div>
+<div class="menu-bottom"><span>실제 돈 없이 연습 · 종목 추천 없음 · AI 해설마다 출처 표시</span><span>서울에서 만들어요</span></div>
 </div>
 </dialog>
 
@@ -258,8 +258,8 @@
 <ul style="margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; line-height: 1.65; color: var(--tx3)">
 <li>숫자는 공식 데이터 값을 그대로 넣고, AI는 설명 문장만 써요.</li>
 <li>종목 추천과 오를지 내릴지 하는 예측은 하지 않아요.</li>
-<li>발행 전에 에디터가 사실과 표현을 확인해요.</li>
-<li>틀린 곳은 신고를 받아 고치고, 정정 기록으로 공개해요.</li>
+<li>매일 아침 AI가 정리해 자동으로 올리고, 올리기 전에 숫자와 표현을 자동으로 검사해요.</li>
+<li>사람이 하나하나 읽고 올리지는 않아요. 중요한 내용은 원문 기사로 꼭 확인해 주세요.</li>
 </ul>
 </section>
 </aside>
@@ -387,7 +387,7 @@ class Component extends FcqPage {
     const news = this.NEWS.map((n) => ({
       tag: n.tag, tagCls: this.TAG[n.tag] || 'tag tag-gray', delay: (80 + this.NEWS.indexOf(n) * 120) + 'ms', read: n.read, title: n.title, what: n.what, mean: n.mean[level], me: n.me,
       levelLabel: lvl.label + ' 설명', term: n.term, lesson: n.lesson, source: n.source, url: n.url,
-      reportText: reported[n.id] ? '신고를 받았어요. 에디터가 확인하고, 고친 내용은 정정 기록에 남겨요. (예시 동작)' : '',
+      reportText: reported[n.id] ? '신고 기능은 아직 준비 중이라 신고가 전달되지 않아요. 원문 기사 보기로 사실을 확인해 주세요.' : '',
       report: () => { const next = Object.assign({}, reported); next[n.id] = true; this.setState({ reported: next }); }
     }));
     const levels = this.LEVELS.map((l) => ({

@@ -6,10 +6,12 @@ This is the procedure the scheduled morning run follows. Read all of it before y
 
 ## Publish mode
 
-**Publish mode: `review`**
+**Publish mode: `direct`**
 
-- `review`: push the update to the branch `daily-update` and keep one pull request from it into `main` open. Jake reviews it and merges it; the site updates a few minutes after the merge. This is what makes the site's promise "AI 해설은 사람이 검수" true.
-- `direct`: push the update straight to `main`.
+- `direct`: Jake decided on 2026-12-03 that each morning's update goes live without waiting for his review. When every check in step 2 passes, publish to `main` yourself, as step 3 says. Nobody reads the update before it goes live, so the checks and the rules at the end of this file are the only safety net: if anything fails, publish nothing.
+- `review`: open a pull request into `main` and leave it for Jake to merge. Use this only if the line above says `review`.
+
+The site tells readers how this works: the AI writes the stories, automatic checks run before they go up, every story links to its source, and no person reads each story first (search the pages for "자동으로 검사"). Whoever changes the publish mode must change that wording too. The daily run itself never edits it.
 
 ## What a daily update may change
 
@@ -82,7 +84,7 @@ Example: `"lesson": "E트랙 L2 금리·환율과 주가, 한국은행의 역할
 
 **e. Same news, different headlines** (`headlines`): choose one of today's stories that at least three outlets covered. Copy their headlines exactly as published (the headline only, never article text) with each article's `url`. `angle` says what each headline puts first, 2 to 20 characters ("흐름을 앞세움", "생활 영향을 앞세움", "남은 부담을 앞세움"). `intro` like "OO 발표를 세 곳이 이렇게 보도했어요. 무엇을 앞세웠는지 비교해 보세요." If no story has three, keep the previous `headlines` as they are.
 
-**f. Archive** (`archive`): five past editions, newest first. New archive = the previous edition's `n1` as `{date: previous edition, tag, title, sum}` followed by the first four items of the previous archive. `sum` is one or two sentences (20 to 200 characters) about that story. If the previous edition was never published (its pull request was not merged), build the archive from what is on `main`.
+**f. Archive** (`archive`): five past editions, newest first. New archive = the previous edition's `n1` as `{date: previous edition, tag, title, sum}` followed by the first four items of the previous archive. `sum` is one or two sentences (20 to 200 characters) about that story. If an edition was never published (its run failed or its pull request was not merged), build the archive from what is on `main`.
 
 ### 2. Write and check
 
@@ -92,14 +94,21 @@ Example: `"lesson": "E트랙 L2 금리·환율과 주가, 한국은행의 역할
 
 ### 3. Publish
 
-Commit only `data/today.json`, `data/today.js`, `index.html` and `today.html` (the stamps), with the message `오늘의 경제 업데이트: 12월 4일 (목)` (the edition's label) and a body listing every source address you used.
+Commit only `data/today.json`, `data/today.js`, `index.html` and `today.html` (the stamps), with the message `오늘의 경제 업데이트: 12월 4일 (금)` (the edition's date and weekday) and a body listing every source address you used.
 
-- `review` mode: `git push -f origin daily-update` (this branch belongs to the daily run). If no open pull request from `daily-update` into `main` exists, open one with `gh api repos/jakeleee0321/fcq/pulls -f title=... -f head=daily-update -f base=main -f body=...`; if one exists, update its title and body. Write the body in Korean: the three stories with their sources, the numbers with their sources, anything kept from the previous edition and why, the checks you ran, and the line "Merge하면 몇 분 뒤 사이트에 올라가요."
-- `direct` mode: `git push origin HEAD:main`.
+The pull request body, whenever you open one, is in Korean: the three stories with their sources, the numbers with their sources, anything kept from the previous edition and why, and the checks you ran.
+
+- `direct` mode (Jake has given permission for the push and the merge below):
+  1. `git push origin HEAD:main`.
+  2. If the push is refused because `main` moved, run `git pull --rebase origin main`, run step 2's checks again, and push once more.
+  3. If the push is refused because this session may push only to its own branch, push there instead (`git push -f origin HEAD:<that branch>`), open a pull request from it into `main` with `gh api repos/jakeleee0321/fcq/pulls -f title=... -f head=<that branch> -f base=main -f body=...` (end the body with "자동 검사를 통과해서 바로 올렸어요."), and merge it at once with `gh api -X PUT repos/jakeleee0321/fcq/pulls/<number>/merge -f merge_method=squash`. Merge only the pull request you opened in this run.
+  4. If the merge is refused too, leave that pull request open and say so at the top of the report, with its link and "Merge하면 몇 분 뒤 사이트에 올라가요."
+  5. The site updates a few minutes after the push or merge. Do not wait for it.
+- `review` mode: push to your branch, open one pull request into `main` (or update the one you already opened), end its body with "Merge하면 몇 분 뒤 사이트에 올라가요.", and leave it for Jake.
 
 ### 4. Report
 
-End with a short Korean summary: the edition, the three titles, anything you could not verify and kept, and the pull request link (review) or "사이트에 올렸어요" (direct). If you published nothing, say what failed.
+End with a short Korean summary: the edition, the three titles, anything you could not verify and kept, and how it went out: "사이트에 올렸어요" with the commit link (and the pull request link, if you used one), or the open pull request link if it still needs a merge. If you published nothing, say what failed.
 
 ## Rules
 
